@@ -26,9 +26,9 @@ Tạo file markdown cho kỹ năng mới tuân thủ nghiêm ngặt cấu trúc 
   2. *Lưu trữ cục bộ*: Chỉ định lưu kết quả ra file `.md` cục bộ trong thư mục dự án của khách hàng bằng công cụ `write_to_file`.
   3. *Mã tự động hóa (nếu có)*: Mã Apps Script hoặc HTML/JS bổ trợ phải được lưu thành file `.js` hoặc `.html` cục bộ và **ẩn hoàn toàn khỏi nội dung chat**.
 
-### Bước 3: Đóng gói và Biên dịch tự động
-1. Tạo file `.md` tại đường dẫn tương đối: `Skill Phòng [Tên_Phòng]/[XX_ten_ky_nang].md`.
-2. Kích hoạt bộ biên dịch tự động bằng cách thực thi lệnh chạy file `build_skills.js` để tự động tạo ra file `.js` chứa chuỗi Base64 tương ứng.
+### Bước 3: Đóng gói và lưu trữ trực tiếp
+1. Sử dụng công cụ `write_to_file` để ghi file kỹ năng `.md` mới trực tiếp tại đường dẫn tương đối: `Skill Phòng [Tên_Phòng]/[XX_ten_ky_nang].md`.
+2. Xác nhận tệp tin đã được tích hợp thành công vào cấu trúc dự án.
 
 ---
 
@@ -47,5 +47,5 @@ Hiển thị một Bảng Tóm tắt Cấu trúc Kỹ năng (Markdown Table) đ�
 ### 2. Ghi tệp tin cục bộ
 Sử dụng công cụ `write_to_file` để ghi toàn bộ nội dung kỹ năng đã thiết kế vào file `.md` mục tiêu.
 
-### 3. Tự động biên dịch
-Thực thi lệnh Node.js chạy file `build_skills.js` để hoàn tất đóng gói kỹ năng sang file `.js` dạng Base64. Báo cáo thành công cho người dùng.
+### 3. Tích hợp trực tiếp
+Thông báo trực tiếp cho người dùng về việc tích hợp kỹ năng mới thành công dưới dạng file `.md` trực quan và sẵn sàng sử dụng.

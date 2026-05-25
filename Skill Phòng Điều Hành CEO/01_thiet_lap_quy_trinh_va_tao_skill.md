@@ -27,10 +27,9 @@ Tạo nội dung file markdown kỹ năng tuân thủ cấu trúc chuẩn mực:
   2. *Lưu trữ cục bộ*: Ghi file kết quả ra định dạng phù hợp (`.md`, `.txt`, `.csv`...) trong thư mục dự án của khách hàng.
   3. *Tự động hóa*: Các đoạn mã bổ trợ (nếu có) phải được lưu thành file riêng biệt và ẩn khỏi nội dung chat chính để giữ sự gọn gàng.
 
-### Bước 3: Đóng gói, Ghi tệp & Biên dịch tự động
+### Bước 3: Đóng gói và lưu trữ trực tiếp
 1. Sử dụng công cụ `write_to_file` để ghi file `.md` vừa tạo vào đường dẫn: `Skill Phòng [Tên_Phòng]/[XX_ten_ky_nang].md`.
-2. Kích hoạt bộ biên dịch tự động bằng cách thực thi lệnh Node.js: `node build_skills.js` để mã hóa Base64 file `.md` thành file `.js` tương ứng.
-3. Báo cáo thành công cho người dùng với bảng tóm tắt chi tiết.
+2. Báo cáo thành công cho người dùng với bảng tóm tắt chi tiết.
 
 ---
 
@@ -45,10 +44,10 @@ Hiển thị một Bảng Tóm tắt Kỹ năng Đã Tạo (Markdown Table) đ�
 | **Mã số & Tên Kỹ năng** | Kỹ năng [XX]: [Tên Kỹ năng] |
 | **Mục đích cốt lõi** | [Mô tả ngắn gọn về vai trò và nhiệm vụ chính] |
 | **File nguồn tạo ra** | `Skill Phòng [Tên_Phòng]/[XX_ten_ky_nang].md` |
-| **Trạng thái biên dịch** | 🟢 Đã biên dịch sang `.js` (Base64) thành công |
+| **Trạng thái tích hợp** | 🟢 Đã tích hợp thành công vào Workspace dưới dạng file `.md` trực tiếp |
 
 ### 2. Ghi tệp tin cục bộ
 Tự động ghi toàn bộ cấu trúc file kỹ năng `.md` vào thư mục tương ứng.
 
-### 3. Tự động biên dịch
-Thực thi lệnh biên dịch tự động thông qua Node.js để cập nhật hệ thống ngay lập tức.
+### 3. Tích hợp hệ thống
+Cập nhật hệ thống và thông báo trực tiếp cho người dùng về việc tích hợp kỹ năng mới thành công dưới dạng file `.md` trực quan và sẵn sàng sử dụng.
