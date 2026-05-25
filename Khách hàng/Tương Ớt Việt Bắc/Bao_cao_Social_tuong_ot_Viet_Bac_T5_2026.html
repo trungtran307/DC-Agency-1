@@ -227,7 +227,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.5rem;
             transition: var(--transition);
         }
 
@@ -289,14 +289,6 @@
             font-size: 1rem;
             color: var(--text-muted);
             font-weight: 500;
-        }
-
-        .kpi-desc {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            line-height: 1.45;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
-            padding-top: 0.75rem;
         }
 
         /* Highlights color */
@@ -406,6 +398,75 @@
 
         .insight-item strong {
             color: var(--text-main);
+        }
+
+        /* Table Card styling */
+        .table-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .table-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .table-title i {
+            color: var(--accent-secondary);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.88rem;
+        }
+
+        th {
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--card-border);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1.15rem 1.25rem;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge-status {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-align: center;
         }
 
         /* Action Plan Styling */
@@ -538,6 +599,9 @@
             <li class="nav-item" onclick="switchTab(event, 'tab-platforms')">
                 <i class="fa-solid fa-cubes"></i>Chi tiết Kênh
             </li>
+            <li class="nav-item" onclick="switchTab(event, 'tab-posts')">
+                <i class="fa-solid fa-link"></i>Danh sách Bài đăng
+            </li>
             <li class="nav-item" onclick="switchTab(event, 'tab-action')">
                 <i class="fa-solid fa-list-check"></i>Kế hoạch hành động
             </li>
@@ -565,7 +629,7 @@
 
         <!-- TAB 1: TỔNG QUAN CHUNG -->
         <div id="tab-overview" class="dashboard-tab active">
-            <!-- KPI Cards Grid -->
+            <!-- KPI Cards Grid (Compact: Descriptions Removed) -->
             <div class="kpi-grid">
                 <div class="kpi-card">
                     <div class="kpi-header">
@@ -576,7 +640,6 @@
                         <span class="kpi-value">54.400</span>
                         <span class="kpi-unit">lượt</span>
                     </div>
-                    <p class="kpi-desc">Tổng số lần các nội dung (bài viết, video, Reels) hiển thị trên màn hình người dùng. Độ phủ thương hiệu khá tốt.</p>
                 </div>
                 
                 <div class="kpi-card">
@@ -588,7 +651,6 @@
                         <span class="kpi-value">35.100</span>
                         <span class="kpi-unit">người</span>
                     </div>
-                    <p class="kpi-desc">Số người dùng duy nhất tiếp cận nội dung ít nhất một lần. Đạt độ nhận diện rộng rãi trên mạng xã hội.</p>
                 </div>
 
                 <div class="kpi-card">
@@ -600,7 +662,6 @@
                         <span class="kpi-value">1,55</span>
                         <span class="kpi-unit">lần/người</span>
                     </div>
-                    <p class="kpi-desc">Tần suất hiển thị trung bình giúp nhắc nhớ thương hiệu hiệu quả mà không gây cảm giác khó chịu hay "spam".</p>
                 </div>
 
                 <div class="kpi-card">
@@ -612,7 +673,6 @@
                         <span class="kpi-value">853</span>
                         <span class="kpi-unit">lượt</span>
                     </div>
-                    <p class="kpi-desc">Tổng lượt like, share, comment. Tỷ lệ tương tác (ER) đạt 2.4%. Kênh thu hút ở mức ổn định, cần tối ưu thêm nội dung.</p>
                 </div>
 
                 <div class="kpi-card">
@@ -624,7 +684,6 @@
                         <span class="kpi-value">20</span>
                         <span class="kpi-unit">lượt</span>
                     </div>
-                    <p class="kpi-desc">Lượt click vào link mua hàng/website. Chỉ số khá thấp, cho thấy nội dung đang tập trung nhận diện, cần tối ưu thêm phễu bán hàng.</p>
                 </div>
 
                 <div class="kpi-card">
@@ -636,7 +695,6 @@
                         <span class="kpi-value">366</span>
                         <span class="kpi-unit">người</span>
                     </div>
-                    <p class="kpi-desc">Lượt click nút "Theo dõi" Fanpage mới trong kỳ. Kênh tăng trưởng đều đặn và thu hút tệp khách hàng tự nhiên.</p>
                 </div>
             </div>
 
@@ -709,7 +767,602 @@
             </div>
         </div>
 
-        <!-- TAB 3: KẾ HOẠCH HÀNH ĐỘNG -->
+        <!-- TAB 3: DANH SÁCH BÀI ĐĂNG (MỚI) -->
+        <div id="tab-posts" class="dashboard-tab">
+            <div class="table-card">
+                <span class="table-title">
+                    <i class="fa-solid fa-share-nodes"></i>Tổng hợp Liên kết Bài đăng Social (Facebook Engagement)
+                </span>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Danh sách chi tiết toàn bộ các bài đăng tương tác trên Fanpage chính thức kỳ tháng 05/2026 được trích xuất đồng bộ từ Google Sheets:</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Tiêu đề bài viết</th>
+                                <th>Thời gian đăng</th>
+                                <th>Định dạng</th>
+                                <th>Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>🇻🇳 CHÀO MỪNG ĐẠI LỄ 30/4 – 1/5 | ĐẬM VỊ VIỆT, TRỌN NIỀM TỰ HÀO...</td>
+                                <td>04/29/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0h7cz8a3eMzRuAMZeMU8bhqKsGG1pGsJnu1mnEWTLXwvnNYmE5cx9zHqYahpEH5e4l&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>🍅 ĐẰNG SAU VỊ CHUA NGỌT HÀI HÒA CỦA TƯƠNG CÀ VIỆT BẮC FOOD LÀ ...</td>
+                                <td>04/30/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02eYmRu7SfZeni8EggXxPGReBPDpXDobZVh8BphcuLZFCrXXaiZUQbN4vzJKnz6QNQl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>👨‍🍳 DẤM HOA QUẢ VIỆT BẮC TINH TẾ TỪ HƯƠNG, TRÒN VỊ MỌI MÓN ĂN ...</td>
+                                <td>05/01/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02qxUGK5P8Z6ujzUYYzfgowWXepL5SLnDtFC1wVW7ngtwco6aFfiDQdJKaRoxTafpxl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>🏺 NƯỚC TƯƠNG DO SON – KIẾN TẠO CHUẨN VỊ MÓN XÀO 🏺 Từ nguồn đậu...</td>
+                                <td>05/02/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02P6hRzDqrHy16nBpVX96ZFsYogEYpQWmX5SyT4y7Lmtq9ixkdxnjXxzN2upTaZHool&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>🌶️CAN TO GIÁ GỌN – LỢI NHUẬN NHÂN ĐÔI, BÁN HOÀI KHÔNG LO!  Các...</td>
+                                <td>05/03/2026 21:16</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02n127c33YDHA4D7o47Z2s6KcqjJpQwP3E35uNRqfXnU5Ryt7wYbkv2omB67X9TDXtl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>GIA VỊ VIỆT BẮC FOOD - Đậm đà vị bếp, ấm áp tình thân. Đôi khi...</td>
+                                <td>05/05/2026 06:02</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid09iymPtrqWm7BP6Ph2TfWwKunoyKqbFJFZFCiJDG6tcUiDsHZajfMv95kfvcz18rcl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>🌱KHÁM PHÁ BẢNG THÀNH PHẦN "VÀNG" CỦA TƯƠNG ĐEN VIỆT BẮC FOOD B...</td>
+                                <td>05/05/2026 18:50</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid08X5rxxByX61rZmaizKa3Wm6NNvQ9mXhowKvKjDEwdXo1FtRGuWu4EHA4SHqt55Sil&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>🌶️ CHÍ CHƯƠNG VIỆT BẮC – TINH HOA GIA VỊ, NÂNG TẦM VỊ VIỆT Khô...</td>
+                                <td>05/06/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02XbZcarxk2M6opwTC5X8uhihjsFjgjXmGs7KkBknCBVsR9EfnnUJALJdcLn7KH4GJl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>CÙNG CHÍ CHƯƠNG VIỆT BẮC ĐI KHẮP HẢI PHÒNG</td>
+                                <td>05/07/2026 06:13</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/983157930917380/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>🐟 CÁ HẤP CHUẨN VỊ – ĐẬM ĐÀ NƯỚC TƯƠNG VIỆT BẮC FOOD 🍽️  Chẳng ...</td>
+                                <td>05/07/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0njiqkW3aduKSHRgSy1tGrSfehJvfpGbQLanauPriShwP23m9uXMx4QgLmFd46X6El&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>🌶️ CHẠM LƯỠI LÀ MÊ – TƯƠNG ỚT VIỆT BẮC, CHẤM GÌ CŨNG HỢP ✨  Tư...</td>
+                                <td>05/08/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02wWrnMMMq6wPTzGb3q3natjQNecM1UCdqAevfEDZi5N7rk6o97jRGtKdqirza1dErl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>🍅 TƯƠNG CÀ VIỆT BẮC, CÀNG CHẤM CÀNG BẮT VỊ 🍅 Tương cà từ Việt ...</td>
+                                <td>05/09/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid029FMA5Q1hCqbCdF3Dq3i7c2zoJNRCgyefCB1WMMFJqWP547pVXoXKY8EV12MPDsFrl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>🌿 HƯƠNG VỊ BẮT ĐẦU TỪ NHỮNG ĐIỀU GIẢN DỊ – MUỐI CHANH ỚT VIỆT ...</td>
+                                <td>05/10/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02bTmg3hnx8QLDngHLZzxTf2Rm6bKrAhReGUhxZL3PPVKp8kcU4Zb7uFoXviW92fcyl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td>Tranh của Việt Bắc Food mọi người chấm mấy điểm ạ ?</td>
+                                <td>05/10/2026 19:45</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0213jmxn9C9rvXUZn9y8xGetVEkcmnHja4hiu4sn7VEEns9g7VsDZ8J75pfv7Heoj8l&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>Lần đầu nấu cơm sau khi về nhà chồng sẽ như thế nào ??? 🆘</td>
+                                <td>05/11/2026 05:19</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/2012526666005364/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td>3 MÓN QUEN ĐỔI VỊ NHỜ GIẤM DO SON VIỆT BẮC FOOD  🍲 Canh chua c...</td>
+                                <td>05/11/2026 18:21</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02hgAWjk4Kapr1F85cRBqKDGR5W5Fn379rWHdvn3bJBadGAb5F1BjX9xH3ysW5UC7xl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>17</td>
+                                <td>BẢO QUẢN GIA VỊ ĐÚNG CÁCH, BẠN BIẾT CHƯA?  Việt Bắc Food hướng...</td>
+                                <td>05/12/2026 18:19</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0PHcujiDUZULaytghqN2YjwKYpqM9cthUpyxAdLZJ9HoEVVaMpFzJtRomc8Gqr23Yl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>18</td>
+                                <td>Dầu hào Việt Bắc Food - vị nhà ❤️ #VietBacFood #DauHaoVietBac ...</td>
+                                <td>05/13/2026 05:05</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/837422472262539/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>19</td>
+                                <td>XỐT MÈ RANG VIỆT BẮC FOOD — THƠM BÙI VỊ MÈ, TRÒN VỊ BỮA ĂN Xốt...</td>
+                                <td>05/13/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0ijKiaTcGuSiadbaxSVh2XtKW4hfM1kE1RtFyVEcce1KtwvcFVJGHnhk3S6ofscnQl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td>MÙI GIA VỊ NÀO LÀM BẠN NHỚ NHÀ NHẤT? 💛 Có những mùi hương chỉ ...</td>
+                                <td>05/14/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid024C7qozuihFPnAYsRNUQGR53bNpMxov8Lk5GsaScfpwt3C6rCQkqVcSPzTzpJrcfpl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>21</td>
+                                <td>Chí Chương Việt Bắc Food đã xâm nhập vào thị trường như thế nà...</td>
+                                <td>05/15/2026 05:35</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/2068802860739777/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>22</td>
+                                <td>COMBO GIA VỊ CHO NGÀY BẬN RỘN — DẦU HÀO & NƯỚC TƯƠNG ✨ Tuần mớ...</td>
+                                <td>05/15/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid033kzwjQ4VaRmWuzBsuup18vSVWgCvJtjwMzp8CMFHsPzv59fiyrN2Df6EaRikDS5Zl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>23</td>
+                                <td>MỘT CHAI Nước tương DÙNG ĐƯỢC CHO NHỮNG MÓN NÀO? ✨ Nước tương ...</td>
+                                <td>05/16/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02YXWgFkAJoLkZkZqhVbesPSPPh63THtufosYLMPcoSwuMYCQK3DmF8N5koRRKE4H1l&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>24</td>
+                                <td>🌶️ CHÍ CHƯƠNG VIỆT BẮC: CAY ĐẬM ĐÀ – NGON ĐÚNG ĐIỆU ĐẤT CẢNG! ...</td>
+                                <td>05/17/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02JB7WX1a6mPzLAreb9HW6iky89JQvZXvQfCPanpcwnffqANbSMZGouXis6gFHbeKil&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>25</td>
+                                <td>🍯 TƯƠNG ĐEN VIỆT BẮC: SÁNH QUYỆN ĐẬM ĐÀ – NÂNG TẦM MỌI MÓN NGO...</td>
+                                <td>05/19/2026 03:16</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0QdvXD2MtCgEq7VS9o7znWJeEiEWL3taCAcYDGUkM8Z9ojy8VKMVhLEFesbUKeJCAl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>26</td>
+                                <td>VIỆT BẮC: CHẤT LƯỢNG THƯỢNG HẠNG TẬN TÂM PHỤC VỤ  Tại Việt Bắc...</td>
+                                <td>05/19/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02JTGzcEur1FxkB9132JsTT43FVWFcH4xR18Pmfvyo5gtHCueu3oDf5DLgJ8whwypDl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>27</td>
+                                <td>🐙 THÁCH THỨC MỌI MÓN HẢI SẢN VỚI MUỐI ỚT CHANH VIỆT BẮC! 🐙  Hô...</td>
+                                <td>05/20/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid03r8kE8h8ESKbwVr4ARazE4mP1J4kEnLRWhYySYvJTRq7LykbUXWxdM5nRtWngWc3l&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>28</td>
+                                <td>Thử thách mukbang cùng tương cà Việt Bắc Food 😋 #ViệtBawcsFood...</td>
+                                <td>05/21/2026 02:45</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/3145854085803610/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>29</td>
+                                <td>Không biết món ăn ngon cỡ nào… cho đến khi chấm thử cùng gia v...</td>
+                                <td>05/21/2026 06:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/1313505390915500/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>30</td>
+                                <td>ĂN XANH CŨNG PHẢI NGON – CHỐT ĐƠN SỐT MÈ RANG, DÁNG XINH GỌN G...</td>
+                                <td>05/21/2026 22:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0dFJZrHpZVZUUQnaMsheiNxiHso9VMS8hx7pmPGSfC43wfBTkUhG6WXfJwQYwSALYl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>31</td>
+                                <td>🦀 HẢI SẢN TƯƠI NGON – PHẢI CÓ XỐT VIỆT BẮC "CHỐT ĐƠN"!  Đừng đ...</td>
+                                <td>05/22/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0374LSQUMe5aa58X4k116jxuEyXE36QBpXKPuSgiCceBE9rVnHCCGk6JwUTXypFNDfl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>32</td>
+                                <td>Đơn giản thôi, nhưng đúng là “combo quốc dân” của mọi buổi sán...</td>
+                                <td>05/23/2026 02:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/1258220276385543/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>33</td>
+                                <td>🏺 NƯỚC TƯƠNG VIỆT BẮC: HƠN CẢ MỘT GIA VỊ, ĐÓ LÀ NGHỆ THUẬT NÊM...</td>
+                                <td>05/23/2026 18:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02gE5AYTGkuLobiBwstdsdjKrPc5ydkm5SGPCKqTpmZjyF6SgJeCh7SjwqaD4CEWUGl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>34</td>
+                                <td>Tương ớt chua cay Hàn Quốc Việt Bắc – chuẩn vị ăn gì cũng cuốn...</td>
+                                <td>05/24/2026 02:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-circle-play" style="color: var(--success-color);"></i> &nbsp; Video
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/reel/935643299299501/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>35</td>
+                                <td>🥢 BÒ XÀO NGON HƠN NHỜ… DẦU HÀO VIỆT BẮC FOOD 🤤  Đi làm đầu tuầ...</td>
+                                <td>05/24/2026 18:13</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0CNdwZp8dtfUBdVB9RNkJuziCSkZi3m5Fda2Antg7FuNf3GWyTMWsaidPpyEsXM7il&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>36</td>
+                                <td>BIẾN SALAD THÀNH MÓN KHOÁI KHẨU – THỬ NGAY SỐT MÈ RANG VIỆT BẮ...</td>
+                                <td>04/27/2026 05:00</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0dZsNvk8FKAUXyQH8YY9HCyaLXB9FREa5tx9ALWjkEoiETdNk7TupDe95iiS3Wxswl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>37</td>
+                                <td>✨ CHỌN VIỆT BẮC FOOD – CHỌN SỰ AN TÂM TRONG TỪNG BỮA ĂN! Bắt đ...</td>
+                                <td>04/28/2026 21:07</td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0NbKbUvidzRGgxNV1McMeVFTFnrPwes8xkaPzzoQBGz4dmkrhV6zkhZx9GgWfVwTCl&id=61578509855300" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>38</td>
+                                <td>*(Không có tiêu đề)*</td>
+                                <td></td>
+                                <td>
+                                    <span class="badge-status" style="background: rgba(255, 255, 255, 0.04); color: var(--text-main); border: 1px solid var(--card-border); font-size: 0.72rem;">
+                                        <i class="fa-solid fa-image" style="color: var(--accent-primary);"></i> &nbsp; Ảnh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="https://www.facebook.com/share/p/19z4xjjRuq/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--accent-primary); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: var(--transition);" onmouseover="this.style.background='var(--accent-primary)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(6, 182, 212, 0.1)'; this.style.color='var(--accent-primary)';">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem bài viết
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: KẾ HOẠCH HÀNH ĐỘNG -->
         <div id="tab-action" class="dashboard-tab">
             <div class="insight-card" style="background: rgba(6, 182, 212, 0.05); border-color: rgba(6, 182, 212, 0.2);">
                 <div class="insight-header" style="color: var(--accent-primary); border-bottom: none; padding-bottom: 0;">
