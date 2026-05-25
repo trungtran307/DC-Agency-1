@@ -817,6 +817,26 @@
                 justify-content: center;
             }
         }
+
+        /* Specific column constraints to prevent wrapping on desktop */
+        @media (min-width: 1025px) {
+            /* Force TMĐT KPIs to remain in 1 row (4 columns) */
+            [id^="tab-tmdt-"] .kpi-grid {
+                grid-template-columns: repeat(4, 1fr) !important;
+            }
+            /* Force Social overview KPIs to flow into 3x2 grid (3 columns) */
+            #tab-social-overview .kpi-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            /* Force TMĐT Action Plan to show as 3 parallel columns */
+            #tab-tmdt-actions .action-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            /* Force Social Action Plan to show as 3 parallel columns */
+            #tab-social-action .action-container {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -883,13 +903,15 @@
     <!-- Main Panel -->
     <div class="main-panel">
         <header>
-            <div class="title-group">
+            <div class="title-group" style="width: 100%;">
                 <h1 id="panel-title">Báo Cáo TMĐT Tương Ớt Việt Bắc T5/2026</h1>
-                <p id="panel-subtitle">Dữ liệu tổng hợp tình trạng hoạt động TikTok Shop & Shopee</p>
-            </div>
-            <div id="active-report-badge" class="report-mode-badge">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span>Báo cáo TMĐT</span>
+                <div class="header-meta" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; flex-wrap: wrap; gap: 1.25rem; width: 100%;">
+                    <p id="panel-subtitle" style="margin: 0;">Dữ liệu tổng hợp tình trạng hoạt động TikTok Shop & Shopee</p>
+                    <div id="active-report-badge" class="report-mode-badge" style="margin: 0;">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Báo cáo TMĐT</span>
+                    </div>
+                </div>
             </div>
         </header>
 
