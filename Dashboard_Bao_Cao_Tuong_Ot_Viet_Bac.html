@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Báo Cáo Vận Hành - Tương Ớt Việt Bắc</title>
+    <!-- Google Fonts Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* Modern CSS variables & Reset */
+        :root {
+            --bg-main: #0b0f19;
+            --bg-sidebar: #0f1626;
+            --card-bg: rgba(20, 28, 47, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #6366f1;
+            --accent-secondary: #06b6d4;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --success-color: #10b981;
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --warning-color: #f59e0b;
+            --danger-color: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--card-border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #ff4e50 0%, #f9d423 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--text-main);
+            background-color: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .nav-item i {
+            font-size: 1.15rem;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--card-border);
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Main Content Panel */
+        .main-panel {
+            margin-left: 260px;
+            flex-grow: 1;
+            padding: 2.5rem;
+            max-width: calc(100% - 260px);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .title-group h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #f8fafc, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-group p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .channel-selector {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 0.35rem;
+            border-radius: 14px;
+            gap: 0.25rem;
+        }
+
+        .selector-btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .selector-btn:hover {
+            color: var(--text-main);
+        }
+
+        .selector-btn.active {
+            background-color: var(--accent-primary);
+            color: var(--text-main);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Dashboard Sections (Dynamic tabs) */
+        .dashboard-tab {
+            display: none;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .dashboard-tab.active {
+            display: flex;
+        }
+
+        /* KPI Cards Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .kpi-card:hover::after {
+            opacity: 1;
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .kpi-header i {
+            font-size: 1.25rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .kpi-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .kpi-footer {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .kpi-trend-up {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .kpi-trend-down {
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+
+        /* Platform Color Specifics */
+        .color-shopee { color: #ee4d2d !important; }
+        .color-tiktok { color: #000000 !important; }
+        .card-warning { border-left: 4px solid var(--warning-color); }
+        .card-danger { border-left: 4px solid var(--danger-color); }
+
+        /* Charts Section Layout */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .charts-row-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chart-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chart-container {
+            position: relative;
+            flex-grow: 1;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Action Plan Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .action-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1rem;
+        }
+
+        .action-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .action-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-op { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+        .badge-media { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3); }
+        .badge-aff { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+        .todo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            list-style: none;
+        }
+
+        .todo-item {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        .todo-item input[type="checkbox"] {
+            margin-top: 0.2rem;
+            accent-color: var(--accent-primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .todo-text {
+            flex-grow: 1;
+        }
+
+        .priority-high {
+            color: var(--danger-color);
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Custom Tables Styling */
+        .table-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            padding: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--card-border);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1.15rem 1rem;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .product-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+
+        .product-cell i {
+            font-size: 1.25rem;
+            color: var(--accent-secondary);
+        }
+
+        .badge-status {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-success { background: rgba(16, 185, 129, 0.12); color: var(--success-color); }
+        .status-warning { background: rgba(245, 158, 11, 0.12); color: var(--warning-color); }
+        .status-danger { background: rgba(239, 68, 68, 0.12); color: var(--danger-color); }
+
+        /* Notification & Alerts banner */
+        .alert-banner {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            border-left: 4px solid var(--danger-color);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .alert-content i {
+            font-size: 1.3rem;
+            color: var(--danger-color);
+        }
+
+        .alert-action-btn {
+            background: var(--danger-color);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .alert-action-btn:hover {
+            background: #e11d48;
+        }
+
+        /* Tooltips or generic UI */
+        .badge-platform {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-platform-shopee { background: rgba(238, 77, 45, 0.15); color: #ee4d2d; }
+        .badge-platform-tiktok { background: rgba(255, 255, 255, 0.15); color: #f8fafc; }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .charts-row, .charts-row-equal {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1.5rem;
+                gap: 1.5rem;
+            }
+            .main-panel {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 1.5rem;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Layout -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-fire"></i> Việt Bắc Agency
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="switchSidebarTab('overview')">
+                <i class="fa-solid fa-chart-line"></i> Tổng quan GMV
+            </li>
+            <li class="nav-item" onclick="switchSidebarTab('shopee-detail')">
+                <i class="fa-solid fa-bag-shopping color-shopee"></i> Kênh Shopee
+            </li>
+            <li class="nav-item" onclick="switchSidebarTab('tiktok-detail')">
+                <i class="fa-brands fa-tiktok"></i> Kênh TikTok Shop
+            </li>
+            <li class="nav-item" onclick="switchSidebarTab('actions')">
+                <i class="fa-solid fa-list-check"></i> Kế hoạch Hành động
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <p><strong>Dự án: Tương Ớt Việt Bắc</strong></p>
+            <p>Ngành: FMCG (Gia vị)</p>
+            <p>Cập nhật: 25/05/2026</p>
+        </div>
+    </div>
+
+    <!-- Main Content Panel -->
+    <div class="main-panel">
+        
+        <!-- Header -->
+        <header>
+            <div class="title-group">
+                <h1 id="panel-title">Báo Cáo Vận Hành Đa Kênh</h1>
+                <p id="panel-subtitle">Dữ liệu tổng hợp tình trạng hoạt động TikTok Shop & Shopee</p>
+            </div>
+            
+            <div class="channel-selector">
+                <button class="selector-btn active" id="btn-all" onclick="filterChannel('all')">Tổng hợp</button>
+                <button class="selector-btn" id="btn-shopee" onclick="filterChannel('shopee')">Shopee</button>
+                <button class="selector-btn" id="btn-tiktok" onclick="filterChannel('tiktok')">TikTok Shop</button>
+            </div>
+        </header>
+
+        <!-- Alert Notification for TikTok Violation (Dynamic visibility) -->
+        <div class="alert-banner" id="tiktok-alert">
+            <div class="alert-content">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <strong>CẢNH BÁO TÀI KHOẢN TIKTOK SHOP:</strong> Gian hàng hiện bị phạt <strong>190 điểm vi phạm</strong> (3 cảnh báo tỷ lệ hủy đơn cao) và chưa liên kết tài khoản chính thức.
+                </div>
+            </div>
+            <button class="alert-action-btn" onclick="switchSidebarTab('actions')">Xem việc cần làm</button>
+        </div>
+
+        <!-- 1. TAB: TỔNG QUAN -->
+        <div id="tab-overview" class="dashboard-tab active">
+            
+            <!-- KPIs Grid -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Tổng GMV Gộp 2 Sàn</span>
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="kpi-value">26.754.740đ</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +458.2%</span>
+                        <span style="color: var(--text-muted)">so với chu kỳ trước</span>
+                    </div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>GMV Thực tế Shopee</span>
+                        <i class="fa-solid fa-bag-shopping color-shopee"></i>
+                    </div>
+                    <div class="kpi-value">20.862.900đ</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +1,083.7%</span>
+                        <span>Đã xác nhận thực thu</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>GMV TikTok Shop</span>
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div class="kpi-value">2.901.440đ</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend-down"><i class="fa-solid fa-arrow-trend-down"></i> Bị nghẽn</span>
+                        <span>Chưa liên kết TK video</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Tỷ lệ chuyển đổi (CR)</span>
+                        <i class="fa-solid fa-filter"></i>
+                    </div>
+                    <div class="kpi-value">14.79%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend-up" style="color: var(--accent-secondary)"><i class="fa-solid fa-circle-check"></i> Đạt đỉnh</span>
+                        <span>FMCG Shopee xuất sắc</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title"><i class="fa-solid fa-chart-area"></i> Phân Bổ Doanh Thu Giữa 2 Sàn (GMV)</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="gmvComparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title"><i class="fa-solid fa-chart-pie"></i> Nguồn Traffic & Đơn Hàng</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trafficSourceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Performance Table -->
+            <div class="table-card">
+                <div class="chart-header">
+                    <span class="chart-title"><i class="fa-solid fa-trophy"></i> Bảng Vàng SKUs Chủ Lực (Hero SKUs) - Toàn Hệ Thống</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tên Sản Phẩm Hero</th>
+                                <th>Kênh Bán</th>
+                                <th>Đơn Giá</th>
+                                <th>Doanh Thu (GMV)</th>
+                                <th>Tỷ lệ chuyển đổi (CR)</th>
+                                <th>Trạng Thái Vận Hành</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <i class="fa-solid fa-pepper-hot"></i>
+                                        <span>Chí Chương Hải Phòng 500ml</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge-platform badge-platform-shopee">Shopee</span></td>
+                                <td>20.000đ</td>
+                                <td><strong>17.020.000đ</strong></td>
+                                <td>20.00%</td>
+                                <td><span class="badge-status status-success">🟢 Tăng trưởng cực mạnh</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <i class="fa-solid fa-cubes"></i>
+                                        <span>Dầu Hào Việt Bắc Can 2L</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge-platform badge-platform-tiktok">TikTok Shop</span></td>
+                                <td>60.000đ</td>
+                                <td><strong>995.800đ</strong></td>
+                                <td>16 món</td>
+                                <td><span class="badge-status status-success">🟢 Top 1 TikTok sỉ</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <i class="fa-solid fa-bottle-droplet"></i>
+                                        <span>Tương Ớt Việt Bắc 500ml</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge-platform badge-platform-shopee">Shopee</span></td>
+                                <td>15.000đ</td>
+                                <td><strong>994.000đ</strong></td>
+                                <td>5.78%</td>
+                                <td><span class="badge-status status-success">🟢 Bán chạy tự nhiên</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <i class="fa-solid fa-bottle-droplet"></i>
+                                        <span>Nước Tương Việt Bắc 2L</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge-platform badge-platform-shopee">Shopee</span></td>
+                                <td>38.000đ</td>
+                                <td><strong>928.000đ</strong></td>
+                                <td>8.47%</td>
+                                <td><span class="badge-status status-success">🟢 CR Cao - Cần bơm Traffic</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <i class="fa-solid fa-cubes"></i>
+                                        <span>Tương Đen Việt Bắc Can 2L</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge-platform badge-platform-shopee">Shopee</span></td>
+                                <td>35.000đ</td>
+                                <td><strong>784.000đ</strong></td>
+                                <td>4.65%</td>
+                                <td><span class="badge-status status-warning">🟡 Duy trì sỉ F&B</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- 2. TAB: CHI TIẾT SHOPEE -->
+        <div id="tab-shopee-detail" class="dashboard-tab">
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>GMV Đơn Hàng Đã Đặt</span>
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="kpi-value">23.084.500đ</div>
+                    <div class="kpi-footer">
+                        <span>Tỷ lệ rớt đơn cực thấp: ~9.6%</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Tổng số sản phẩm bán ra</span>
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                    <div class="kpi-value">977 sản phẩm</div>
+                    <div class="kpi-footer">
+                        <span>Trung bình khách mua 5 sp / đơn</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Lượt Xem Trang Sản Phẩm</span>
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <div class="kpi-value">29.604 lượt</div>
+                    <div class="kpi-footer">
+                        <span>Click (Traffic): 1.291 (CTR: 4.36%)</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Hiệu suất Đấu thầu Từ khóa</span>
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div class="kpi-value">ROAS: 2.46</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend-down">Chi Ads: 2.000.000đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shopee Ads analysis -->
+            <div class="charts-row-equal">
+                <div class="chart-card card-warning">
+                    <div class="chart-header">
+                        <span class="chart-title" style="color: var(--warning-color)"><i class="fa-solid fa-triangle-exclamation"></i> Điểm Nghẽn Vận Hành & Quảng Cáo</span>
+                    </div>
+                    <div class="todo-text" style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted);">
+                        <p style="margin-bottom: 0.8rem;"><strong style="color: var(--text-main);">ROAS Quảng cáo thấp (2.46):</strong> So với ngành gia vị FMCG cần ROAS từ 3.5 - 6.0. Hiện chi 2 triệu chỉ mang lại 5 triệu doanh thu Ads. Nguyên nhân là CTR ở mức trung bình khá (1.96%), do ảnh Thumbnail chưa áp Frame chiến dịch.</p>
+                        <p style="margin-bottom: 0.8rem;"><strong style="color: var(--text-main);">Gian hàng sơ sài:</strong> Thiếu Banner trang trí, Popup và chưa tối ưu SEO đồng bộ, dùng chung 1 video cho nhiều SKUs khiến tỷ lệ mua sắm tự nhiên chưa bứt phá.</p>
+                        <p><strong style="color: var(--text-main);">Hụt Traffic ở mã Tiềm năng:</strong> Nhóm Xốt Muối Chanh và Dầu Hào 500ml có Tỷ lệ chuyển đổi (CR) cực lớn (18% - 25%) nhưng doanh thu rất bé vì CTR quá thấp. Cần đổi Thumbnail ngay để kéo click.</p>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title"><i class="fa-solid fa-chart-column"></i> Hiệu Suất Nhóm SKUs Tốt vs Kém trên Shopee</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="shopeeSkusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3. TAB: CHI TIẾT TIKTOK SHOP -->
+        <div id="tab-tiktok-detail" class="dashboard-tab">
+            
+            <div class="kpi-grid">
+                <div class="kpi-card card-danger">
+                    <div class="kpi-header">
+                        <span>Doanh Thu (GMV)</span>
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <div class="kpi-value">2.901.440đ</div>
+                    <div class="kpi-footer">
+                        <span>100% từ Thẻ Sản phẩm Oganic</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card card-danger">
+                    <div class="kpi-header">
+                        <span>Doanh thu từ Video/Live</span>
+                        <i class="fa-solid fa-video-slash"></i>
+                    </div>
+                    <div class="kpi-value">0đ (0%)</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend-down">Cực kỳ nghiêm trọng</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card card-danger">
+                    <div class="kpi-header">
+                        <span>Điểm phạt vi phạm</span>
+                        <i class="fa-solid fa-hand"></i>
+                    </div>
+                    <div class="kpi-value">190 điểm</div>
+                    <div class="kpi-footer">
+                        <span>Có 3 cảnh báo hủy đơn hàng sỉ</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span>Đóng góp Affiliate KOC</span>
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="kpi-value">36.4%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-trend-up">Tín hiệu khả quan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row-equal">
+                <div class="chart-card card-danger">
+                    <div class="chart-header">
+                        <span class="chart-title" style="color: var(--danger-color)"><i class="fa-solid fa-bug"></i> Điểm Nghẽn Kỹ Thuật Hệ Thống TikTok</span>
+                    </div>
+                    <div class="todo-text" style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted);">
+                        <p style="margin-bottom: 0.8rem;"><strong style="color: var(--text-main);">Chưa khai báo Thông tin thuế:</strong> Lỗi setup cơ bản cực kỳ nghiêm trọng khiến hệ thống bị giới hạn chức năng phân bổ.</p>
+                        <p style="margin-bottom: 0.8rem;"><strong style="color: var(--text-main);">Chưa liên kết tài khoản TikTok chính thức:</strong> Kênh TikTok @tuongotvietbac hiện tại vẫn là kênh trắng (0 Video, 0 Follow). Đây là lý do chính khiến mảng Video và Live chưa ra số.</p>
+                        <p><strong style="color: var(--text-main);">190 Điểm Vi Phạm:</strong> Các đơn hàng sỉ có khối lượng lớn thường bị khách hủy do phí ship cao hoặc giao hàng chậm. Cần khiếu nại TikTok để gỡ điểm khẩn cấp tránh bị khóa shop.</p>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title"><i class="fa-solid fa-chart-bar"></i> Top 5 Sản Phẩm Bán Lẻ & Bán Sỉ Tốt Nhất trên TikTok</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="tiktokSkusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 4. TAB: KẾ HOẠCH HÀNH ĐỘNG -->
+        <div id="tab-actions" class="dashboard-tab">
+            
+            <div class="action-grid">
+                
+                <!-- BỘ PHẬN VẬN HÀNH -->
+                <div class="action-card card-danger">
+                    <div class="action-header">
+                        <i class="fa-solid fa-gears" style="font-size: 1.5rem; color: var(--accent-primary);"></i>
+                        <div>
+                            <div class="action-title">Bộ Phận Vận Hành (Operation)</div>
+                            <span class="action-badge badge-op">Vận hành</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="todo-list">
+                        <li class="todo-item">
+                            <input type="checkbox" checked disabled>
+                            <div class="todo-text">Cập nhật ngay mã số thuế cho TikTok Shop <span class="priority-high">Khẩn cấp</span></div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Liên kết tài khoản TikTok chính thức @tuongotvietbac để đồng bộ giỏ hàng và gỡ điểm phạt 190.</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Trang trí lại UI/UX gian hàng Shopee (Thiết kế Banner, Popup giới thiệu sản phẩm sỉ B2B).</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Điều chỉnh chiến lược giá bán sỉ cho các dòng Can 2L, tạo Combo mua sỉ linh hoạt.</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Tối ưu lại chiến dịch Shopee Ads để kéo ROAS lên trên 3.5.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BỘ PHẬN CONTENT & MEDIA -->
+                <div class="action-card card-warning">
+                    <div class="action-header">
+                        <i class="fa-solid fa-photo-film" style="font-size: 1.5rem; color: var(--accent-secondary);"></i>
+                        <div>
+                            <div class="action-title">Bộ Phận Content & Media</div>
+                            <span class="action-badge badge-media">Thiết kế & Video</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="todo-list">
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Thiết kế đồng loạt Thumbnail mới và áp Frame chiến dịch chuyên nghiệp cho cả 2 sàn Shopee & TikTok.</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Dừng dùng chung 1 video cho nhiều SKUs. Xây dựng video review riêng cho từng loại can 2L.</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Lên kịch bản sản xuất chuỗi Short-videos "bắt trend" cho mã phễu Tương Đen 500ml.</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Bổ sung mô tả rõ ràng, so sánh chi tiết cho dòng "Vị Cay Đặc Biệt" để thuyết phục khách hàng.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- BỘ PHẬN BOOKING & AFFILIATE -->
+                <div class="action-card">
+                    <div class="action-header">
+                        <i class="fa-solid fa-users-rectangle" style="font-size: 1.5rem; color: var(--success-color);"></i>
+                        <div>
+                            <div class="action-title">Bộ Phận Booking & Affiliate</div>
+                            <span class="action-badge badge-aff">Affiliate</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="todo-list">
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Thiết lập Kế hoạch Mở (Open Plan) với hoa hồng 10% tiêu chuẩn và 3% Ads trên TikTok Shop.</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Lên lịch Booking Livestream định kỳ với KOC mảng ăn uống cho mã Chí Chương Hải Phòng (CR: 20%).</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Tuyển dụng và mở rộng mạng lưới Affiliate Shopee (Mục tiêu nâng từ 1% hiện tại lên 8% GMV).</div>
+                        </li>
+                        <li class="todo-item">
+                            <input type="checkbox">
+                            <div class="todo-text">Gửi mẫu thử (Sampling) sản phẩm Can 2L cho các chủ quán ăn F&B trên TikTok để review sỉ.</div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Charts Initialization & Interaction Scripts -->
+    <script>
+        // Switch sidebar menu tab active status
+        function switchSidebarTab(tabName) {
+            // Remove active classes
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.dashboard-tab').forEach(tab => tab.classList.remove('active'));
+            
+            // Set active
+            if(tabName === 'overview') {
+                document.querySelector('.nav-menu li:nth-child(1)').classList.add('active');
+                document.getElementById('tab-overview').classList.add('active');
+                document.getElementById('panel-title').innerText = "Báo Cáo Vận Hành Đa Kênh";
+                document.getElementById('panel-subtitle').innerText = "Dữ liệu tổng hợp tình trạng hoạt động TikTok Shop & Shopee";
+                filterChannel('all');
+            } else if (tabName === 'shopee-detail') {
+                document.querySelector('.nav-menu li:nth-child(2)').classList.add('active');
+                document.getElementById('tab-shopee-detail').classList.add('active');
+                document.getElementById('panel-title').innerText = "Báo Cáo Chi Tiết Kênh Shopee";
+                document.getElementById('panel-subtitle').innerText = "Phân tích chuyển đổi phễu traffic, ads và hiệu quả SKUs trên Shopee";
+                filterChannel('shopee');
+            } else if (tabName === 'tiktok-detail') {
+                document.querySelector('.nav-menu li:nth-child(3)').classList.add('active');
+                document.getElementById('tab-tiktok-detail').classList.add('active');
+                document.getElementById('panel-title').innerText = "Báo Cáo Chi Tiết Kênh TikTok Shop";
+                document.getElementById('panel-subtitle').innerText = "Thông tin vi phạm hành chính, lỗi kỹ thuật và cơ cấu SKUs TikTok Shop";
+                filterChannel('tiktok');
+            } else if (tabName === 'actions') {
+                document.querySelector('.nav-menu li:nth-child(4)').classList.add('active');
+                document.getElementById('tab-actions').classList.add('active');
+                document.getElementById('panel-title').innerText = "Kế Hoạch Khắc Phục Điểm Nghẽn";
+                document.getElementById('panel-subtitle').innerText = "Danh sách công việc tuần tự để gỡ cảnh báo TikTok và tăng trưởng ROAS Shopee";
+            }
+        }
+
+        // Channel header selector buttons action
+        function filterChannel(channel) {
+            document.querySelectorAll('.selector-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if(channel === 'all') {
+                document.getElementById('btn-all').classList.add('active');
+                switchSidebarTab('overview');
+            } else if (channel === 'shopee') {
+                document.getElementById('btn-shopee').classList.add('active');
+                switchSidebarTab('shopee-detail');
+            } else if (channel === 'tiktok') {
+                document.getElementById('btn-tiktok').classList.add('active');
+                switchSidebarTab('tiktok-detail');
+            }
+        }
+
+        // --- CHART JS SETUP ---
+
+        // 1. Overview GMV Bar Comparison Chart
+        const gmvCtx = document.getElementById('gmvComparisonChart').getContext('2d');
+        const gmvComparisonChart = new Chart(gmvCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Shopee (Thực thu)', 'TikTok Shop'],
+                datasets: [{
+                    label: 'GMV (VNĐ)',
+                    data: [20862900, 2901440],
+                    backgroundColor: [
+                        'rgba(238, 77, 45, 0.85)', // Shopee Red Orange
+                        'rgba(99, 102, 241, 0.85)'  // Indigo
+                    ],
+                    borderColor: [
+                        '#ee4d2d',
+                        '#6366f1'
+                    ],
+                    borderWidth: 1.5,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Doanh thu: ' + context.raw.toLocaleString('vi-VN') + ' VNĐ';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8', font: { family: 'Inter' } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#f8fafc', font: { family: 'Inter', weight: '600' } }
+                    }
+                }
+            }
+        });
+
+        // 2. Traffic & Conversion Doughnut Chart
+        const trafficCtx = document.getElementById('trafficSourceChart').getContext('2d');
+        const trafficSourceChart = new Chart(trafficCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Thẻ sản phẩm (Tìm kiếm)', 'Ads quảng cáo Shopee', 'Affiliate (Tiếp thị sỉ)', 'Video / Live'],
+                datasets: [{
+                    data: [87, 12, 1, 0],
+                    backgroundColor: [
+                        '#6366f1',
+                        '#ee4d2d',
+                        '#f59e0b',
+                        '#f43f5e'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#151c2c'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#f8fafc', font: { family: 'Inter', size: 11 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+
+        // 3. Shopee SKUs Hero vs Bad Performers Bar Chart
+        const shopeeCtx = document.getElementById('shopeeSkusChart').getContext('2d');
+        const shopeeSkusChart = new Chart(shopeeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Chí Chương 500ml', 'Tương Đen 2L Can', 'Tương Ớt 2L Can', 'Nước Tương 2L', 'Tương Cà 2L', 'Xốt Muối Chanh', 'Dầu Hào 500ml'],
+                datasets: [{
+                    label: 'Doanh thu sản phẩm (VNĐ)',
+                    data: [16360000, 784000, 624000, 608000, 441900, 69000, 60000],
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(244, 63, 94, 0.8)',
+                        'rgba(244, 63, 94, 0.8)'
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#f8fafc' }
+                    }
+                }
+            }
+        });
+
+        // 4. TikTok SKUs Performance Bar Chart
+        const tiktokCtx = document.getElementById('tiktokSkusChart').getContext('2d');
+        const tiktokSkusChart = new Chart(tiktokCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Dầu Hào 2L Can', 'Tương Ớt 2L Can', 'Tương Đen 2L Can', 'Tương Đen 500ml', 'Tương Cà 2L', 'Nước Tương 500ml', 'Sốt Chua Ngọt 500ml'],
+                datasets: [{
+                    label: 'Doanh thu sản phẩm (VNĐ)',
+                    data: [995800, 531640, 300000, 228000, 225000, 24000, 44000],
+                    backgroundColor: [
+                        'rgba(6, 182, 212, 0.8)',
+                        'rgba(6, 182, 212, 0.8)',
+                        'rgba(6, 182, 212, 0.8)',
+                        'rgba(6, 182, 212, 0.8)',
+                        'rgba(6, 182, 212, 0.8)',
+                        'rgba(244, 63, 94, 0.8)',
+                        'rgba(244, 63, 94, 0.8)'
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#f8fafc' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
