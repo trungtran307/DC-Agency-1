@@ -29,16 +29,23 @@ function buildAll() {
     const rootDir = __dirname;
     let totalCompiled = 0;
 
-    // 1. Biên dịch System_Instruction.md ở thư mục gốc
-    const sysMd = path.join(rootDir, 'System_Instruction.md');
-    const sysJs = path.join(rootDir, 'System_Instruction.js');
-    if (fs.existsSync(sysMd)) {
-        console.log('🔄 Đang biên dịch System Instruction...');
-        if (compileFile(sysMd, sysJs)) {
-            totalCompiled++;
+    // 1. Biên dịch các File System Instruction ở thư mục gốc
+    const sysInstructions = [
+        { md: 'System_Instruction.md', js: 'System_Instruction.js', name: 'System Instruction (Agent 6.0)' },
+        { md: 'CEO_6.0_System_Instruction.md', js: 'CEO_6.0_System_Instruction.js', name: 'CEO 6.0 System Instruction' }
+    ];
+
+    for (const sys of sysInstructions) {
+        const sysMd = path.join(rootDir, sys.md);
+        const sysJs = path.join(rootDir, sys.js);
+        if (fs.existsSync(sysMd)) {
+            console.log(`🔄 Đang biên dịch ${sys.name}...`);
+            if (compileFile(sysMd, sysJs)) {
+                totalCompiled++;
+            }
+        } else {
+            console.log(`⚠ Không tìm thấy file ${sys.md} ở thư mục gốc.`);
         }
-    } else {
-        console.log('⚠ Không tìm thấy file System_Instruction.md ở thư mục gốc.');
     }
 
     console.log('\n🔄 Đang tìm kiếm các thư mục Kỹ năng (Skill *)...');

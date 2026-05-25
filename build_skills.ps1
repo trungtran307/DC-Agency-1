@@ -5,20 +5,27 @@ if ([string]::IsNullOrEmpty($rootDir)) {
 }
 $totalCompiled = 0
 
-# 1. System_Instruction.md
-$sysMd = Join-Path $rootDir "System_Instruction.md"
-$sysJs = Join-Path $rootDir "System_Instruction.js"
-if (Test-Path $sysMd) {
-    Write-Host "-> Dang bien dich System Instruction..."
-    $content = [System.IO.File]::ReadAllText($sysMd, [System.Text.Encoding]::UTF8)
-    $bytes = [System.Text.Encoding]::UTF8.GetBytes($content)
-    $base64 = [Convert]::ToBase64String($bytes)
-    $jsContent = "export const content = `"$base64`";`n"
-    [System.IO.File]::WriteAllText($sysJs, $jsContent, [System.Text.Encoding]::UTF8)
-    Write-Host "   [OK] Bien dich thanh cong: System_Instruction.md -> System_Instruction.js" -ForegroundColor Green
-    $totalCompiled++
-} else {
-    Write-Host "   [WARN] Khong tim thay file System_Instruction.md o thu muc goc." -ForegroundColor Yellow
+# 1. Biên dịch các File System Instruction ở thư mục gốc
+$sysInstructions = @(
+    @{ md = "System_Instruction.md"; js = "System_Instruction.js"; name = "System Instruction (Agent 6.0)" },
+    @{ md = "CEO_6.0_System_Instruction.md"; js = "CEO_6.0_System_Instruction.js"; name = "CEO 6.0 System Instruction" }
+)
+
+foreach ($sys in $sysInstructions) {
+    $sysMd = Join-Path $rootDir $sys.md
+    $sysJs = Join-Path $rootDir $sys.js
+    if (Test-Path $sysMd) {
+        Write-Host "-> Dang bien dich $($sys.name)..."
+        $content = [System.IO.File]::ReadAllText($sysMd, [System.Text.Encoding]::UTF8)
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($content)
+        $base64 = [Convert]::ToBase64String($bytes)
+        $jsContent = "export const content = `"$base64`";`n"
+        [System.IO.File]::WriteAllText($sysJs, $jsContent, [System.Text.Encoding]::UTF8)
+        Write-Host "   [OK] Bien dich thanh cong: $($sys.md) -> $($sys.js)" -ForegroundColor Green
+        $totalCompiled++
+    } else {
+        Write-Host "   [WARN] Khong tim thay file $($sys.md) o thu muc goc." -ForegroundColor Yellow
+    }
 }
 
 Write-Host "`n-> Dang tim kiem cac thu muc Ky nang (Skill *)..."
