@@ -97,7 +97,7 @@ var rawBriefMarkdown = `
 
 ### 5. Ngân sách & Ràng buộc Chiến dịch (Budget & Constraints)
 *Các thông số giới hạn thực thi dự án.*
-* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** 30.000.000 VNĐ/tháng.
+* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** 5.000.000 VNĐ/tháng.
 * **Thời gian mong muốn triển khai:** Từ ngày 01/06/2026, thời gian chạy thử nghiệm chiến dịch kéo dài trong 3 tháng.
 * **Ràng buộc đặc thù khác (nếu có):**
   - Tất cả hình ảnh và video quảng bá phải sử dụng hình ảnh thực tế của đội ngũ Đất Cảng Agency hoặc các dự án thật đã triển khai.
