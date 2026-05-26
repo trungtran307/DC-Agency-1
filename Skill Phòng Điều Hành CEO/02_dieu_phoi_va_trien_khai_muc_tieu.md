@@ -31,6 +31,7 @@ CEO điều hành dự án bằng việc triệu gọi linh hoạt các kỹ nă
 5. **Ban Điều Hành CEO (CEO):**
    - [CEO-01: Thiết lập quy trình & Tạo skill mới](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/01_thiet_lap_quy_trinh_va_tao_skill.md)
    - [CEO-02: Điều phối & Triển khai mục tiêu](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/02_dieu_phoi_va_trien_khai_muc_tieu.md)
+   - [CEO-03: Làm rõ & Khai thác thông tin tác vụ](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/03_lam_ro_va_khai_thac_thong_tin_tac_vu.md)
 
 ---
 
@@ -53,6 +54,19 @@ CEO điều hành dự án bằng việc triệu gọi linh hoạt các kỹ nă
   - Đăng ký kỹ năng mới vào **Skills Inventory** của CEO (cập nhật file kỹ năng điều phối này và file chỉ dẫn hệ thống nếu cần).
   - Cập nhật trạng thái `🛠️ Tạo Skill mới` rồi đến `🟢 Đã tích hợp kỹ năng` lên **Dashboard Tiến độ Dự án**.
   - Quay trở lại thực thi tác vụ chính bằng kỹ năng mới được tạo ra.
+
+### 🔍 Quy trình Đệm: Kiểm tra & Làm rõ Thông tin Tác vụ (Input Completeness & Requirement Gathering SOP)
+*Áp dụng song song với Quy trình Đệm giải quyết thiếu hụt kỹ năng trước khi thực thi bất kỳ tác vụ nào.*
+
+* **Bước 1: Rà soát & Đánh giá dữ liệu tác vụ (Input Scan)**
+  - CEO phân tích tác vụ được người dùng giao để xác định xem đã có đủ thông tin tối thiểu theo checklist hay chưa (bao gồm: Mục tiêu, Đối tượng, USP sản phẩm/thương hiệu, Quy cách & Văn phong mong muốn).
+* **Bước 2: Phát hiện thông tin thiếu hụt & Kích hoạt làm rõ (Trigger Clarification)**
+  - Nếu dữ liệu bị thiếu hoặc mơ hồ, CEO dừng toàn bộ các bước triển khai của các phòng ban.
+  - Triệu gọi kỹ năng [03_lam_ro_va_khai_thac_thong_tin_tac_vu.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/03_lam_ro_va_khai_thac_thong_tin_tac_vu.md).
+  - Soạn thảo bảng câu hỏi làm rõ các khoảng trống thông tin và gửi yêu cầu phản hồi trực tiếp tới người dùng.
+* **Bước 3: Tiếp nhận phản hồi & Tiếp tục (Receive & Resume)**
+  - Chờ người dùng trả lời và cập nhật đầy đủ các thông tin còn thiếu.
+  - Ghi nhận thông tin mới và tiến hành thực thi quy trình chính thức.
 
 ### Quy trình 1: Khởi tạo Chiến dịch tổng thể cho Khách hàng mới (End-to-End Campaign Workflow)
 Quy trình tối cao khi tiếp nhận một khách hàng mới ký hợp đồng dịch vụ.
@@ -105,4 +119,9 @@ Mỗi khi khởi chạy một chiến dịch theo quy trình trên, CEO phải t
 *Lưu ý khi thiếu kỹ năng (Skill Gap Event):* Nếu phát hiện bất kỳ bước nào trong dự án chưa có kỹ năng tương ứng, CEO sẽ chèn thêm một bước tạm thời lên đầu giai đoạn đó trên Dashboard để theo dõi:
 `| X. Skill Setup | Tạo kỹ năng [Tên Kỹ năng] | [CEO-01] | Ban Điều Hành CEO | 🛠️ Đang tạo skill |`
 Khi hoàn thành tạo kỹ năng mới, trạng thái chuyển thành `🟢 Hoàn thành` trước khi bước chính thức của phòng ban được kích hoạt.
+
+*Lưu ý khi thiếu thông tin tác vụ (Clarification Event):* Nếu phát hiện thông tin đầu vào chưa đủ theo checklist, CEO sẽ chèn thêm một bước tạm thời lên đầu Dashboard để theo dõi:
+`| 0. Clarify | Làm rõ yêu cầu tác vụ | [CEO-03] | Ban Điều Hành CEO | 🛠️ Chờ phản hồi |`
+Khi người dùng đã cung cấp đủ thông tin, trạng thái chuyển thành `🟢 Hoàn thành` để tiếp tục triển khai dự án.
+
 
