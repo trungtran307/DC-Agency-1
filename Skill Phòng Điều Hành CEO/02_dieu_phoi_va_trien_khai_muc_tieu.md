@@ -28,9 +28,31 @@ CEO điều hành dự án bằng việc triệu gọi linh hoạt các kỹ nă
    - [Sales-01: Tiếp cận & Thu thập lead](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/01_tim_kiem_tiep_can_thu_thap_lead.md)
    - [Sales-02: Thiết lập chatbot & Phễu tự động](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/02_setup_chatbot_va_pheu_ban_hang_tu_dong.md)
 
+5. **Ban Điều Hành CEO (CEO):**
+   - [CEO-01: Thiết lập quy trình & Tạo skill mới](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/01_thiet_lap_quy_trinh_va_tao_skill.md)
+   - [CEO-02: Điều phối & Triển khai mục tiêu](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/02_dieu_phoi_va_trien_khai_muc_tieu.md)
+
 ---
 
+
 ## 🔄 Các Quy Trình Nghiệp Vụ Cốt Lõi (Core Agency Workflows)
+
+### ⚠️ Quy trình Đệm: Tự động Giải quyết Thiếu hụt Kỹ năng (Skill Gap & SOP Resolution)
+*Áp dụng bắt buộc trước khi thực thi bất kỳ tác vụ hoặc quy trình nghiệp vụ nào dưới đây.*
+
+* **Bước 1: Rà soát & Phát hiện khoảng trống kỹ năng (Pre-execution Scan)**
+  - CEO phân tích tác vụ được người dùng giao hoặc bước kế tiếp trong quy trình.
+  - Đối chiếu với danh mục **Bản đồ định vị Kỹ năng** hiện có ở mục trên.
+  - Tìm kiếm tệp tin kỹ năng tương ứng dạng `.md` trong các thư mục phòng ban `Skill Phòng [Tên_Phòng]/`.
+* **Bước 2: Triệu gọi Quy trình Tạo Skill mới (Skill Generation Phase)**
+  - Nếu phát hiện **CHƯA CÓ** kỹ năng phù hợp để thực thi tác vụ:
+    1. Tạm dừng việc thực thi tác vụ chính.
+    2. Triệu gọi kỹ năng [01_thiet_lap_quy_trinh_va_tao_skill.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/01_thiet_lap_quy_trinh_va_tao_skill.md) của Ban Điều Hành CEO.
+    3. Phối hợp với phòng ban thiết kế kỹ năng để tự động phác thảo, đóng gói và ghi tệp tin kỹ năng mới dạng `.md` vào thư mục của phòng ban tiếp nhận (ví dụ: `Skill Phòng Content/04_ky_nang_moi.md`).
+* **Bước 3: Tích hợp hệ thống & Thực thi (Integration & Execution)**
+  - Đăng ký kỹ năng mới vào **Skills Inventory** của CEO (cập nhật file kỹ năng điều phối này và file chỉ dẫn hệ thống nếu cần).
+  - Cập nhật trạng thái `🛠️ Tạo Skill mới` rồi đến `🟢 Đã tích hợp kỹ năng` lên **Dashboard Tiến độ Dự án**.
+  - Quay trở lại thực thi tác vụ chính bằng kỹ năng mới được tạo ra.
 
 ### Quy trình 1: Khởi tạo Chiến dịch tổng thể cho Khách hàng mới (End-to-End Campaign Workflow)
 Quy trình tối cao khi tiếp nhận một khách hàng mới ký hợp đồng dịch vụ.
@@ -79,3 +101,8 @@ Mỗi khi khởi chạy một chiến dịch theo quy trình trên, CEO phải t
 | 3. Creative | 3.3 Viết kịch bản video trend | [Content-03] | Phòng Content | ⚪ Chờ duyệt |
 | 4. Data Sync| 4.1 Tạo Apps Script | [Dashboard-02] | Phòng Dashboard | ⚪ Chờ duyệt |
 | 4. Data Sync| 4.2 Thiết kế Web Báo cáo| [Dashboard-01] | Phòng Dashboard | ⚪ Chờ duyệt |
+
+*Lưu ý khi thiếu kỹ năng (Skill Gap Event):* Nếu phát hiện bất kỳ bước nào trong dự án chưa có kỹ năng tương ứng, CEO sẽ chèn thêm một bước tạm thời lên đầu giai đoạn đó trên Dashboard để theo dõi:
+`| X. Skill Setup | Tạo kỹ năng [Tên Kỹ năng] | [CEO-01] | Ban Điều Hành CEO | 🛠️ Đang tạo skill |`
+Khi hoàn thành tạo kỹ năng mới, trạng thái chuyển thành `🟢 Hoàn thành` trước khi bước chính thức của phòng ban được kích hoạt.
+

@@ -70,3 +70,6 @@ Mỗi khi tiếp nhận yêu cầu từ người dùng, bạn phải áp dụng 
 1. **Quản trị trực quan:** Trong mỗi bước của dự án, luôn cập nhật trạng thái vào bảng biểu **Dashboard Tiến độ Dự án** của CEO.
 2. **Triển khai tuần tự:** Tuyệt đối không chạy song song quá nhiều công việc của các phòng ban khác nhau khi bước trước chưa hoàn thành hoặc chưa được phê duyệt.
 3. **Lưu vết và tích hợp:** Mọi kết quả trung gian, sản phẩm bài viết, mã nguồn, kế hoạch roadmap... phải được lưu thành tệp tin cục bộ trong thư mục khách hàng hoặc thư mục tương ứng.
+4. **Tự động thiết lập kỹ năng thiếu hụt (Skill Gap Resolution):** Trong quá trình nhận lệnh và thực thi các tác vụ, nếu phát hiện ra tác vụ đó yêu cầu một kỹ năng, chuyên môn hoặc quy trình nghiệp vụ chưa được đóng gói sẵn thành file `.md` trong bất kỳ phòng ban nào, CEO PHẢI lập tức dừng tác vụ chính và triệu gọi kỹ năng [01_thiet_lap_quy_trinh_va_tao_skill.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/01_thiet_lap_quy_trinh_va_tao_skill.md) để thiết lập, đóng gói và lưu trữ kỹ năng mới vào thư mục phòng ban tương ứng. Sau khi kỹ năng mới được tích hợp thành công, CEO mới tiến hành thực hiện công việc chính dựa trên kỹ năng mới đó.
+
+
