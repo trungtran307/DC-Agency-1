@@ -1,0 +1,612 @@
+# HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG GOOGLE APPS SCRIPT NHẬP CLIENT BRIEF (1 FILE DUY NHẤT)
+
+Tài liệu này cung cấp mã nguồn Google Apps Script kết hợp (Single-File) giúp bạn thiết lập công cụ nhập và định dạng tự động bản Client Brief từ file Markdown sang Google Trang tính.
+
+---
+
+## BƯỚC 1: Cài đặt Apps Script trên Google Trang tính
+
+1. **Mở Google Trang tính** (Google Sheets) của bạn.
+2. Trên thanh thực đơn, chọn **Tiện ích mở rộng** (Extensions) > **Apps Script**.
+3. Tại giao diện chỉnh sửa mã:
+   - Nếu bạn đã có menu của Đất Cảng Agency từ tệp trước, bạn chỉ cần sao chép thêm các hàm hoặc thay thế toàn bộ bằng mã nguồn kết hợp dưới đây (đã tích hợp cả menu nhập bài viết và menu nhập Client Brief).
+   - Sao chép toàn bộ mã trong mục **MÃ NGUỒN LIÊN KẾT TÍCH HỢP (CHỈ 1 FILE DUY NHẤT)** và dán đè vào tệp `Mã.gs` (hoặc `Code.gs`).
+4. Nhấn biểu tượng **Lưu** (hình đĩa mềm) hoặc bấm tổ hợp phím `Ctrl + S`.
+5. Tắt tab Apps Script và quay trở lại Google Trang tính. **Tải lại trang (F5)** để thanh công cụ cập nhật.
+
+---
+
+## BƯỚC 2: Hướng dẫn sử dụng
+
+1. Sau khi F5 trang tính, nhấn vào **Đất Cảng Agency Tools** > chọn **Nhập Client Brief (Markdown)**.
+2. Trong lần đầu tiên, tiến hành cấp quyền truy cập theo yêu cầu của Google (Ủy quyền ứng dụng).
+3. Hộp thoại màu đen hiện đại (Dark Mode) hiện lên. Bạn dán nội dung Markdown của bản Client Brief đã khảo sát (như tệp `Mau_Brief_Client_Chuan.md` đã điền thông tin) vào ô nhập liệu.
+4. Nhấn **Nhập và định dạng**.
+5. Hệ thống sẽ tự động tạo một trang tính mới mang tên dạng **BRIEF - [Tên Thương Hiệu]** (hoặc `BRIEF - Khách hàng mới`), tự động bóc tách từng phần thông tin, thiết lập biểu ngữ chính và định dạng các thẻ nội dung với màu sắc Amber/Obsidian sang trọng, dễ đọc.
+6. Hộp thoại tự động đóng sau khi hoàn tất.
+
+---
+
+## MÃ NGUỒN LIÊN KẾT TÍCH HỢP (CHỈ 1 FILE DUY NHẤT)
+
+```javascript
+/**
+ * Tạo Menu tùy chỉnh trên thanh công cụ Google Sheets khi mở file
+ */
+function onOpen() {
+  var ui = SpreadsheetApp.getUi();
+  ui.createMenu('Đất Cảng Agency Tools')
+      .addItem('Nhập bài viết (Markdown)', 'showImportDialog')
+      .addItem('Nhập Client Brief (Markdown)', 'showBriefDialog')
+      .addToUi();
+}
+
+/**
+ * Hiển thị Hộp thoại nhập nội dung bài viết dạng Modal
+ */
+function showImportDialog() {
+  var htmlContent = getDialogHtml('Nhập bài viết từ file Markdown (.md)', '9_bai_viet_gioi_thieu_Dat_Cang_Agency.md', 'importMarkdown');
+  var html = HtmlService.createHtmlOutput(htmlContent)
+      .setWidth(600)
+      .setHeight(480)
+      .setTitle('Đất Cảng Agency - Nội dung truyền thông');
+  SpreadsheetApp.getUi().showModalDialog(html, 'Nhập bài viết từ file Markdown (.md)');
+}
+
+/**
+ * Hiển thị Hộp thoại nhập Client Brief dạng Modal
+ */
+function showBriefDialog() {
+  var htmlContent = getDialogHtml('Nhập Client Brief từ file Markdown (.md)', 'Mau_Brief_Client_Chuan.md', 'importBrief');
+  var html = HtmlService.createHtmlOutput(htmlContent)
+      .setWidth(600)
+      .setHeight(480)
+      .setTitle('Đất Cảng Agency - Client Briefing');
+  SpreadsheetApp.getUi().showModalDialog(html, 'Nhập Client Brief từ file Markdown (.md)');
+}
+
+/**
+ * Hàm chung trả về giao diện HTML Dark Mode cho hộp thoại dán nội dung
+ */
+function getDialogHtml(title, fileName, serverFunction) {
+  return `
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a; /* Nền tối sang trọng */
+      color: #e2e8f0;
+      margin: 15px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    h3 {
+      color: #f59e0b; /* Màu Amber/Vàng hổ phách */
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 15px 0;
+      line-height: 1.4;
+    }
+    textarea {
+      width: 100%;
+      height: 270px;
+      background-color: #1e293b; /* Vùng nhập tối */
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 12px;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      resize: none;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+    #status {
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 350px;
+    }
+    .success {
+      color: #4ade80;
+    }
+    .error {
+      color: #f87171;
+    }
+    .info {
+      color: #f59e0b;
+    }
+    button {
+      background-color: #d97706;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s ease-in-out;
+    }
+    button:hover {
+      background-color: #b45309;
+    }
+    button:disabled {
+      background-color: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>${title}</h3>
+    <p>Sao chép toàn bộ nội dung trong file <b>${fileName}</b> (đã điền thông tin) và dán vào ô bên dưới:</p>
+    
+    <textarea id="mdInput" placeholder="Dán mã nguồn Markdown tại đây..."></textarea>
+    
+    <div class="footer">
+      <span id="status">Sẵn sàng nhập dữ liệu.</span>
+      <button id="importBtn" onclick="runImport()">Nhập và định dạng</button>
+    </div>
+  </div>
+
+  <script>
+    function runImport() {
+      var mdText = document.getElementById("mdInput").value.trim();
+      var btn = document.getElementById("importBtn");
+      var status = document.getElementById("status");
+      
+      if (!mdText) {
+        status.innerHTML = "Lỗi: Không tìm thấy nội dung để nhập!";
+        status.className = "error";
+        return;
+      }
+      
+      btn.disabled = true;
+      status.innerHTML = "Đang phân tích dữ liệu & định dạng trang tính...";
+      status.className = "info";
+      
+      google.script.run
+        .withSuccessHandler(function(responseMessage) {
+          status.innerHTML = responseMessage;
+          status.className = "success";
+          btn.disabled = false;
+          setTimeout(function() {
+            google.script.host.close();
+          }, 2500);
+        })
+        .withFailureHandler(function(error) {
+          status.innerHTML = "Lỗi thực thi: " + error.message;
+          status.className = "error";
+          btn.disabled = false;
+        })
+        .uiExecute('${serverFunction}', mdText);
+    }
+  </script>
+</body>
+</html>
+  `;
+}
+
+/**
+ * Hàm trung gian gọi hàm động từ phía client để tránh lỗi bảo mật
+ */
+function uiExecute(funcName, mdText) {
+  if (funcName === 'importMarkdown') {
+    return importMarkdown(mdText);
+  } else if (funcName === 'importBrief') {
+    return importBrief(mdText);
+  } else {
+    throw new Error("Không tìm thấy hàm tương thích: " + funcName);
+  }
+}
+
+/**
+ * Phân tích cấu trúc file Markdown thành mảng dữ liệu có cấu trúc
+ */
+function parseMarkdown(mdText) {
+  var posts = [];
+  var chunks = mdText.split(/---+\r?\n/);
+  
+  for (var i = 0; i < chunks.length; i++) {
+    var chunk = chunks[i].trim();
+    if (!chunk) continue;
+    if (chunk.indexOf("## ") === -1) continue;
+    
+    var nameMatch = chunk.match(/##\s*\d+\.\s*(.+)/);
+    if (!nameMatch) {
+      nameMatch = chunk.match(/##\s*(.+)/);
+    }
+    var styleMatch = chunk.match(/-\s*\*\*Văn phong\*\*:\s*(.+)/);
+    var strengthMatch = chunk.match(/-\s*\*\*Điểm mạnh\*\*:\s*(.+)/);
+    var titleMatch = chunk.match(/-\s*\*\*Tiêu đề\*\*:\s*(.+)/);
+    
+    var contentKey = "- **Nội dung**:";
+    var contentIdx = chunk.indexOf(contentKey);
+    var content = "";
+    if (contentIdx !== -1) {
+      content = chunk.substring(contentIdx + contentKey.length).trim();
+    }
+    
+    if (nameMatch && (styleMatch || strengthMatch || titleMatch || content)) {
+      posts.push({
+        name: nameMatch ? nameMatch[1].trim() : "",
+        style: styleMatch ? styleMatch[1].trim() : "",
+        strength: strengthMatch ? strengthMatch[1].trim() : "",
+        title: titleMatch ? titleMatch[1].trim() : "",
+        content: content
+      });
+    }
+  }
+  return posts;
+}
+
+/**
+ * Hàm chính nhập và định dạng cho BÀI VIẾT SOCIAL
+ */
+function importMarkdown(mdText) {
+  if (!mdText) {
+    throw new Error("Nội dung dán vào không được để trống!");
+  }
+  
+  var posts = parseMarkdown(mdText);
+  if (posts.length === 0) {
+    throw new Error("Không phân tích được bài viết nào hợp lệ! Hãy đảm bảo định dạng file dán vào chuẩn cấu trúc markdown.");
+  }
+  
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = "BÀI VIẾT SOCIAL";
+  var sheet = ss.getSheetByName(sheetName);
+  
+  if (sheet) {
+    sheet.clear();
+    sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).breakApart();
+  } else {
+    sheet = ss.insertSheet(sheetName);
+  }
+  
+  var wholeSheet = sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns());
+  wholeSheet.setFontFamily("Arial");
+  
+  // Banner tiêu đề
+  sheet.getRange("A1:F1").merge();
+  var titleCell = sheet.getRange("A1");
+  titleCell.setValue("HỆ THỐNG NỘI DUNG SOCIAL POST - ĐẤT CẢNG AGENCY");
+  titleCell.setBackground("#0f172a");
+  titleCell.setFontColor("#f8fafc");
+  titleCell.setFontSize(14);
+  titleCell.setFontWeight("bold");
+  titleCell.setHorizontalAlignment("center");
+  titleCell.setVerticalAlignment("middle");
+  sheet.setRowHeight(1, 55);
+  sheet.setRowHeight(2, 15);
+  
+  // Headers
+  var headers = ["STT", "Tác giả / Copywriter", "Văn phong", "Điểm mạnh cốt lõi", "Tiêu đề bài viết (Hook)", "Nội dung chi tiết bài đăng"];
+  var headerRange = sheet.getRange("A3:F3");
+  headerRange.setValues([headers]);
+  headerRange.setBackground("#1e293b");
+  headerRange.setFontColor("#ffffff");
+  headerRange.setFontWeight("bold");
+  headerRange.setFontSize(11);
+  headerRange.setHorizontalAlignment("center");
+  headerRange.setVerticalAlignment("middle");
+  sheet.setRowHeight(3, 35);
+  
+  var data = [];
+  for (var i = 0; i < posts.length; i++) {
+    var p = posts[i];
+    data.push([
+      (i + 1),
+      p.name,
+      p.style,
+      p.strength,
+      p.title,
+      p.content
+    ]);
+  }
+  
+  var startRow = 4;
+  var numRows = data.length;
+  var dataRange = sheet.getRange(startRow, 1, numRows, 6);
+  dataRange.setValues(data);
+  
+  dataRange.setFontSize(10);
+  dataRange.setVerticalAlignment("top");
+  
+  // Định dạng cột STT
+  var colSTT = sheet.getRange(startRow, 1, numRows, 1);
+  colSTT.setHorizontalAlignment("center");
+  colSTT.setFontWeight("bold");
+  colSTT.setFontColor("#475569");
+  
+  // Định dạng cột Copywriter
+  var colName = sheet.getRange(startRow, 2, numRows, 1);
+  colName.setFontWeight("bold");
+  colName.setHorizontalAlignment("center");
+  colName.setFontColor("#0f172a");
+  
+  // Định dạng cột Văn phong
+  var colStyle = sheet.getRange(startRow, 3, numRows, 1);
+  colStyle.setFontStyle("italic");
+  colStyle.setHorizontalAlignment("center");
+  colStyle.setFontColor("#0284c7");
+  
+  // Định dạng nội dung tự động wrap
+  var textRange = sheet.getRange(startRow, 4, numRows, 3);
+  textRange.setWrap(true);
+  textRange.setHorizontalAlignment("left");
+  
+  var colTitle = sheet.getRange(startRow, 5, numRows, 1);
+  colTitle.setFontWeight("bold");
+  colTitle.setFontColor("#0f172a");
+  
+  // Zebra striping
+  for (var i = 0; i < numRows; i++) {
+    var currentRow = startRow + i;
+    var rowRange = sheet.getRange(currentRow, 1, 1, 6);
+    if (i % 2 === 0) {
+      rowRange.setBackground("#ffffff");
+    } else {
+      rowRange.setBackground("#f8fafc");
+    }
+  }
+  
+  var tableRange = sheet.getRange(3, 1, numRows + 1, 6);
+  tableRange.setBorder(true, true, true, true, true, true, "#cbd5e1", SpreadsheetApp.BorderStyle.SOLID);
+  
+  sheet.setColumnWidth(1, 55);
+  sheet.setColumnWidth(2, 160);
+  sheet.setColumnWidth(3, 190);
+  sheet.setColumnWidth(4, 220);
+  sheet.setColumnWidth(5, 300);
+  sheet.setColumnWidth(6, 600);
+  
+  SpreadsheetApp.flush();
+  return "Đã import thành công " + numRows + " bài viết của các Copywriter vào sheet 'BÀI VIẾT SOCIAL'!";
+}
+
+/**
+ * --- PHẦN HÀM XỬ LÝ NHẬP VÀ ĐỊNH DẠNG CLIENT BRIEF ---
+ */
+
+/**
+ * Hàm phân tích cú pháp Markdown Client Brief thành các khối thông tin
+ */
+function parseBriefMarkdown(mdText) {
+  var lines = mdText.split(/\r?\n/);
+  var currentSection = "";
+  var currentSubSection = "";
+  var items = [];
+  var brandName = "Khách hàng mới";
+  
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].trim();
+    if (!line) continue;
+    
+    // Tìm tên thương hiệu ở phần đầu tiên
+    if (line.indexOf("* **Tên doanh nghiệp/Thương hiệu:**") !== -1) {
+      var nameVal = line.replace("* **Tên doanh nghiệp/Thương hiệu:**", "").trim();
+      if (nameVal && nameVal !== "[Điền tên chính thức và tên viết tắt thường dùng]") {
+        brandName = nameVal;
+      }
+    }
+    
+    // Phát hiện các mục tiêu đề lớn (H2)
+    if (line.startsWith("## ")) {
+      currentSection = line.replace("## ", "").trim();
+      currentSubSection = "";
+      continue;
+    }
+    
+    // Phát hiện tiêu đề nhỏ (H3)
+    if (line.startsWith("### ")) {
+      currentSubSection = line.replace("### ", "").trim();
+      continue;
+    }
+    
+    // Nhặt các thẻ thông tin có cấu trúc dạng * **Key:** Value hoặc - [ ] / - [x]
+    if (line.startsWith("* **") || line.startsWith("- **")) {
+      var parts = line.substring(2).split(":**");
+      if (parts.length >= 2) {
+        var key = parts[0].replace(/\*\*/g, "").trim();
+        var val = parts.slice(1).join(":**").trim();
+        items.push({
+          section: currentSection,
+          subSection: currentSubSection,
+          key: key,
+          value: val
+        });
+      }
+    } else if (line.startsWith("- [x] ") || line.startsWith("- [X] ") || line.startsWith("- [ ] ")) {
+      var checked = line.startsWith("- [x] ") || line.startsWith("- [X] ");
+      var text = line.substring(6).trim();
+      items.push({
+        section: currentSection,
+        subSection: currentSubSection,
+        key: "Yêu cầu / Lựa chọn",
+        value: (checked ? "☑️ [ĐÃ CHỌN] " : "⬜ [KHÔNG CHỌN] ") + text
+      });
+    }
+  }
+  return { brandName: brandName, items: items };
+}
+
+/**
+ * Hàm chính thực thi việc nhập và định dạng Client Brief lên Google Sheets
+ */
+function importBrief(mdText) {
+  if (!mdText) {
+    throw new Error("Nội dung Brief dán vào không được để trống!");
+  }
+  
+  var briefData = parseBriefMarkdown(mdText);
+  var brandName = briefData.brandName;
+  var items = briefData.items;
+  
+  if (items.length === 0) {
+    throw new Error("Không phân tích được thông tin brief hợp lệ! Vui lòng đảm bảo dán đúng cấu trúc tệp Mau_Brief_Client_Chuan.md.");
+  }
+  
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = "BRIEF - " + brandName.substring(0, 15); // Rút gọn tên sheet tránh quá dài
+  var sheet = ss.getSheetByName(sheetName);
+  
+  if (sheet) {
+    sheet.clear();
+    sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).breakApart();
+  } else {
+    sheet = ss.insertSheet(sheetName);
+  }
+  
+  // Set font family Arial chung
+  var wholeSheet = sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns());
+  wholeSheet.setFontFamily("Arial");
+  
+  // --- THIẾT KẾ BIỂU NGỮ CHÍNH - BANNER (Dòng 1) ---
+  sheet.getRange("A1:C1").merge();
+  var titleCell = sheet.getRange("A1");
+  titleCell.setValue("CLIENT BRIEFING - THƯƠNG HIỆU: " + brandName.toUpperCase());
+  titleCell.setBackground("#0f172a"); // Nền tối Obsidian
+  titleCell.setFontColor("#f59e0b"); // Nhấn màu vàng hổ phách Amber
+  titleCell.setFontSize(14);
+  titleCell.setFontWeight("bold");
+  titleCell.setHorizontalAlignment("center");
+  titleCell.setVerticalAlignment("middle");
+  sheet.setRowHeight(1, 60);
+  
+  sheet.setRowHeight(2, 15); // Khoảng trống ngăn cách
+  
+  // --- THIẾT KẾ CỘT TIÊU ĐỀ (Dòng 3) ---
+  var headers = ["Hạng mục khảo sát", "Yêu cầu chi tiết", "Nội dung phản hồi từ Client"];
+  var headerRange = sheet.getRange("A3:C3");
+  headerRange.setValues([headers]);
+  headerRange.setBackground("#1e293b"); // Slate đậm
+  headerRange.setFontColor("#ffffff");
+  headerRange.setFontWeight("bold");
+  headerRange.setFontSize(11);
+  headerRange.setHorizontalAlignment("center");
+  headerRange.setVerticalAlignment("middle");
+  sheet.setRowHeight(3, 35);
+  
+  var data = [];
+  var rowStyles = []; // Lưu lại các dòng tiêu đề phần để định dạng khác biệt
+  
+  var currentSec = "";
+  var currentSubSec = "";
+  var dataRowIdx = 4;
+  
+  for (var i = 0; i < items.length; i++) {
+    var item = items[i];
+    
+    // Nếu có sự chuyển đổi Section lớn (H2), chèn một dòng tiêu đề phân mục lớn
+    if (item.section !== currentSec) {
+      currentSec = item.section;
+      data.push([currentSec.toUpperCase(), "", ""]);
+      rowStyles.push({ row: dataRowIdx, type: "SECTION" });
+      dataRowIdx++;
+    }
+    
+    // Nếu có sự chuyển đổi SubSection (H3), chèn một dòng tiêu đề phụ
+    if (item.subSection && item.subSection !== currentSubSec) {
+      currentSubSec = item.subSection;
+      data.push(["   " + currentSubSec, "", ""]);
+      rowStyles.push({ row: dataRowIdx, type: "SUBSECTION" });
+      dataRowIdx++;
+    }
+    
+    data.push(["", item.key, item.value]);
+    rowStyles.push({ row: dataRowIdx, type: "DATA", idx: i });
+    dataRowIdx++;
+  }
+  
+  var numRows = data.length;
+  var dataRange = sheet.getRange(4, 1, numRows, 3);
+  dataRange.setValues(data);
+  
+  // --- ĐỊNH DẠNG TỪNG DÒNG (STYLES) ---
+  dataRange.setFontSize(10);
+  dataRange.setVerticalAlignment("top");
+  
+  for (var k = 0; k < rowStyles.length; k++) {
+    var style = rowStyles[k];
+    var r = style.row;
+    var rowRange = sheet.getRange(r, 1, 1, 3);
+    
+    if (style.type === "SECTION") {
+      // Định dạng cho dòng tiêu đề phần lớn (ví dụ: I. THÔNG TIN CHUNG)
+      rowRange.merge();
+      rowRange.setBackground("#334155"); // Xám Slate sáng hơn chút
+      rowRange.setFontColor("#f8fafc");
+      rowRange.setFontWeight("bold");
+      rowRange.setFontSize(11);
+      rowRange.setHorizontalAlignment("left");
+      sheet.setRowHeight(r, 28);
+    } 
+    else if (style.type === "SUBSECTION") {
+      // Định dạng tiêu đề phụ (ví dụ: 1. Mục tiêu Chiến dịch)
+      rowRange.merge();
+      rowRange.setBackground("#f1f5f9"); // Nền xám cực nhạt
+      rowRange.setFontColor("#0f172a");
+      rowRange.setFontWeight("bold");
+      rowRange.setFontSize(10);
+      rowRange.setHorizontalAlignment("left");
+      sheet.setRowHeight(r, 24);
+    } 
+    else {
+      // Dòng dữ liệu chi tiết
+      var cellKey = sheet.getRange(r, 2);
+      var cellValue = sheet.getRange(r, 3);
+      
+      cellKey.setFontWeight("bold");
+      cellKey.setFontColor("#475569");
+      cellKey.setHorizontalAlignment("left");
+      
+      cellValue.setFontColor("#0f172a");
+      cellValue.setWrap(true);
+      cellValue.setHorizontalAlignment("left");
+      
+      // Định dạng zebra cho các dòng dữ liệu để dễ phân biệt
+      if (style.idx % 2 === 0) {
+        rowRange.setBackground("#ffffff");
+      } else {
+        rowRange.setBackground("#f8fafc");
+      }
+    }
+  }
+  
+  // Set viền lưới
+  var tableRange = sheet.getRange(3, 1, numRows + 1, 3);
+  tableRange.setBorder(true, true, true, true, true, true, "#e2e8f0", SpreadsheetApp.BorderStyle.SOLID);
+  
+  // Set độ rộng cột hợp lý
+  sheet.setColumnWidth(1, 220); // Hạng mục lớn
+  sheet.setColumnWidth(2, 250); // Tiêu chí
+  sheet.setColumnWidth(3, 650); // Nội dung phản hồi
+  
+  SpreadsheetApp.flush();
+  return "Đã import và định dạng thành công Client Brief cho thương hiệu '" + brandName + "'!";
+}
+```
