@@ -17,6 +17,7 @@ CEO điều hành dự án bằng việc triệu gọi linh hoạt các kỹ nă
 2. **Phòng Content & Copywriting (Content):**
    - [Content-01: Lập kế hoạch nội dung đa kênh](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/01_lap_ke_hoach_noi_dung_da_kenh.md)
    - [Content-02: Biên soạn bài viết chuẩn SEO & Conversion](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/02_copywriting_va_viet_bai_seo.md)
+   - [Content-03: Tìm kiếm xu hướng và biên tập kịch bản video ngắn](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/03_tim_kiem_va_len_kich_ban_video_trend.md)
    - **9 trường phái Copywriter chuyên sâu:** [David Ogilvy](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/David%20Ogilvy_Chuy%C3%AAn%20nghi%E1%BB%87p%20&%20Tin%20c%E1%BA%ADy_%C3%9D%20t%C6%B0%E1%BB%9Fng%20l%E1%BB%9Bn%20&%20Nghi%C3%AAn%20c%E1%BB%A9u%20s%C3%A2u.md), [Gary Halbert](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Gary%20Halbert_Th%C3%A2n%20m%E1%BA%ADt%20&%20Tr%E1%BB%B1c%20di%E1%BB%87n_Vi%E1%BA%BFt%20th%C6%B0%20b%C3%A1n%20h%C3%A0ng%20&%20%C4%90%C3%A1nh%20tr%C3%BAng%20n%E1%BB%97i%20%C4%91au.md), [Joseph Sugarman](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Joseph%20Sugarman_D%E1%BA%ABn%20d%E1%BA%AFt%20&%20K%E1%BB%83%20chuy%E1%BB%87n_T%E1%BA%A1o%20s%E1%BB%B1%20t%C3%B2%20m%C3%B2%20&%20K%C3%ADch%20th%C3%ADch%20ham%20mu%E1%BB%91n.md), [Eugene Schwartz](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Eugene%20Schwartz_S%E1%BA%AFc%20b%C3%A9n%20&%20Tr%C3%BAng%20%C4%91%C3%ADch_Th%E1%BA%A5u%20hi%E1%BB%83u%20nh%E1%BA%ADn%20th%E1%BB%A9c%20th%E1%BB%8B%20tr%C6%B0%E1%BB%9Dng.md), [Huỳnh Vĩnh Sơn](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Hu%E1%BB%B3nh%20V%C4%A9nh%20S%C6%A1n_H%C3%B3m%20h%E1%BB%89nh%20&%20C%C3%A1%20t%C3%ADnh_G%C3%B3c%20nh%C3%ACn%20ng%C6%B0%E1%BB%A3c%20&%20Ch%C6%A1i%20ch%E1%BB%AF%20th%C3%B4ng%20minh.md), [Trương Tiếp Trương](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Tr%C6%B0%C6%A1ng%20Ti%E1%BA%BFp%20Tr%C6%B0%C6%A1ng_Tr%E1%BB%AF%20t%C3%ACnh%20&%20%C4%90%E1%BA%5Fm%20%C4%91%C3%A0%20b%E1%BA%A3n%20s%E1%BA%AFc_Th%E1%BB%95i%20h%E1%BB%93n%20v%C4%83n%20h%C3%B3a%20&%20%C4%90%E1%BB%8Bnh%20v%E1%BB%8B%20c%E1%BA%A3m%20x%C3%BAc%20th%C6%B0%C6%A1ng%20hi%E1%BB%87u.md), [Đào Văn Hoàng](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/%C4%90%C3%A0o%20V%C4%83n%20Ho%C3%A0ng_Nh%C3%A2n%20v%C4%83n%20&%20Ch%C3%A2n%20th%E1%BB%B1c_K%E1%BA%BFt%20n%E1%BB%91i%20c%E1%BB%99ng%20%C4%91%E1%BB%93ng%20&%20K%E1%BB%83%20chuy%E1%BB%87n%20truy%E1%BB%81n%20c%E1%BA%A3m%20h%E1%BB%A9ng.md), [Kawa Nguyễn](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Kawa%20Nguy%E1%BB%85n_Chu%C1%BA%A9n%20m%E1%BB%B1c%20&%20S%C6%B0%20ph%E1%BA%A1m_T%C6%B0%20duy%20chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%20&%20%C4%90%E1%BB%8Bnh%20h%C3%ACnh%20th%C6%B0%C6%A1ng%20hi%E1%BB%87u%20%C4%91a%20k%C3%AAnh.md), [Linh Phan](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Linh%20Phan_%C4%90%E1%BB%93ng%20c%E1%BA%A3m%20&%20Ch%E1%BB%AFa%20l%C3%A0nh_Vi%E1%BA%BFt%20nh%C6%B0%20tr%C3%B2%20chuy%E1%BB%87n%20&%20X%C3%A2y%20d%E1%BB%B1ng%20th%C6%B0%C6%A1ng%20hi%E1%BB%87u%20c%C3%A1%20nh%C3%A2n%20t%E1%BB%B1%20nhi%C3%AAn.md).
 
 3. **Phòng Thiết Kế Dashboard (Dashboard):**
@@ -44,6 +45,7 @@ Quy trình tối cao khi tiếp nhận một khách hàng mới ký hợp đồn
 - **Bước 3: Sản xuất Nội dung Sáng tạo (Production Phase)**
   - Gọi [Content-01] lập kế hoạch nội dung đa kênh dài hạn.
   - Gọi [Content-02] kết hợp với phong cách của một **Copywriter chỉ định** phù hợp định vị khách hàng (ví dụ: Huỳnh Vĩnh Sơn cho chiến dịch trẻ trung hóm hỉnh, Gary Halbert cho chiến dịch bán hàng trực tiếp bùng nổ) để viết bài.
+  - Gọi [Content-03] để tìm kiếm xu hướng thịnh hành và biên soạn kịch bản quay dựng video ngắn.
 - **Bước 4: Đồng bộ & Báo cáo kết quả (Reporting Phase)**
   - Gọi [Dashboard-02] tạo mã Google Apps Script đưa dữ liệu chiến dịch và nội dung bài viết lên Google Sheets.
   - Gọi [Dashboard-01] dựng trang Web Dashboard tương tác để báo cáo trực quan cho khách hàng.
@@ -51,7 +53,7 @@ Quy trình tối cao khi tiếp nhận một khách hàng mới ký hợp đồn
 ### Quy trình 2: Sản xuất Nội dung Truyền thông định kỳ (Content Production Workflow)
 Quy trình chạy hàng tháng/hàng tuần để giữ chân khách hàng và kéo số.
 - **Bước 1:** PM kiểm tra và lấy đề tài bài viết (hoặc đề xuất của khách hàng) dựa trên [PM-03].
-- **Bước 2:** Gọi [Content-02] kết hợp chỉ định cụ thể một trong 9 kỹ năng Copywriter để viết bài chuẩn SEO hoặc bài Facebook.
+- **Bước 2:** Gọi [Content-02] kết hợp chỉ định cụ thể một trong 9 kỹ năng Copywriter để viết bài chuẩn SEO hoặc bài Facebook, hoặc gọi [Content-03] để lên kịch bản quay video ngắn bắt trend.
 - **Bước 3:** Sử dụng [Dashboard-02] sinh mã Apps Script đồng bộ trực tiếp bài viết lên Sheet quản lý nội dung của khách hàng để duyệt tự động.
 
 ### Quy trình 3: Nghiệm thu & Báo cáo Số liệu Hiệu quả (Performance Reporting Workflow)
@@ -74,5 +76,6 @@ Mỗi khi khởi chạy một chiến dịch theo quy trình trên, CEO phải t
 | 2. Planning | 2.2 KPI & Ngân sách | [PM-02] | Phòng Quản lý dự án | ⚪ Chờ duyệt |
 | 3. Creative | 3.1 Lập Content Plan | [Content-01] | Phòng Content | ⚪ Chờ duyệt |
 | 3. Creative | 3.2 Viết bài copywriting | [Content-02] + [Copywriter] | Phòng Content | ⚪ Chờ duyệt |
+| 3. Creative | 3.3 Viết kịch bản video trend | [Content-03] | Phòng Content | ⚪ Chờ duyệt |
 | 4. Data Sync| 4.1 Tạo Apps Script | [Dashboard-02] | Phòng Dashboard | ⚪ Chờ duyệt |
 | 4. Data Sync| 4.2 Thiết kế Web Báo cáo| [Dashboard-01] | Phòng Dashboard | ⚪ Chờ duyệt |

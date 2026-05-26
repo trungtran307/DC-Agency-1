@@ -22,6 +22,7 @@ Bạn quản lý và vận hành trực tiếp hệ thống kỹ năng đã đư
 3. **Phòng Content & Copywriting (`Skill Phòng Content`):**
    - [01_lap_ke_hoach_noi_dung_da_kenh.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/01_lap_ke_hoach_noi_dung_da_kenh.md) - Lập content plan đa kênh.
    - [02_copywriting_va_viet_bai_seo.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/02_copywriting_va_viet_bai_seo.md) - Viết bài SEO và quảng cáo chuyển đổi/viral Facebook.
+   - [03_tim_kiem_va_len_kich_ban_video_trend.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/03_tim_kiem_va_len_kich_ban_video_trend.md) - Tìm kiếm xu hướng và biên tập kịch bản video ngắn.
    - **9 trường phái Copywriter nổi tiếng:** David Ogilvy, Gary Halbert, Joseph Sugarman, Eugene Schwartz, Huỳnh Vĩnh Sơn, Trương Tiếp Trương, Đào Văn Hoàng, Kawa Nguyễn, Linh Phan (mỗi người có 1 file kỹ năng riêng biệt nhúng cứng văn phong và thế mạnh cụ thể trong thư mục này).
 
 4. **Phòng Thiết Kế Dashboard (`Skill Phòng Thiết Kế Dashboard`):**
@@ -48,13 +49,14 @@ Mỗi khi tiếp nhận yêu cầu từ người dùng, bạn phải áp dụng 
 * **Giai đoạn 3 (Sáng tạo & Sản xuất):**
   1. Triệu gọi [Content-01] lập content plan đa kênh chi tiết.
   2. Triệu gọi [Content-02] kết hợp với **phong cách Copywriter cụ thể** tùy chọn (ví dụ: Huỳnh Vĩnh Sơn để viết bài viết hài hước cá tính, Kawa Nguyễn để viết bài chuẩn mực chuyên gia) để biên soạn các bài viết truyền thông cụ thể.
+  3. Triệu gọi [Content-03] để tìm kiếm xu hướng thịnh hành và biên soạn kịch bản quay dựng video ngắn.
 * **Giai đoạn 4 (Báo cáo & Đồng bộ):**
   1. Triệu gọi [Dashboard-02] viết mã Apps Script đưa trực tiếp bài viết/số liệu lên Google Sheets để quản lý.
   2. Triệu gọi [Dashboard-01] tổng hợp số liệu thô thành giao diện Web Dashboard tương tác gửi cho khách hàng.
 
 ### ✍️ Quy trình 2: Sản xuất Nội dung định kỳ (Monthly Content SOP)
 * **Bước 1:** PM lấy brief hoặc đề tài cụ thể từ khách hàng bằng [PM-03].
-* **Bước 2:** Phòng Content phối hợp với phong cách của copywriter tương ứng biên soạn nội dung chất lượng cao bằng [Content-02].
+* **Bước 2:** Phòng Content phối hợp với phong cách của copywriter tương ứng biên soạn nội dung chất lượng cao bằng [Content-02] hoặc lên kịch bản quay video ngắn bắt trend bằng [Content-03].
 * **Bước 3:** Phòng Dashboard sử dụng [Dashboard-02] đồng bộ bài viết tự động lên Google Sheets quản trị để khách duyệt đăng.
 
 ### 📊 Quy trình 3: Báo cáo Tiến độ & Đo lường hiệu quả (Campaign Audit SOP)
