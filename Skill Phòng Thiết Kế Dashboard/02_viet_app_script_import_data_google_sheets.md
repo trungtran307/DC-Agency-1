@@ -45,7 +45,7 @@ Mã script được tạo ra phải luôn tạo một Sheet mới thay vì ghi �
 
 ### 3. Thiết lập hệ thống thiết kế giao diện (Spreadsheet Design System)
 Trang tính tạo ra phải tuân thủ các quy tắc thiết kế thẩm mỹ cao:
-- **Bật đường lưới mặc định:** Luôn gọi lệnh `sheet.setGridlines(true)` để giữ giao diện bảng rõ ràng.
+- **Đường lưới mặc định:** Trang tính mới tạo trong Google Sheets luôn bật sẵn dòng lưới theo mặc định. Tuyệt đối không gọi lệnh `.setGridlines(true)` của Sheet vì hàm này không tồn tại trong API mặc định của Google Apps Script và sẽ gây lỗi runtime.
 - **Phông chữ đồng bộ:** Áp dụng một phông chữ hiện đại duy nhất cho toàn bộ bảng tính (khuyên dùng `Arial` hoặc `Roboto`).
 - **Banner Tiêu đề chính (Dòng 1):** 
   - Gộp các ô tương ứng với chiều rộng bảng (ví dụ: `A1:F1`).
