@@ -1,0 +1,391 @@
+# HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG GOOGLE APPS SCRIPT ĐỂ NHẬP BÀI VIẾT
+
+Tài liệu này cung cấp mã nguồn Google Apps Script và hướng dẫn chi tiết để bạn đưa toàn bộ 9 bài viết từ file Markdown (.md) lên Google Trang tính với giao diện chuyên nghiệp, đẹp mắt và được định dạng tự động.
+
+---
+
+## BƯỚC 1: Cài đặt Apps Script trên Google Trang tính
+
+1. **Mở Google Trang tính** (Google Sheets) của bạn.
+2. Trên thanh thực đơn, chọn **Tiện ích mở rộng** (Extensions) > **Apps Script**.
+3. Tại giao diện chỉnh sửa mã:
+   - Xóa bỏ toàn bộ mã mặc định có sẵn.
+   - Sao chép toàn bộ mã trong phần **[FILE: Code.gs]** dưới đây và dán vào tệp `Mã.gs` (hoặc `Code.gs`).
+4. Tạo thêm một tệp giao diện HTML:
+   - Nhấn vào dấu cộng **(+)** cạnh chữ "Thư viện" hoặc danh sách tệp bên trái, chọn **HTML**.
+   - Đặt tên tệp chính xác là: `ImportDialog` (không viết hoa tùy tiện, không thêm đuôi `.html`).
+   - Sao chép toàn bộ mã trong phần **[FILE: ImportDialog.html]** dưới đây dán đè vào nội dung tệp vừa tạo.
+5. Nhấn biểu tượng **Lưu** (hình đĩa mềm) hoặc bấm tổ hợp phím `Ctrl + S`.
+6. Tắt tab Apps Script và quay trở lại Google Trang tính. **Tải lại trang (F5)** để thanh công cụ cập nhật.
+
+---
+
+## BƯỚC 2: Hướng dẫn sử dụng
+
+1. Sau khi F5 trang tính, bạn sẽ thấy xuất hiện một thực đơn mới trên thanh công cụ có tên là: **Đất Cảng Agency Tools**.
+2. Nhấn vào **Đất Cảng Agency Tools** > chọn **Nhập bài viết (Markdown)**.
+3. Trong lần chạy đầu tiên, Google sẽ yêu cầu bạn cấp quyền truy cập (Ủy quyền ứng dụng):
+   - Nhấn **Tiếp tục** (Continue).
+   - Chọn tài khoản Google của bạn.
+   - Nhấn **Nâng cao** (Advanced) ở góc dưới > chọn **Đi tới Dự án không có tiêu đề (không an toàn)**.
+   - Nhấn **Cho phép** (Allow).
+4. Sau khi ủy quyền xong, nhấn lại **Đất Cảng Agency Tools** > **Nhập bài viết (Markdown)** một lần nữa.
+5. Một hộp thoại màu đen hiện đại (Dark Mode) hiện lên. Bạn chỉ cần mở tệp `9_bai_viet_gioi_thieu_Dat_Cang_Agency.md` ra, **sao chép toàn bộ nội dung** và **dán vào ô nhập liệu**, sau đó nhấn **Nhập và định dạng**.
+6. Hệ thống sẽ tự động tạo một trang tính mới có tên là **BÀI VIẾT SOCIAL**, tự động phân loại, nhập dữ liệu và căn chỉnh, tô màu dòng xen kẽ, tự động bật tính năng xuống dòng (Wrap text) vô cùng đẹp mắt. Hộp thoại sẽ tự động đóng sau khi hoàn tất.
+
+---
+
+## MÃ NGUỒN CÀI ĐẶT
+
+### [FILE: Code.gs]
+
+```javascript
+/**
+ * Tạo Menu tùy chỉnh trên thanh công cụ Google Sheets khi mở file
+ */
+function onOpen() {
+  var ui = SpreadsheetApp.getUi();
+  ui.createMenu('Đất Cảng Agency Tools')
+      .addItem('Nhập bài viết (Markdown)', 'showImportDialog')
+      .addToUi();
+}
+
+/**
+ * Hiển thị Hộp thoại nhập nội dung dạng Modal
+ */
+function showImportDialog() {
+  var html = HtmlService.createHtmlOutputFromFile('ImportDialog')
+      .setWidth(600)
+      .setHeight(480)
+      .setTitle('Đất Cảng Agency - Nội dung truyền thông');
+  SpreadsheetApp.getUi().showModalDialog(html, 'Nhập bài viết từ file Markdown (.md)');
+}
+
+/**
+ * Phân tích cấu trúc file Markdown thành mảng dữ liệu có cấu trúc
+ */
+function parseMarkdown(mdText) {
+  var posts = [];
+  // Tách nội dung theo dấu ngăn cách phân đoạn "---"
+  var chunks = mdText.split(/---+\r?\n/);
+  
+  for (var i = 0; i < chunks.length; i++) {
+    var chunk = chunks[i].trim();
+    if (!chunk) continue;
+    
+    // Bỏ qua phần giới thiệu ban đầu (chỉ bắt đầu khi có thẻ tiêu đề ##)
+    if (chunk.indexOf("## ") === -1) continue;
+    
+    // Biểu thức chính quy tìm kiếm các thông tin cần thiết
+    var nameMatch = chunk.match(/##\s*\d+\.\s*(.+)/);
+    if (!nameMatch) {
+      nameMatch = chunk.match(/##\s*(.+)/);
+    }
+    var styleMatch = chunk.match(/-\s*\*\*Văn phong\*\*:\s*(.+)/);
+    var strengthMatch = chunk.match(/-\s*\*\*Điểm mạnh\*\*:\s*(.+)/);
+    var titleMatch = chunk.match(/-\s*\*\*Tiêu đề\*\*:\s*(.+)/);
+    
+    // Trích xuất phần nội dung chi tiết bài viết (sau từ khóa "- **Nội dung**:")
+    var contentKey = "- **Nội dung**:";
+    var contentIdx = chunk.indexOf(contentKey);
+    var content = "";
+    if (contentIdx !== -1) {
+      content = chunk.substring(contentIdx + contentKey.length).trim();
+    }
+    
+    if (nameMatch && (styleMatch || strengthMatch || titleMatch || content)) {
+      posts.push({
+        name: nameMatch ? nameMatch[1].trim() : "",
+        style: styleMatch ? styleMatch[1].trim() : "",
+        strength: strengthMatch ? strengthMatch[1].trim() : "",
+        title: titleMatch ? titleMatch[1].trim() : "",
+        content: content
+      });
+    }
+  }
+  return posts;
+}
+
+/**
+ * Hàm chính thực thi việc ghi dữ liệu và định dạng thẩm mỹ cao cho trang tính
+ */
+function importMarkdown(mdText) {
+  if (!mdText) {
+    throw new Error("Nội dung dán vào không được để trống!");
+  }
+  
+  var posts = parseMarkdown(mdText);
+  if (posts.length === 0) {
+    throw new Error("Không phân tích được bài viết nào hợp lệ! Hãy đảm bảo định dạng file dán vào chuẩn cấu trúc markdown.");
+  }
+  
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = "BÀI VIẾT SOCIAL";
+  var sheet = ss.getSheetByName(sheetName);
+  
+  // Xóa bảng cũ nếu đã có hoặc tạo mới nếu chưa tồn tại
+  if (sheet) {
+    sheet.clear();
+    // Bỏ tất cả các ô bị gộp từ trước đó
+    var activeRange = sheet.getActiveCell();
+    sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).breakApart();
+  } else {
+    sheet = ss.insertSheet(sheetName);
+  }
+  
+  // Bật chế độ hiển thị lưới tọa độ cho rõ ràng chuyên nghiệp
+  sheet.setGridlines(true);
+  
+  // Cài đặt phông chữ chung cho cả bảng là 'Arial' (hoặc 'Roboto')
+  var wholeSheet = sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns());
+  wholeSheet.setFontFamily("Arial");
+  
+  // --- THIẾT KẾ TIÊU ĐỀ CHÍNH BANNER (Dòng 1) ---
+  sheet.getRange("A1:F1").merge();
+  var titleCell = sheet.getRange("A1");
+  titleCell.setValue("HỆ THỐNG NỘI DUNG SOCIAL POST - ĐẤT CẢNG AGENCY");
+  titleCell.setBackground("#0f172a"); // Nền tối Obsidian sang trọng
+  titleCell.setFontColor("#f8fafc"); // Chữ trắng sáng
+  titleCell.setFontSize(14);
+  titleCell.setFontWeight("bold");
+  titleCell.setHorizontalAlignment("center");
+  titleCell.setVerticalAlignment("middle");
+  sheet.setRowHeight(1, 55);
+  
+  // Dòng 2 trống để tạo khoảng giãn cách thoáng đãng
+  sheet.setRowHeight(2, 15);
+  
+  // --- THIẾT KẾ DÒNG ĐẦU MỤC CỘT - HEADERS (Dòng 3) ---
+  var headers = ["STT", "Tác giả / Copywriter", "Văn phong", "Điểm mạnh cốt lõi", "Tiêu đề bài viết (Hook)", "Nội dung chi tiết bài đăng"];
+  var headerRange = sheet.getRange("A3:F3");
+  headerRange.setValues([headers]);
+  headerRange.setBackground("#1e293b"); // Nền xám Slate đậm
+  headerRange.setFontColor("#ffffff");
+  headerRange.setFontWeight("bold");
+  headerRange.setFontSize(11);
+  headerRange.setHorizontalAlignment("center");
+  headerRange.setVerticalAlignment("middle");
+  sheet.setRowHeight(3, 35);
+  
+  // Chuẩn bị dữ liệu ghi vào bảng tính
+  var data = [];
+  for (var i = 0; i < posts.length; i++) {
+    var p = posts[i];
+    data.push([
+      (i + 1), // Cột STT
+      p.name,
+      p.style,
+      p.strength,
+      p.title,
+      p.content
+    ]);
+  }
+  
+  var startRow = 4;
+  var numRows = data.length;
+  var dataRange = sheet.getRange(startRow, 1, numRows, 6);
+  dataRange.setValues(data);
+  
+  // --- ĐỊNH DẠNG CHI TIẾT CỦA CÁC CỘT DỮ LIỆU ---
+  dataRange.setFontSize(10);
+  dataRange.setVerticalAlignment("top"); // Canh lề trên để dễ đọc các nội dung dài
+  
+  // Cột STT (Cột A)
+  var colSTT = sheet.getRange(startRow, 1, numRows, 1);
+  colSTT.setHorizontalAlignment("center");
+  colSTT.setFontWeight("bold");
+  colSTT.setFontColor("#475569");
+  
+  // Cột Copywriter (Cột B)
+  var colName = sheet.getRange(startRow, 2, numRows, 1);
+  colName.setFontWeight("bold");
+  colName.setHorizontalAlignment("center");
+  colName.setFontColor("#0f172a");
+  
+  // Cột Văn phong (Cột C)
+  var colStyle = sheet.getRange(startRow, 3, numRows, 1);
+  colStyle.setFontStyle("italic");
+  colStyle.setHorizontalAlignment("center");
+  colStyle.setFontColor("#0284c7"); // Màu xanh đại dương chuyên nghiệp
+  
+  // Cột Điểm mạnh, Tiêu đề, Nội dung (Cột D, E, F)
+  var textRange = sheet.getRange(startRow, 4, numRows, 3);
+  textRange.setWrap(true); // Bật tính năng tự động xuống dòng (Wrap text)
+  textRange.setHorizontalAlignment("left");
+  
+  // Tiêu đề bài viết (Cột E)
+  var colTitle = sheet.getRange(startRow, 5, numRows, 1);
+  colTitle.setFontWeight("bold");
+  colTitle.setFontColor("#0f172a");
+  
+  // --- THIẾT KẾ ĐƯỜNG KẺ & TÔ MÀU XEN KẼ (Zebra striping) ---
+  for (var i = 0; i < numRows; i++) {
+    var currentRow = startRow + i;
+    var rowRange = sheet.getRange(currentRow, 1, 1, 6);
+    if (i % 2 === 0) {
+      rowRange.setBackground("#ffffff");
+    } else {
+      rowRange.setBackground("#f8fafc"); // Màu nền xám xanh nhạt dịu mắt
+    }
+  }
+  
+  // Thiết lập đường viền lưới mảnh màu nhạt để tạo chiều sâu
+  var tableRange = sheet.getRange(3, 1, numRows + 1, 6);
+  tableRange.setBorder(true, true, true, true, true, true, "#cbd5e1", SpreadsheetApp.BorderStyle.SOLID);
+  
+  // --- ĐỊNH VỊ ĐỘ RỘNG HỢP LÝ CHO CÁC CỘT ---
+  sheet.setColumnWidth(1, 55);   // STT
+  sheet.setColumnWidth(2, 160);  // Tác giả
+  sheet.setColumnWidth(3, 190);  // Văn phong
+  sheet.setColumnWidth(4, 220);  // Điểm mạnh cốt lõi
+  sheet.setColumnWidth(5, 300);  // Tiêu đề Hook
+  sheet.setColumnWidth(6, 600);  // Nội dung chi tiết bài đăng
+  
+  SpreadsheetApp.flush();
+  return "Đã import thành công " + numRows + " bài viết của các Copywriter vào sheet 'BÀI VIẾT SOCIAL'!";
+}
+```
+
+### [FILE: ImportDialog.html]
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a; /* Nền tối sang trọng */
+      color: #e2e8f0;
+      margin: 15px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    h3 {
+      color: #38bdf8; /* Xanh trời nổi bật */
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 15px 0;
+      line-height: 1.4;
+    }
+    textarea {
+      width: 100%;
+      height: 270px;
+      background-color: #1e293b; /* Vùng nhập tối hơn */
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 12px;
+      box-sizing: border-box;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      resize: none;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+    #status {
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 350px;
+    }
+    .success {
+      color: #4ade80;
+    }
+    .error {
+      color: #f87171;
+    }
+    .info {
+      color: #38bdf8;
+    }
+    button {
+      background-color: #0284c7;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s ease-in-out;
+    }
+    button:hover {
+      background-color: #0369a1;
+    }
+    button:disabled {
+      background-color: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>Dán dữ liệu nội dung từ file MD</h3>
+    <p>Sao chép toàn bộ nội dung trong file <b>9_bai_viet_gioi_thieu_Dat_Cang_Agency.md</b> và dán vào ô bên dưới:</p>
+    
+    <textarea id="mdInput" placeholder="Dán mã nguồn Markdown tại đây..."></textarea>
+    
+    <div class="footer">
+      <span id="status">Sẵn sàng nhập dữ liệu.</span>
+      <button id="importBtn" onclick="runImport()">Nhập và định dạng</button>
+    </div>
+  </div>
+
+  <script>
+    function runImport() {
+      var mdText = document.getElementById("mdInput").value.trim();
+      var btn = document.getElementById("importBtn");
+      var status = document.getElementById("status");
+      
+      if (!mdText) {
+        status.innerHTML = "Lỗi: Không tìm thấy nội dung để nhập!";
+        status.className = "error";
+        return;
+      }
+      
+      btn.disabled = true;
+      status.innerHTML = "Đang phân tích dữ liệu & định dạng trang tính...";
+      status.className = "info";
+      
+      // Gọi hàm Apps Script phía máy chủ Google
+      google.script.run
+        .withSuccessHandler(function(responseMessage) {
+          status.innerHTML = responseMessage;
+          status.className = "success";
+          btn.disabled = false;
+          // Tự động đóng hộp thoại sau khi thành công 2.5 giây
+          setTimeout(function() {
+            google.script.host.close();
+          }, 2500);
+        })
+        .withFailureHandler(function(error) {
+          status.innerHTML = "Lỗi thực thi: " + error.message;
+          status.className = "error";
+          btn.disabled = false;
+        })
+        .importMarkdown(mdText);
+    }
+  </script>
+</body>
+</html>
+```
