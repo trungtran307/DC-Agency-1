@@ -167,6 +167,7 @@ function createClientBriefSheet() {
       cellKey.setFontWeight("bold");
       cellKey.setFontColor("#475569");
       cellKey.setHorizontalAlignment("left");
+      cellKey.setWrap(false); // Chống ngắt dòng vô lý cho cột hạng mục ngắn
       
       cellValue.setFontColor("#0f172a");
       cellValue.setWrap(true); // Tự động xuống dòng cho văn bản dài

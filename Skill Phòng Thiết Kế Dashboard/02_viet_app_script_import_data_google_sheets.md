@@ -61,11 +61,19 @@ Trang tính tạo ra phải tuân thủ các quy tắc thiết kế thẩm mỹ 
 - **Tô màu xen kẽ (Zebra Striping):** Tô màu nền xen kẽ giữa các dòng dữ liệu để tránh mỏi mắt cho người đọc.
 - **Đường viền (Borders):** Chỉ sử dụng đường viền mỏng màu xám nhạt (`#cbd5e1` hoặc `#e2e8f0`) để phân tách các ô. Tuyệt đối không dùng viền đen đậm thô cứng.
 
-### 4. Căn lề và Định dạng dữ liệu động
-- **Số thứ tự (STT), Mã định danh, Ngày tháng, Trạng thái:** Căn giữa (`setHorizontalAlignment("center")`), in đậm nếu cần.
-- **Số tiền, Số lượng, Phần trăm:** Căn phải (`setHorizontalAlignment("right")`), áp dụng định dạng hiển thị số thích hợp (ví dụ: `#,##0` cho tiền tệ).
-- **Văn bản dài, Nội dung bài viết:** Căn trái (`setHorizontalAlignment("left")`), căn lề trên (`setVerticalAlignment("top")`) và bắt buộc bật chế độ tự xuống dòng (`setWrap(true)`).
-- **Độ rộng cột:** Định nghĩa rõ kích thước cho từng cột (ví dụ: cột nội dung rộng `500px - 600px`, cột tiêu đề rộng `250px - 300px`, cột STT rộng `50px`).
+### 4. Căn lề và Định dạng dữ liệu động (Chống mất chữ & Tránh ngắt dòng vô lý)
+Để bảng tính hiển thị chuyên nghiệp và hoàn hảo trên mọi kích thước màn hình, lập trình viên bắt buộc phải kiểm soát chi tiết hiển thị văn bản:
+- **Ngắt dòng thông minh (Smart Wrapping Rules):**
+  - **Dòng ngắn (STT, Họ tên, Trạng thái, Số điện thoại, Email, Định dạng):** Thiết lập `setWrap(false)` để ép dữ liệu nằm trên một dòng duy nhất. Không bao giờ để một tên riêng (ví dụ: "Huỳnh Vĩnh Sơn") hoặc số điện thoại bị ngắt đôi xuống dòng vô lý.
+  - **Dòng dài (Mục tiêu, USP, Phản hồi, Nội dung bài đăng):** Thiết lập `setWrap(true)` và luôn đi kèm căn lề dọc lên trên (`setVerticalAlignment("top")`) để văn bản dài trải đều đẹp mắt.
+- **Tối ưu độ rộng cột (Column Width Strategy):**
+  - Không bao giờ đặt độ rộng cột quá hẹp. Đối với các cột dữ liệu ngắn có `setWrap(false)`, đặt độ rộng cột tối thiểu lớn hơn độ dài dự kiến lớn nhất (ví dụ: cột STT `55px`, cột Tác giả/Họ tên `160px - 220px`, cột Văn phong/Định hướng `190px - 250px`).
+  - Đối với các cột dữ liệu dài có `setWrap(true)`, đặt độ rộng cột tối thiểu rất lớn (`500px - 650px`) để đoạn văn có không gian trải rộng, không bị ngắt thành nhiều hàng dọc dài dòng.
+- **Tối ưu chiều cao hàng (Row Height Safety Rule):**
+  - **CẤM TUYỆT ĐỐI** gọi lệnh `setRowHeight()` hoặc đặt chiều cao cố định cho các hàng dữ liệu chứa văn bản dài/được bật `setWrap(true)`.
+  - Hãy để Google Sheets tự động điều chỉnh chiều cao hàng (Auto Row Height) để hiển thị trọn vẹn toàn bộ đoạn văn. Việc giới hạn chiều cao dòng dữ liệu dài sẽ gây ra lỗi nghiêm trọng: chữ bị cắt cụt (mất chữ) khi hiển thị.
+  - Chỉ được đặt chiều cao cố định cho các hàng tiêu đề Banner (`55px - 60px`), dòng trống tạo giãn cách (`12px - 15px`), và dòng Header cột (`30px - 35px`).
+- **Căn lề số liệu:** Số thứ tự, mã số, trạng thái căn giữa (`center`). Số tiền, tỷ lệ căn phải (`right`). Tất cả các cột văn bản/nội dung căn trái (`left`).
 
 ---
 

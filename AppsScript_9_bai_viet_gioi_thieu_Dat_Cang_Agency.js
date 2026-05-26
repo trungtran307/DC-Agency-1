@@ -144,18 +144,21 @@ function createSocialPostsSheet() {
   colSTT.setHorizontalAlignment("center");
   colSTT.setFontWeight("bold");
   colSTT.setFontColor("#475569");
+  colSTT.setWrap(false);
   
   // Cột Copywriter (Cột B)
   var colName = sheet.getRange(startRow, 2, numRows, 1);
   colName.setFontWeight("bold");
   colName.setHorizontalAlignment("center");
   colName.setFontColor("#0f172a");
+  colName.setWrap(false);
   
   // Cột Văn phong (Cột C)
   var colStyle = sheet.getRange(startRow, 3, numRows, 1);
   colStyle.setFontStyle("italic");
   colStyle.setHorizontalAlignment("center");
   colStyle.setFontColor("#0284c7");
+  colStyle.setWrap(false);
   
   // Cột Điểm mạnh, Tiêu đề, Nội dung (Cột D, E, F)
   var textRange = sheet.getRange(startRow, 4, numRows, 3);
