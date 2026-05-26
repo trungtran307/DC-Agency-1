@@ -267,8 +267,7 @@ function importMarkdown(mdText) {
     sheet = ss.insertSheet(sheetName);
   }
   
-  // Bật chế độ hiển thị lưới tọa độ cho rõ ràng chuyên nghiệp
-  sheet.setGridlines(true);
+
   
   // Cài đặt phông chữ chung cho cả bảng là 'Arial'
   var wholeSheet = sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns());

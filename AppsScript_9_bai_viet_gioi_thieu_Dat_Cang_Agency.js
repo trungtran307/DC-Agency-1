@@ -23,9 +23,6 @@ function createSocialPostsSheet() {
   }
   sheet = ss.insertSheet(sheetName);
   
-  // Bật hiển thị dòng lưới tọa độ mặc định của Google Sheets
-  sheet.setGridlines(true);
-  
   // Cài đặt phông chữ chung cho toàn bộ bảng tính
   var wholeSheet = sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns());
   wholeSheet.setFontFamily("Arial");
