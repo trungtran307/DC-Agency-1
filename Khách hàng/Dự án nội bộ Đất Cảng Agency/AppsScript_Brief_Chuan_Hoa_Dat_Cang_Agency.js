@@ -113,7 +113,7 @@ var rawBriefMarkdown = `
   - [x] **Chân thực, Đời thường**
   - [x] **Hào sảng, Thẳng thắn (Ăn sóng nói gió)**
 * **Quy chuẩn nhận diện thương hiệu số (nếu có):**
-  - *Màu sắc chủ đạo:* Xanh dương đậm (Navy Blue) đại diện cho sự tin cậy, Xanh neon/Cyan (đại diện cho công nghệ) và Trắng.
+  - *Màu sắc chủ đạo:* Đỏ hoa phượng Hải Phòng (Crimson Red / #e70012), Đen (Black / #000000) và Trắng.
   - *Yêu cầu logo:* Sử dụng file logo chính thức tại thư mục Logo Đất Cảng (tên tệp: logo.jpg) trên toàn bộ hình ảnh, video và các ấn phẩm thiết kế số.
 * **Cấm kỵ của thương hiệu (Brand Don'ts):**
   - *Nội dung/Từ ngữ không được dùng:* Không sử dụng những từ ngữ hoa mỹ sáo rỗng, vòng vo dài dòng. Tuyệt đối không dìm hàng hoặc so sánh trực tiếp, tiêu cực với các agency đối thủ tại Hải Phòng.
@@ -162,8 +162,8 @@ function createClientBriefSheet() {
   sheet.getRange("A1:C1").merge();
   var titleCell = sheet.getRange("A1");
   titleCell.setValue("CLIENT BRIEFING - THƯƠNG HIỆU: " + brandName.toUpperCase());
-  titleCell.setBackground("#0b1a30"); // Nền tối Xanh dương đậm (Navy Blue)
-  titleCell.setFontColor("#00f2fe"); // Chữ Xanh neon/Cyan đại diện cho công nghệ
+  titleCell.setBackground("#000000"); // Nền đen tuyền sang trọng
+  titleCell.setFontColor("#e70012"); // Chữ đỏ hoa phượng Hải Phòng
   titleCell.setFontSize(14);
   titleCell.setFontWeight("bold");
   titleCell.setHorizontalAlignment("center");
@@ -177,7 +177,7 @@ function createClientBriefSheet() {
   var headers = ["Hạng mục khảo sát", "Yêu cầu chi tiết", "Nội dung phản hồi từ Client"];
   var headerRange = sheet.getRange("A3:C3");
   headerRange.setValues([headers]);
-  headerRange.setBackground("#1b365d"); // Xanh dương đậm (Navy Blue) đại diện cho sự tin cậy
+  headerRange.setBackground("#e70012"); // Màu đỏ hoa phượng Hải Phòng
   headerRange.setFontColor("#ffffff");
   headerRange.setFontWeight("bold");
   headerRange.setFontSize(11);
@@ -231,7 +231,7 @@ function createClientBriefSheet() {
     
     if (style.type === "SECTION") {
       rowRange.merge();
-      rowRange.setBackground("#1e3a8a"); // Xanh dương đậm sáng hơn
+      rowRange.setBackground("#18181b"); // Nền đen/xám tối Obsidian
       rowRange.setFontColor("#f8fafc"); // Chữ trắng sáng
       rowRange.setFontWeight("bold");
       rowRange.setFontSize(11);
@@ -240,8 +240,8 @@ function createClientBriefSheet() {
     } 
     else if (style.type === "SUBSECTION") {
       rowRange.merge();
-      rowRange.setBackground("#e0f2fe"); // Xanh dương cực nhạt
-      rowRange.setFontColor("#0b1a30"); // Chữ xanh dương tối
+      rowRange.setBackground("#fff1f2"); // Nền đỏ hồng cực nhạt (Rose light)
+      rowRange.setFontColor("#991b1b"); // Chữ đỏ sẫm
       rowRange.setFontWeight("bold");
       rowRange.setFontSize(10);
       rowRange.setHorizontalAlignment("left");
@@ -253,7 +253,7 @@ function createClientBriefSheet() {
       
       // Định dạng Cột Tiêu chí (Cột B): Văn bản ngắn, CẤM ngắt dòng vô lý
       cellKey.setFontWeight("bold");
-      cellKey.setFontColor("#1e3a8a"); // Xanh dương đậm để nổi bật tiêu đề
+      cellKey.setFontColor("#b91c1c"); // Màu đỏ sẫm để nổi bật tiêu đề
       cellKey.setHorizontalAlignment("left");
       cellKey.setWrap(false); // Ép hiển thị trên một dòng duy nhất
       
@@ -266,7 +266,7 @@ function createClientBriefSheet() {
       if (style.idx % 2 === 0) {
         rowRange.setBackground("#ffffff");
       } else {
-        rowRange.setBackground("#f8fafc");
+        rowRange.setBackground("#fff5f5"); // Màu hồng đỏ nhạt xen kẽ
       }
       
       // TUYỆT ĐỐI KHÔNG gọi setRowHeight trên các dòng DATA chứa nội dung dài

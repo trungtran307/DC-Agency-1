@@ -97,7 +97,7 @@
   - [x] **Chân thực, Đời thường** (Kể câu chuyện thực tế tại văn phòng Đất Cảng Agency, quy trình đi quay chụp tại nhà xưởng của khách hàng)
   - [x] **Hào sảng, Thẳng thắn (Ăn sóng nói gió)** (Đậm chất Hải Phòng, nói thật làm thật, bộc trực nhưng cực kỳ uy tín và tử tế)
 * **Quy chuẩn nhận diện thương hiệu số (nếu có):**
-  - *Màu sắc chủ đạo:* Xanh dương đậm (Navy Blue) đại diện cho sự tin cậy, Xanh neon/Cyan (đại diện cho công nghệ) và Trắng.
+  - *Màu sắc chủ đạo:* Đỏ hoa phượng Hải Phòng (Crimson Red / #e70012), Đen (Black / #000000) và Trắng.
   - *Yêu cầu logo:* Sử dụng file logo chính thức tại thư mục [Logo Đất Cảng](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Logo%20Đất%20Cảng/) (tên tệp: [logo.jpg](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Logo%20Đất%20Cảng/logo.jpg)) trên toàn bộ hình ảnh, video và các ấn phẩm thiết kế số.
 * **Cấm kỵ của thương hiệu (Brand Don'ts):**
   - *Nội dung/Từ ngữ không được dùng:* Không sử dụng những từ ngữ hoa mỹ sáo rỗng, vòng vo dài dòng. Tuyệt đối không dìm hàng hoặc so sánh trực tiếp, tiêu cực với các agency đối thủ tại Hải Phòng.
