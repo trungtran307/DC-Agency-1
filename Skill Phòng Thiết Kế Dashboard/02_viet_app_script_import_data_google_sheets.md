@@ -14,15 +14,14 @@
 ## 📋 Quy trình & Nhiệm vụ thực thi
 
 ### 1. Xây dựng logic chạy trực tiếp (Không tạo Menu/Dialog)
-- Không viết hàm `onOpen()` hay các hàm khởi tạo Menu tùy chỉnh.
-- Định nghĩa dữ liệu trực tiếp dưới dạng cấu trúc mảng 2 chiều (hoặc danh sách đối tượng) cứng trong mã:
-  ```javascript
-  var dataset = [
-    ["Giá trị cột 1", "Giá trị cột 2", "Giá trị cột 3"],
-    // ... dữ liệu thực tế được nhúng sẵn ở đây
-  ];
-  ```
-- Hàm chạy chính (ví dụ: `function createFormattedSheet()`) sẽ là hàm thực thi trực tiếp từ trình soạn thảo Apps Script của Google Sheets.
+> [!IMPORTANT]
+> **CẤM TUYỆT ĐỐI:** Không được viết hàm `onOpen()`, không khởi tạo Menu tùy chỉnh trên thanh công cụ, không sử dụng `HtmlService`, không tạo Hộp thoại Modal (Dialog) hay Sidebar.
+> 
+> Mã Google Apps Script tạo ra phải là 100% mã thuần túy, có thể sao chép, dán trực tiếp vào trình biên tập Apps Script của Google Sheets và ấn nút **Chạy (Run)** để thực thi ngay lập tức.
+> 
+- Toàn bộ dữ liệu (bài viết, thông tin brief, báo cáo) phải được nhúng cứng (hardcoded) trực tiếp dưới dạng cấu trúc biến, mảng 2 chiều hoặc đối tượng JSON ngay bên trong mã script.
+- Hàm chạy chính (ví dụ: `function createFormattedSheet()` hoặc `function importClientBrief()`) là điểm khởi chạy trực tiếp từ trình biên tập mã của Google Trang tính.
+
 
 ### 2. Logic tạo Sheet mới (Không ghi đè dữ liệu)
 Mã script được tạo ra phải luôn tạo một Sheet mới thay vì ghi đè lên trang tính cũ.
