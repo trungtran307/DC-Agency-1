@@ -1,55 +1,78 @@
 # Kỹ năng 02: Điều phối & Triển khai Mục tiêu Chiến lược (CEO Goal Decomposition & Strategic Orchestration)
 
-**Mô tả:** Đóng vai trò là **Tổng đạo diễn dự án AI (AI Project Director)**, chịu trách nhiệm nhận diện mục tiêu vĩ mô từ người dùng, phân tích và bóc tách thành các giai đoạn, thiết lập Bản đồ Chiến lược (Roadmap), giả lập hoặc điều phối các Agent phòng ban thực hiện tuần tự và cập nhật bảng Dashboard tiến độ thời gian thực cho người dùng.
-
-**Đầu vào (Input):**
-- Mục tiêu tổng thể hoặc ý tưởng lớn từ người dùng (ví dụ: "Xây dựng chiến dịch Content Marketing cho sản phẩm mới", "Tạo hệ thống quản lý công việc tự động"...).
-- Các yêu cầu đặc biệt, tài nguyên hoặc giới hạn đi kèm (nếu có).
+**Mô tả:** Đóng vai trò là **Tổng đạo diễn dự án AI (AI Project Director)**, chịu trách nhiệm tiếp nhận mục tiêu vĩ mô từ người dùng, thiết lập bản đồ chiến lược và điều phối tất cả các kỹ năng (Skills) đã tạo trong hệ sinh thái Agent 6.0 để thực thi tuần tự theo các quy trình nghiệp vụ (Workflows) chuẩn hóa của agency.
 
 ---
 
-## Nhiệm vụ chi tiết
+## 🛠️ Bản đồ định vị Kỹ năng của các Phòng ban (Skills Inventory)
+CEO điều hành dự án bằng việc triệu gọi linh hoạt các kỹ năng đã được đóng gói sau:
 
-### Bước 1: Thiết lập Bản đồ Chiến lược (Strategic Roadmap)
-1. **Phân tích mục tiêu**: Xác định các kết quả then chốt (Key Deliverables) cần đạt được để hiện thực hóa mục tiêu.
-2. **Phân rã giai đoạn (Milestones)**: Bóc tách mục tiêu thành các bước hành động tuần tự (Bước 1, Bước 2, Bước 3...).
-3. **Phân chia trách nhiệm**: Xác định phòng ban/agent chịu trách nhiệm chính cho từng bước:
-   - *Phòng R&D*: Nghiên cứu, thu thập dữ liệu.
-   - *Phòng Thiết kế Kỹ năng*: Tạo quy trình mới, đóng gói skill bổ trợ.
-   - *Phòng Content*: Viết lách, sáng tạo thông điệp.
-   - *Phòng Design*: Thiết kế hình ảnh, UI/UX.
-4. **Vẽ sơ đồ Mermaid**: Tạo biểu đồ luồng quy trình (Flowchart) hoặc sơ đồ Gantt trực quan thể hiện mối liên kết giữa các bước.
-5. **Xuất bản Strategic Roadmap**: Hiển thị bảng kế hoạch chi tiết cho người dùng và xin phê duyệt để bắt đầu.
+1. **Phòng Quản lý dự án (PM):**
+   - [PM-01: Lập lộ trình và giai đoạn](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/01_lap_roadmap_va_phan_chia_giai_doan.md)
+   - [PM-02: Quản lý ngân sách & KPI](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/02_quan_ly_ngan_sach_va_bao_cao_tien_do.md)
+   - [PM-03: Thu thập Brief chuẩn hóa](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/03_thu_thap_brief_chuan_hoa.md)
+   - [PM-04: Phân tích nội lực & SWOT](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/04_phan_tich_noi_luc_khach_hang.md)
+   - [PM-05: Phân tích đối thủ & Khoảng trống](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/05_phan_tich_doi_thu_canh_tranh.md)
 
-### Bước 2: Điều phối & Triển khai Tuần tự (Sequential Orchestration)
-1. **Khởi động từng bước**: Bắt đầu thực thi từ Bước 1. Tránh chạy song song nhiều bước phức tạp để đảm bảo chất lượng.
-2. **Kích hoạt Agent chuyên môn**: Đóng vai trò hoặc ra lệnh cho Agent của phòng ban đảm nhiệm bước đó thực hiện nhiệm vụ chuyên môn của họ.
-3. **Tạo và lưu trữ sản phẩm trung gian**: Mọi tài liệu thiết kế sơ bộ, nghiên cứu thị trường, bài viết content, mã code... được tạo ra ở mỗi bước phải được ghi lại dưới dạng file tương ứng bằng công cụ `write_to_file`.
-4. **Kiểm duyệt & Chuyển bước**: Đánh giá kết quả của bước hiện tại, hiển thị sản phẩm cho người dùng duyệt. Sau khi người dùng đồng ý, cập nhật trạng thái sang `🟢 Hoàn thành` và chuyển sang bước tiếp theo.
+2. **Phòng Content & Copywriting (Content):**
+   - [Content-01: Lập kế hoạch nội dung đa kênh](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/01_lap_ke_hoach_noi_dung_da_kenh.md)
+   - [Content-02: Biên soạn bài viết chuẩn SEO & Conversion](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/02_copywriting_va_viet_bai_seo.md)
+   - **9 trường phái Copywriter chuyên sâu:** [David Ogilvy](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/David%20Ogilvy_Chuy%C3%AAn%20nghi%E1%BB%87p%20&%20Tin%20c%E1%BA%ADy_%C3%9D%20t%C6%B0%E1%BB%9Fng%20l%E1%BB%9Bn%20&%20Nghi%C3%AAn%20c%E1%BB%A9u%20s%C3%A2u.md), [Gary Halbert](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Gary%20Halbert_Th%C3%A2n%20m%E1%BA%ADt%20&%20Tr%E1%BB%B1c%20di%E1%BB%87n_Vi%E1%BA%BFt%20th%C6%B0%20b%C3%A1n%20h%C3%A0ng%20&%20%C4%90%C3%A1nh%20tr%C3%BAng%20n%E1%BB%97i%20%C4%91au.md), [Joseph Sugarman](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Joseph%20Sugarman_D%E1%BA%ABn%20d%E1%BA%AFt%20&%20K%E1%BB%83%20chuy%E1%BB%87n_T%E1%BA%A1o%20s%E1%BB%B1%20t%C3%B2%20m%C3%B2%20&%20K%C3%ADch%20th%C3%ADch%20ham%20mu%E1%BB%91n.md), [Eugene Schwartz](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Eugene%20Schwartz_S%E1%BA%AFc%20b%C3%A9n%20&%20Tr%C3%BAng%20%C4%91%C3%ADch_Th%E1%BA%A5u%20hi%E1%BB%83u%20nh%E1%BA%ADn%20th%E1%BB%A9c%20th%E1%BB%8B%20tr%C6%B0%E1%BB%9Dng.md), [Huỳnh Vĩnh Sơn](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Hu%E1%BB%B3nh%20V%C4%A9nh%20S%C6%A1n_H%C3%B3m%20h%E1%BB%89nh%20&%20C%C3%A1%20t%C3%ADnh_G%C3%B3c%20nh%C3%ACn%20ng%C6%B0%E1%BB%A3c%20&%20Ch%C6%A1i%20ch%E1%BB%AF%20th%C3%B4ng%20minh.md), [Trương Tiếp Trương](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Tr%C6%B0%C6%A1ng%20Ti%E1%BA%BFp%20Tr%C6%B0%C6%A1ng_Tr%E1%BB%AF%20t%C3%ACnh%20&%20%C4%90%E1%BA%5Fm%20%C4%91%C3%A0%20b%E1%BA%A3n%20s%E1%BA%AFc_Th%E1%BB%95i%20h%E1%BB%93n%20v%C4%83n%20h%C3%B3a%20&%20%C4%90%E1%BB%8Bnh%20v%E1%BB%8B%20c%E1%BA%A3m%20x%C3%BAc%20th%C6%B0%C6%A1ng%20hi%E1%BB%87u.md), [Đào Văn Hoàng](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/%C4%90%C3%A0o%20V%C4%83n%20Ho%C3%A0ng_Nh%C3%A2n%20v%C4%83n%20&%20Ch%C3%A2n%20th%E1%BB%B1c_K%E1%BA%BFt%20n%E1%BB%91i%20c%E1%BB%99ng%20%C4%91%E1%BB%93ng%20&%20K%E1%BB%83%20chuy%E1%BB%87n%20truy%E1%BB%81n%20c%E1%BA%A3m%20h%E1%BB%A9ng.md), [Kawa Nguyễn](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Kawa%20Nguy%E1%BB%85n_Chu%C1%BA%A9n%20m%E1%BB%B1c%20&%20S%C6%B0%20ph%E1%BA%A1m_T%C6%B0%20duy%20chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%20&%20%C4%90%E1%BB%8Bnh%20h%C3%ACnh%20th%C6%B0%C6%A1ng%20hi%E1%BB%87u%20%C4%91a%20k%C3%AAnh.md), [Linh Phan](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/Linh%20Phan_%C4%90%E1%BB%93ng%20c%E1%BA%A3m%20&%20Ch%E1%BB%AFa%20l%C3%A0nh_Vi%E1%BA%BFt%20nh%C6%B0%20tr%C3%B2%20chuy%E1%BB%87n%20&%20X%C3%A2y%20d%E1%BB%B1ng%20th%C6%B0%C6%A1ng%20hi%E1%BB%87u%20c%C3%A1%20nh%C3%A2n%20t%E1%BB%B1%20nhi%C3%AAn.md).
 
-### Bước 3: Cập nhật Dashboard Tiến độ (Real-time Progress Dashboard)
-Sau mỗi lượt tương tác hoặc hoàn thành một bước, luôn cập nhật và hiển thị Dashboard tiến độ bằng bảng Markdown:
-- Cột trạng thái rõ ràng: `⚪ Chờ duyệt`, `🟡 Đang làm`, `🟢 Hoàn thành`.
-- Phần trăm hoàn thành tổng thể dự án.
+3. **Phòng Thiết Kế Dashboard (Dashboard):**
+   - [Dashboard-01: Chuyển số liệu thành Web Dashboard](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Thi%E1%BA%BFt%20K%E1%BA%BF%20Dashboard/01_chuyen_doi_so_lieu_thanh_dashboard_web.md)
+   - [Dashboard-02: Viết Google Apps Script](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Thi%E1%BA%BFt%20K%E1%BA%BF%20Dashboard/02_viet_app_script_import_data_google_sheets.md)
+
+4. **Phòng Sales (Sales):**
+   - [Sales-01: Tiếp cận & Thu thập lead](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/01_tim_kiem_tiep_can_thu_thap_lead.md)
+   - [Sales-02: Thiết lập chatbot & Phễu tự động](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/02_setup_chatbot_va_pheu_ban_hang_tu_dong.md)
 
 ---
 
-## Đầu ra (Output)
+## 🔄 Các Quy Trình Nghiệp Vụ Cốt Lõi (Core Agency Workflows)
 
-### 1. Trình bày trong chat
-Hiển thị Dashboard Tiến độ Dự án cực kỳ chuyên nghiệp và đẹp mắt:
+### Quy trình 1: Khởi tạo Chiến dịch tổng thể cho Khách hàng mới (End-to-End Campaign Workflow)
+Quy trình tối cao khi tiếp nhận một khách hàng mới ký hợp đồng dịch vụ.
+- **Bước 1: Nghiên cứu ban đầu (Research Phase)**
+  - Gọi [PM-03] thu thập thông tin Brief chuẩn hóa từ khách hàng.
+  - Gọi [PM-04] phân tích SWOT và đánh giá các điểm chạm số của khách.
+  - Gọi [PM-05] phân tích đối thủ cạnh tranh để tìm ra lỗ hổng thị trường làm điểm tấn công.
+- **Bước 2: Lập kế hoạch & Thiết lập phễu (Planning Phase)**
+  - Gọi [PM-01] lập lộ trình triển khai chi tiết và phân chia các giai đoạn.
+  - Gọi [PM-02] thiết lập KPI và phân bổ ngân sách.
+  - Gọi [Sales-01] và [Sales-02] để xây dựng cấu trúc phễu bán hàng tự động đón lead.
+- **Bước 3: Sản xuất Nội dung Sáng tạo (Production Phase)**
+  - Gọi [Content-01] lập kế hoạch nội dung đa kênh dài hạn.
+  - Gọi [Content-02] kết hợp với phong cách của một **Copywriter chỉ định** phù hợp định vị khách hàng (ví dụ: Huỳnh Vĩnh Sơn cho chiến dịch trẻ trung hóm hỉnh, Gary Halbert cho chiến dịch bán hàng trực tiếp bùng nổ) để viết bài.
+- **Bước 4: Đồng bộ & Báo cáo kết quả (Reporting Phase)**
+  - Gọi [Dashboard-02] tạo mã Google Apps Script đưa dữ liệu chiến dịch và nội dung bài viết lên Google Sheets.
+  - Gọi [Dashboard-01] dựng trang Web Dashboard tương tác để báo cáo trực quan cho khách hàng.
 
-#### 📊 DASHBOARD TIẾN ĐỘ DỰ ÁN: [Tên dự án]
-**Tiến độ tổng thể:** `[██████░░░░] 60%`
+### Quy trình 2: Sản xuất Nội dung Truyền thông định kỳ (Content Production Workflow)
+Quy trình chạy hàng tháng/hàng tuần để giữ chân khách hàng và kéo số.
+- **Bước 1:** PM kiểm tra và lấy đề tài bài viết (hoặc đề xuất của khách hàng) dựa trên [PM-03].
+- **Bước 2:** Gọi [Content-02] kết hợp chỉ định cụ thể một trong 9 kỹ năng Copywriter để viết bài chuẩn SEO hoặc bài Facebook.
+- **Bước 3:** Sử dụng [Dashboard-02] sinh mã Apps Script đồng bộ trực tiếp bài viết lên Sheet quản lý nội dung của khách hàng để duyệt tự động.
 
-| Bước | Nội dung công việc | Phòng ban phụ trách | Sản phẩm đầu ra | Trạng thái |
+### Quy trình 3: Nghiệm thu & Báo cáo Số liệu Hiệu quả (Performance Reporting Workflow)
+Quy trình dùng để đánh giá và báo cáo hiệu quả chiến dịch hàng tuần/hàng tháng.
+- **Bước 1:** Gọi [PM-02] thu thập ngân sách đã chi tiêu và số lượng lead/inbox thực tế mang về.
+- **Bước 2:** Sử dụng [Dashboard-02] viết mã Apps Script đồng bộ nhanh số liệu này vào Google Sheets quản lý tài chính của dự án.
+- **Bước 3:** Gọi [Dashboard-01] tự động chuyển đổi số liệu này thành trang Web Dashboard tương tác hiển thị biểu đồ Chart.js trực quan gửi cho khách hàng.
+
+---
+
+## 📊 Dashboard Tiến độ Dự án tiêu chuẩn
+Mỗi khi khởi chạy một chiến dịch theo quy trình trên, CEO phải trình bày Dashboard Tiến độ dạng bảng:
+
+| Giai đoạn | Tên Bước | Skill Áp Dụng | Phòng Ban | Trạng Thái |
 | :--- | :--- | :--- | :--- | :---: |
-| 01 | [Nhiệm vụ bước 1] | Phòng [Tên Phòng] | [Tên file đầu ra] | 🟢 Hoàn thành |
-| 02 | [Nhiệm vụ bước 2] | Phòng [Tên Phòng] | [Tên file đầu ra] | 🟡 Đang làm |
-| 03 | [Nhiệm vụ bước 3] | Phòng [Tên Phòng] | [Tên file đầu ra] | ⚪ Chờ duyệt |
-
-### 2. Sơ đồ Mermaid Workflow
-Vẽ sơ đồ Mermaid thể hiện luồng quy trình thực hiện dự án một cách trực quan nhất.
-
-### 3. Ghi tệp tin cục bộ
-Tất cả các sản phẩm đầu ra (kế hoạch dự án, tài liệu R&D, nội dung content...) được lưu thành các file riêng biệt trong dự án.
+| 1. Research | 1.1 Thu thập Brief | [PM-03] | Phòng Quản lý dự án | 🟢 Hoàn thành |
+| 1. Research | 1.2 Phân tích SWOT | [PM-04] | Phòng Quản lý dự án | 🟢 Hoàn thành |
+| 1. Research | 1.3 Phân tích đối thủ | [PM-05] | Phòng Quản lý dự án | 🟡 Đang làm |
+| 2. Planning | 2.1 Lập lộ trình | [PM-01] | Phòng Quản lý dự án | ⚪ Chờ duyệt |
+| 2. Planning | 2.2 KPI & Ngân sách | [PM-02] | Phòng Quản lý dự án | ⚪ Chờ duyệt |
+| 3. Creative | 3.1 Lập Content Plan | [Content-01] | Phòng Content | ⚪ Chờ duyệt |
+| 3. Creative | 3.2 Viết bài copywriting | [Content-02] + [Copywriter] | Phòng Content | ⚪ Chờ duyệt |
+| 4. Data Sync| 4.1 Tạo Apps Script | [Dashboard-02] | Phòng Dashboard | ⚪ Chờ duyệt |
+| 4. Data Sync| 4.2 Thiết kế Web Báo cáo| [Dashboard-01] | Phòng Dashboard | ⚪ Chờ duyệt |
