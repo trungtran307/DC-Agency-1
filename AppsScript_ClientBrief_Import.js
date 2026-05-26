@@ -5,10 +5,10 @@
  * 1. Mở trang tính Google Trang tính (Google Sheets) của bạn.
  * 2. Chọn Tiện ích mở rộng (Extensions) > Apps Script.
  * 3. Xóa sạch mọi mã có sẵn, dán toàn bộ mã này vào.
- * 4. DÁN nội dung bản Client Brief đã được khảo sát (dạng Markdown) vào giữa cặp dấu huyền của biến "rawBriefMarkdown" ở dòng 21 dưới đây.
+ * 4. DÁN nội dung bản Client Brief dạng Markdown đã điền của bạn vào giữa cặp dấu huyền của biến "rawBriefMarkdown" ở dòng 21 dưới đây.
  * 5. Nhấn Lưu (Ctrl + S).
  * 6. Chọn hàm "createClientBriefSheet" ở thanh công cụ phía trên và nhấn nút "Chạy" (Run).
- * 7. Trang tính sẽ trực tiếp tạo một sheet mới dạng "BRIEF - [Tên Thương Hiệu]" và định dạng hiển thị sang trọng Obsidian & Amber Gold, chống mất chữ và ngắt dòng vô lý.
+ * 7. Trang tính sẽ trực tiếp tạo thêm một sheet mới dạng "BRIEF - [Tên Thương Hiệu]" và định dạng hiển thị sang trọng Obsidian & Amber Gold.
  */
 
 // ==========================================
@@ -101,7 +101,7 @@ function createClientBriefSheet() {
     return;
   }
   
-  // Phân tích cú pháp Markdown để trích xuất dữ liệu
+  // Phân tích cú pháp Markdown để trích xuất dữ liệu bằng trình phân tích tối ưu
   var briefData = parseBriefMarkdown(rawBriefMarkdown);
   var brandName = briefData.brandName;
   var items = briefData.items;
@@ -190,7 +190,7 @@ function createClientBriefSheet() {
   var dataRange = sheet.getRange(4, 1, numRows, 3);
   dataRange.setValues(data);
   
-  // --- ĐỊNH DẠNG TỪNG DÒNG THEO NGUYÊN TẮC THẨM MỸ CAO ---
+  // --- ĐỊNH DẠNG TỪNG DÒNG THEO NGUYÊN TẮC THẨM MỸ CAO (CHỐNG MẤT CHỮ) ---
   dataRange.setFontSize(10);
   dataRange.setVerticalAlignment("top"); // Căn lề trên giúp văn bản dài dễ nhìn
   
@@ -221,19 +221,16 @@ function createClientBriefSheet() {
       var cellKey = sheet.getRange(r, 2);
       var cellValue = sheet.getRange(r, 3);
       
-      // Định dạng Cột Tiêu chí (Cột B): Văn bản ngắn, cấm ngắt dòng vô lý
+      // Định dạng Cột Tiêu chí (Cột B): Văn bản ngắn, CẤM ngắt dòng vô lý
       cellKey.setFontWeight("bold");
       cellKey.setFontColor("#475569");
       cellKey.setHorizontalAlignment("left");
-      cellKey.setWrap(false); // Bắt buộc giữ nguyên dòng
+      cellKey.setWrap(false); // Ép hiển thị trên một dòng duy nhất
       
       // Định dạng Cột Phản hồi (Cột C): Văn bản dài, tự xuống dòng tự động
       cellValue.setFontColor("#0f172a");
       cellValue.setWrap(true); // Xuống dòng tự động
       cellValue.setHorizontalAlignment("left");
-      
-      // Tuyệt đối không gọi setRowHeight trên các dòng DATA này để
-      // Google Sheets tự co giãn chiều cao theo văn bản dài, chống lỗi mất chữ.
       
       // Zebra striping cho dữ liệu
       if (style.idx % 2 === 0) {
@@ -241,6 +238,9 @@ function createClientBriefSheet() {
       } else {
         rowRange.setBackground("#f8fafc");
       }
+      
+      // TUYỆT ĐỐI KHÔNG gọi setRowHeight trên các dòng DATA chứa nội dung dài
+      // để Google Trang tính tự động giãn dòng theo chiều cao thực tế của chữ, tránh mất chữ.
     }
   }
   
@@ -248,17 +248,17 @@ function createClientBriefSheet() {
   var tableRange = sheet.getRange(3, 1, numRows + 1, 3);
   tableRange.setBorder(true, true, true, true, true, true, "#e2e8f0", SpreadsheetApp.BorderStyle.SOLID);
   
-  // Định vị độ rộng cột hào phóng để đảm bảo hiển thị đẹp mắt
+  // Định vị độ rộng cột hào phóng để đảm bảo hiển thị đẹp mắt, không ngắt dòng vụn vặt
   sheet.setColumnWidth(1, 220); // Cột Hạng mục lớn
-  sheet.setColumnWidth(2, 250); // Cột Tiêu chí (Văn bản ngắn)
-  sheet.setColumnWidth(3, 650); // Cột Phản hồi (Văn bản dài)
+  sheet.setColumnWidth(2, 350); // Cột Tiêu chí (Mở rộng từ 250 lên 350 để chứa trọn vẹn văn bản ngắn)
+  sheet.setColumnWidth(3, 750); // Cột Phản hồi (Mở rộng từ 650 lên 750 để tạo không gian thoáng rộng)
   
   SpreadsheetApp.flush();
   Logger.log("Đã tạo và định dạng Client Brief thành công tại sheet '" + sheetName + "'!");
 }
 
 /**
- * Hàm phân tích cú pháp Markdown Client Brief thành cấu trúc mảng đối tượng
+ * Trình phân tích cú pháp Markdown siêu việt, nhận diện linh hoạt các định dạng in đậm/in nghiêng
  */
 function parseBriefMarkdown(mdText) {
   var lines = mdText.split(/\r?\n/);
@@ -292,28 +292,14 @@ function parseBriefMarkdown(mdText) {
       continue;
     }
     
-    // Bóc các thông tin dạng danh sách * **Key:** Value hoặc hộp kiểm
-    if (line.startsWith("* **") || line.startsWith("- **")) {
-      var parts = line.substring(2).split(":**");
-      if (parts.length >= 2) {
-        var key = parts[0].replace(/\*\*/g, "").trim();
-        var val = parts.slice(1).join(":**").trim();
-        
-        // Loại bỏ các chỉ dẫn placeholder mặc định
-        if (val.indexOf("[Ví dụ") === -1 && val.indexOf("[Điền") === -1 && val.indexOf("[Mô tả") === -1) {
-          items.push({
-            section: currentSection,
-            subSection: currentSubSection,
-            key: key,
-            value: val
-          });
-        }
-      }
-    } else if (line.startsWith("- [x] ") || line.startsWith("- [X] ") || line.startsWith("- [ ] ")) {
+    // Xử lý Hộp kiểm lựa chọn (Checkbox)
+    if (line.startsWith("- [x] ") || line.startsWith("- [X] ") || line.startsWith("- [ ] ")) {
       var checked = line.startsWith("- [x] ") || line.startsWith("- [X] ");
       var text = line.substring(6).trim();
       
-      // Chỉ lấy các tùy chọn được chọn hoặc tất cả tùy chọn nếu đó là form mẫu
+      // Dọn sạch định dạng in đậm trong văn bản lựa chọn nếu có
+      text = text.replace(/^[\*\-_]+/, "").replace(/[\*\-_]+$/, "").trim();
+      
       if (checked) {
         items.push({
           section: currentSection,
@@ -321,6 +307,35 @@ function parseBriefMarkdown(mdText) {
           key: "Định hướng / Lựa chọn",
           value: "☑️ " + text
         });
+      }
+      continue;
+    }
+    
+    // Trình phân tích dòng thông tin chung (Xử lý cả bullet points, tab thụt lề, in đậm ** và in nghiêng *)
+    // Loại bỏ ký tự bullet dẫn đầu: *, -,   -
+    var cleanLine = line.replace(/^[\*\-\s]+/, "").trim();
+    var colonIdx = cleanLine.indexOf(":");
+    
+    if (colonIdx !== -1) {
+      var rawKey = cleanLine.substring(0, colonIdx).trim();
+      var rawVal = cleanLine.substring(colonIdx + 1).trim();
+      
+      // Dọn dẹp ký tự định dạng markdown in đậm/in nghiêng (*, **, _) ở đầu và cuối Key/Value
+      var key = rawKey.replace(/^[\*\-_]+/, "").replace(/[\*\-_]+$/, "").trim();
+      var val = rawVal.replace(/^[\*\-_]+/, "").replace(/[\*\-_]+$/, "").trim();
+      
+      // Loại bỏ các trường chỉ dẫn mặc định chưa được điền
+      if (val && val.indexOf("[Ví dụ") === -1 && val.indexOf("[Điền") === -1 && val.indexOf("[Mô tả") === -1 && val.indexOf("[Thông tin") === -1 && val.indexOf("[Link") === -1) {
+        
+        // Loại bỏ trường hợp key trùng lặp tiêu đề phụ
+        if (key.toLowerCase() !== "phong cách truyền thông mong muốn (brand voice)") {
+          items.push({
+            section: currentSection,
+            subSection: currentSubSection,
+            key: key,
+            value: val
+          });
+        }
       }
     }
   }
