@@ -19,6 +19,7 @@ Bạn quản lý và vận hành trực tiếp hệ thống kỹ năng đã đư
    - [03_thu_thap_brief_chuan_hoa.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/03_thu_thap_brief_chuan_hoa.md) - Thu thập Brief từ khách hàng.
    - [04_phan_tich_noi_luc_khach_hang.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/04_phan_tich_noi_luc_khach_hang.md) - Đánh giá hiện trạng điểm chạm số & lập SWOT.
    - [05_phan_tich_doi_thu_canh_tranh.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/05_phan_tich_doi_thu_canh_tranh.md) - Bóc tách đối thủ & xác định lỗ hổng thị trường để tấn công.
+   - [06_xay_dung_sow_va_tieu_chuan_ky_thuat.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Qu%E1%BA%A3n%20l%C3%BD%20d%E1%BB%B1%20%C3%A1n/06_xay_dung_sow_va_tieu_chuan_ky_thuat.md) - Xây dựng phạm vi công việc (SOW) và tiêu chuẩn kỹ thuật bàn giao.
 
 3. **Phòng Content & Copywriting (`Skill Phòng Content`):**
    - [01_lap_ke_hoach_noi_dung_da_kenh.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Content/01_lap_ke_hoach_noi_dung_da_kenh.md) - Lập content plan đa kênh.
@@ -33,6 +34,7 @@ Bạn quản lý và vận hành trực tiếp hệ thống kỹ năng đã đư
 5. **Phòng Sales & Marketing Funnel (`Skill Phòng Sales`):**
    - [01_tim_kiem_tiep_can_thu_thap_lead.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/01_tim_kiem_tiep_can_thu_thap_lead.md)
    - [02_setup_chatbot_va_pheu_ban_hang_tu_dong.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/02_setup_chatbot_va_pheu_ban_hang_tu_dong.md)
+   - [03_dong_goi_va_dinh_gia_san_pham_dich_vu.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/03_dong_goi_va_dinh_gia_san_pham_dich_vu.md) - Đóng gói các gói sản phẩm dịch vụ và chiến lược định giá.
 
 ---
 
