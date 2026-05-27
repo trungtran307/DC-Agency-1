@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản Đề Xuất Chiến Lược Marketing - Dallas Studio</title>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Styling -->
+  <style>
+    :root {
+      --bg-dark: #121214;
+      --card-bg: #1e1e22;
+      --primary-chocolate: #5a4647;
+      --primary-chocolate-light: #806e6e;
+      --accent-cream: #fffaee;
+      --accent-cream-dark: #e9e4df;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-gold: #c2a792;
+      --border-color: #374151;
+      --border-soft: #2e2e34;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Header Banner */
+    header {
+      background: linear-gradient(135deg, var(--primary-chocolate) 0%, #3e2f30 100%);
+      border: 1px solid var(--primary-chocolate-light);
+      border-radius: 20px;
+      padding: 3rem 4rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,250,238,0.05) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .header-info h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--accent-cream);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .header-info p {
+      font-size: 1.1rem;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .header-meta {
+      text-align: right;
+      border-left: 2px solid var(--primary-chocolate-light);
+      padding-left: 2rem;
+    }
+
+    .header-meta .agency-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .header-meta .client-name {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tab-btn {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.2rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    }
+
+    .tab-btn i {
+      font-size: 1.4rem;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-cream);
+      background-color: rgba(90, 70, 71, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-chocolate) 0%, rgba(90,70,71,0.6) 100%);
+      border-color: var(--accent-gold);
+      color: var(--accent-cream);
+      box-shadow: 0 8px 20px rgba(90, 70, 71, 0.4);
+    }
+
+    /* Tab Content Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Typography */
+    h2.section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-cream);
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--primary-chocolate);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    h3.block-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Cards Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2.2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      border-color: rgba(194, 167, 146, 0.3);
+    }
+
+    .card-highlight {
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    /* Tab 1: Value Card Special styles */
+    .pain-fear-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .pain-fear-item {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .pain-fear-item:hover {
+      background-color: rgba(255, 250, 238, 0.02);
+      border-color: var(--primary-chocolate-light);
+    }
+
+    .fear-icon {
+      font-size: 1.5rem;
+      color: #ef4444;
+      line-height: 1;
+    }
+
+    .solution-icon {
+      font-size: 1.5rem;
+      color: #10b981;
+      line-height: 1;
+    }
+
+    .item-body h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .item-body p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, rgba(90, 70, 71, 0.1) 0%, rgba(194, 167, 146, 0.05) 100%);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 2rem;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .quote-box blockquote {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--accent-cream);
+      margin-bottom: 1rem;
+    }
+
+    .quote-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Tab 2: Comparison & SWOT */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .swot-card {
+      padding: 1.8rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .swot-s { background-color: rgba(16, 185, 129, 0.03); border-top: 4px solid #10b981; }
+    .swot-w { background-color: rgba(239, 68, 68, 0.03); border-top: 4px solid #ef4444; }
+    .swot-o { background-color: rgba(59, 130, 246, 0.03); border-top: 4px solid #3b82f6; }
+    .swot-t { background-color: rgba(245, 158, 11, 0.03); border-top: 4px solid #f59e0b; }
+
+    .swot-card ul {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .swot-card li {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .swot-card li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent-gold);
+    }
+
+    /* Table styles */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin-bottom: 2.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+      background-color: var(--card-bg);
+    }
+
+    th, td {
+      padding: 1.1rem 1.3rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    th {
+      background-color: var(--primary-chocolate);
+      color: var(--accent-cream);
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) td {
+      background-color: rgba(255,255,255,0.01);
+    }
+
+    tr:hover td {
+      background-color: rgba(255, 250, 238, 0.01);
+    }
+
+    td.highlight-cell {
+      background-color: rgba(90, 70, 71, 0.15) !important;
+      font-weight: 600;
+      color: var(--accent-cream);
+      border-left: 1px dashed var(--accent-gold);
+      border-right: 1px dashed var(--accent-gold);
+    }
+
+    td a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    td a:hover {
+      color: var(--accent-cream);
+      text-decoration: underline;
+    }
+
+    /* Tab 3: Empathy Map & Content Chart */
+    .empathy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .empathy-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .empathy-card .emp-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .empathy-card .emp-val {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .chart-layout {
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .chart-container {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 380px;
+    }
+
+    .chart-legend ul {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+
+    .legend-text h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .legend-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Tab 4: Roadmap checklist */
+    .roadmap-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .phase-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .phase-header {
+      background-color: var(--primary-chocolate);
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--primary-chocolate-light);
+      position: relative;
+    }
+
+    .phase-badge {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      background-color: rgba(255, 250, 238, 0.15);
+      color: var(--accent-cream);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .phase-header h3 {
+      font-size: 1.2rem;
+      color: var(--accent-cream);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .phase-header p {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+    }
+
+    .phase-body {
+      padding: 1.8rem;
+    }
+
+    .checklist {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      cursor: pointer;
+    }
+
+    .checkbox-custom {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--primary-chocolate-light);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+      transition: var(--transition);
+      background-color: transparent;
+    }
+
+    .checklist-item:hover .checkbox-custom {
+      border-color: var(--accent-gold);
+      background-color: rgba(255,255,255,0.02);
+    }
+
+    .checklist-item.checked .checkbox-custom {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    .checklist-item.checked .checkbox-custom::after {
+      content: '✓';
+      color: var(--primary-chocolate);
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .item-label {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .checklist-item.checked .item-label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* Tab 5: Pricing & KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: linear-gradient(135deg, var(--card-bg) 0%, #25252b 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-3px);
+    }
+
+    .kpi-card .kpi-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .kpi-card .kpi-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-card .kpi-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Footer decoration */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 2rem;
+      margin-top: 4rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 1024px) {
+      .tabs-nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-3, .roadmap-container, .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .chart-layout {
+        grid-template-columns: 1fr;
+      }
+      .empathy-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 2rem;
+      }
+      .header-meta {
+        border-left: none;
+        border-top: 2px solid var(--primary-chocolate-light);
+        padding-left: 0;
+        padding-top: 1rem;
+        width: 100%;
+        text-align: center;
+      }
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+      .grid-2, .grid-3, .roadmap-container, .kpi-grid, .empathy-grid, .swot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="header-info">
+        <h1>Bản Đề Xuất Chiến Lược Marketing</h1>
+        <p>Thực chiến tạo Lead & Khẳng định vị thế dẫn đầu Hải Phòng</p>
+      </div>
+      <div class="header-meta">
+        <div class="agency-name">Đất Cảng Agency</div>
+        <div class="client-name">Đối tác: Dallas Studio</div>
+      </div>
+    </header>
+
+    <!-- TABS NAVIGATION -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-value')">
+        <i>🤝</i>
+        <span>Giá trị hợp tác</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-market')">
+        <i>📊</i>
+        <span>SWOT & Đối thủ</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-audience')">
+        <i>👰</i>
+        <span>Insight & Nội dung</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-roadmap')">
+        <i>🛠️</i>
+        <span>Lộ trình hành động</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-pricing')">
+        <i>💰</i>
+        <span>Báo giá & KPIs</span>
+      </button>
+    </div>
+
+    <!-- PANEL 1: VALUE PROPOSITION -->
+    <div id="tab-value" class="tab-panel active">
+      <h2 class="section-title">🤝 Định Vị Giá Trị Hợp Tác - Dallas Studio ĐƯỢC GÌ?</h2>
+      
+      <div class="grid-2">
+        <div class="card card-highlight">
+          <h3 class="block-title">🚀 Lợi thế cạnh tranh đột phá (USPs)</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Đất Cảng Agency tập trung khai thác và trực quan hóa các thế mạnh cốt lõi khác biệt hoàn toàn với đối thủ cạnh tranh trên môi trường số:
+          </p>
+          <div class="pain-fear-list">
+            <div class="pain-fear-item">
+              <span class="solution-icon">✨</span>
+              <div class="item-body">
+                <h4>Phim trường riêng tư độc quyền</h4>
+                <p>Nơi dâu rể tự do đùa vui và thể hiện cảm xúc chân thật nhất mà không lo chen chúc dưới nắng nóng hay bị người lạ nhìn ngó.</p>
+              </div>
+            </div>
+            <div class="pain-fear-item">
+              <span class="solution-icon">✨</span>
+              <div class="item-body">
+                <h4>Bộ sưu tập váy thiết kế chuẩn form nẹp eo</h4>
+                <p>Dòng váy cưới satin/voan cao cấp tôn dáng tôn da cô dâu tối đa, liên tục cập nhật và được stylist căn chỉnh khít số đo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="block-title">🛡️ Đồng hành hóa giải "5 nỗi sợ" của dâu rể Hải Phòng</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Đưa tính cách "Thấu cảm" vào mọi bài viết để biến Dallas thành điểm đến tin cậy tuyệt đối:
+          </p>
+          <div class="pain-fear-list" style="gap: 0.6rem;">
+            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
+              <span class="fear-icon">✕</span>
+              <div class="item-body">
+                <h4 style="font-size: 0.95rem;">Sợ tạo dáng bị đơ ➔ Dallas bắt khoảnh khắc đùa vui tự nhiên.</h4>
+              </div>
+            </div>
+            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
+              <span class="fear-icon">✕</span>
+              <div class="item-body">
+                <h4 style="font-size: 0.95rem;">Sợ chi phí phát sinh ➔ Dallas cam kết trọn gói 100% bằng hợp đồng.</h4>
+              </div>
+            </div>
+            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
+              <span class="fear-icon">✕</span>
+              <div class="item-body">
+                <h4 style="font-size: 0.95rem;">Sợ váy cưới cũ lỗi mốt ➔ Dallas cung cấp váy cưới thiết kế nước 1.</h4>
+              </div>
+            </div>
+            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
+              <span class="fear-icon">✕</span>
+              <div class="item-body">
+                <h4 style="font-size: 0.95rem;">Sợ trang điểm sến/đậm ➔ Dallas trang điểm trong trẻo chuẩn nét thanh tú.</h4>
+              </div>
+            </div>
+            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
+              <span class="fear-icon">✕</span>
+              <div class="item-body">
+                <h4 style="font-size: 0.95rem;">Sợ ekip gắt gỏng ➔ Dallas xem dâu rể như những người bạn.</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <blockquote>"DALLAS STUDIO - CHỤP TỰ NHIÊN, ĐẸP TÔN DÁNG, TRỌN GÓI AN TÂM"</blockquote>
+        <p>Thông điệp định vị cốt lõi biến Dallas Studio thành sự lựa chọn lý tưởng của dâu rể hiện đại</p>
+      </div>
+    </div>
+
+    <!-- PANEL 2: SWOT & COMPETITORS -->
+    <div id="tab-market" class="tab-panel">
+      <h2 class="section-title">📊 Bản Đồ Định Vị Thị Trường & Phân Tích SWOT</h2>
+      
+      <div class="swot-grid">
+        <div class="swot-card swot-s">
+          <h3 class="block-title" style="color: #10b981;">Điểm mạnh (Strengths)</h3>
+          <ul>
+            <li>Gu ảnh cưới lãng mạn nhẹ nhàng rõ rệt.</li>
+            <li>Sở hữu phim trường riêng tư độc quyền bối cảnh.</li>
+            <li>Bộ sưu tập váy thiết kế nẹp eo cao cấp chuẩn form dáng.</li>
+          </ul>
+        </div>
+        <div class="swot-card swot-w">
+          <h3 class="block-title" style="color: #ef4444;">Điểm yếu (Weaknesses)</h3>
+          <ul>
+            <li>Showroom Quán Toan nằm xa trung tâm thành phố Hải Phòng.</li>
+            <li>Thương hiệu mới nổi trên số, độ phủ truyền thông chưa sâu rộng.</li>
+          </ul>
+        </div>
+        <div class="swot-card swot-o">
+          <h3 class="block-title" style="color: #3b82f6;">Cơ hội (Opportunities)</h3>
+          <ul>
+            <li>Tệp khách trẻ chán nản ảnh cưới công nghiệp rập khuôn.</li>
+            <li>Khao khát cảm xúc tự nhiên & váy tối giản, satin lên ngôi.</li>
+          </ul>
+        </div>
+        <div class="swot-card swot-t">
+          <h3 class="block-title" style="color: #f59e0b;">Thách thức (Threats)</h3>
+          <ul>
+            <li>Các studio phân khúc giá rẻ phá giá quyết liệt để kéo khách.</li>
+            <li>Đối thủ trung tâm Hải Phòng đổ ngân sách quảng cáo dày đặc.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="block-title">🔍 Ma trận so sánh định vị đối thủ Hải Phòng</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí so sánh</th>
+              <th>Calila Wedding (HP)</th>
+              <th>Layla Bridal Studio</th>
+              <th>Hoang Hollywood Bridal</th>
+              <th>LAEM Couture Wedding</th>
+              <th style="background-color: #4a3839;">DALLAS STUDIO (Chúng ta)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 600;">Link Fanpage</td>
+              <td><a href="https://www.facebook.com/CalilaWedding192ToHieu/" target="_blank">Link Calila</a></td>
+              <td><a href="https://www.facebook.com/laylabridal/" target="_blank">Link Layla</a></td>
+              <td><a href="https://www.facebook.com/CuahangvaycuoiHaiPhong/" target="_blank">Link Hoang Hollywood</a></td>
+              <td><a href="https://www.facebook.com/laemcouturewedding/" target="_blank">Link LAEM</a></td>
+              <td class="highlight-cell"><a href="https://www.facebook.com/people/Dallas-Studio/100088915753596/" target="_blank" style="color: var(--accent-cream)">Link Dallas</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Phong cách ảnh</td>
+              <td>Truyền thống, tạo dáng rập khuôn cứng nhắc</td>
+              <td>Tối giản, thanh xuân ngọt ngào kiểu Hàn Quốc</td>
+              <td>Cinematic, ánh sáng khối nghệ thuật, ảnh sinh nhật</td>
+              <td>Hàn Quốc sang trọng nghệ thuật</td>
+              <td class="highlight-cell">Lãng mạn nhẹ nhàng, bắt cảm xúc thật tự nhiên</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Chất lượng váy cưới</td>
+              <td>Khá tốt - váy bồng lộng lẫy đính đá lấp lánh</td>
+              <td>Khá tốt - váy satin tối giản nhẹ nhàng tôn dáng</td>
+              <td>Trung bình - váy phổ thông concept nghệ thuật</td>
+              <td>Cao cấp - áo dài cưới thiết kế đính đá thủ công tỉ mỉ</td>
+              <td class="highlight-cell">Cao cấp - váy thiết kế độc bản ôm khít nẹp eo tôn dáng dâu</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Bối cảnh chụp</td>
+              <td>Phim trường công cộng (dễ trùng bối cảnh)</td>
+              <td>Phim trường công cộng đại trà</td>
+              <td>Studio góc chụp nghệ thuật kết hợp phim trường công</td>
+              <td>Phim trường công cộng</td>
+              <td class="highlight-cell">Sở hữu PHIM TRƯỜNG RIÊNG TƯ ĐỘC QUYỀN thoải mái</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">Kênh Marketing</td>
+              <td>Ads cơ bản, vị trí Tô Hiệu đắc địa</td>
+              <td>Ads hình ảnh tối giản, thu hút cặp đôi có gu</td>
+              <td>Thương hiệu cá nhân, quảng cáo học viên đào tạo</td>
+              <td>Ads váy thiết kế, áo dài cưới, page tương tác lớn</td>
+              <td class="highlight-cell">Storytelling cảm xúc, chạy Ads Lead thông minh, Reels/TikTok</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANEL 3: INSIGHT & CONTENT -->
+    <div id="tab-audience" class="tab-panel">
+      <h2 class="section-title">👰 Thấu Cảm Khách Hàng & Chiến Lược Nội Dung Đa Kênh</h2>
+      
+      <h3 class="block-title">🎯 Bản đồ thấu cảm (Empathy Map) dâu rể Hải Phòng</h3>
+      <div class="empathy-grid">
+        <div class="empathy-card">
+          <div class="emp-label">Nghĩ & Cảm thấy</div>
+          <div class="emp-val">
+            • Mong bộ ảnh cưới thật cảm xúc và là niềm tự hào.<br>
+            • Lo lắng lộ khuyết điểm cơ thể khi mặc váy.<br>
+            • Sợ ekip khó tính làm buổi chụp mệt mỏi đơ cứng.
+          </div>
+        </div>
+        <div class="empathy-card">
+          <div class="emp-label">Nghe thấy</div>
+          <div class="emp-val">
+            • Bạn bè phàn nàn về phát sinh chi phí sau chụp ảnh.<br>
+            • Lời khuyên lên Hà Nội để có ảnh cưới sang trọng tự nhiên.<br>
+            • Studio rẻ tiền thường bàn giao ảnh mờ nhạt.
+          </div>
+        </div>
+        <div class="empathy-card">
+          <div class="emp-label">Nhìn thấy</div>
+          <div class="emp-val">
+            • Album ảnh cưới của bạn bè trông giống hệt nhau.<br>
+            • Các mẫu váy cưới nhập đại trà bị lỗi mốt lỗi phom dáng.<br>
+            • Nhiều Reels/TikTok hậu trường cô dâu biến hình.
+          </div>
+        </div>
+        <div class="empathy-card">
+          <div class="emp-label">Nói & Làm</div>
+          <div class="emp-val">
+            • Tìm kiếm từ khóa váy thiết kế che khuyết điểm.<br>
+            • So sánh bảng giá của các tiệm ở Hồng Bàng/Lê Chân.<br>
+            • Inbox hỏi giá trọn gói và các khuyến mãi.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 2rem;">
+        <h3 class="block-title">📊 3 Trụ cột nội dung (Content Pillars) của Đất Cảng Agency</h3>
+        <div class="chart-layout">
+          <!-- Chart -->
+          <div class="chart-container">
+            <canvas id="contentChart"></canvas>
+          </div>
+          
+          <!-- Legend -->
+          <div class="chart-legend">
+            <ul>
+              <li class="legend-item">
+                <span class="legend-color" style="background-color: #a3928c;"></span>
+                <div class="legend-text">
+                  <h4>Trụ cột 1: ĐỒNG HÀNH KHÔNG NỖI SỢ (Tỷ lệ: 35%)</h4>
+                  <p><strong>Phong cách Linh Phan:</strong> Giọng điệu chân thành, thấu cảm sâu sắc. Viết như trò chuyện để hóa giải 5 nỗi sợ kinh điển (sợ đơ, sợ makeup sến, sợ phát sinh chi phí mập mờ) mang lại sự an tâm tuyệt đối.</p>
+                </div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-color" style="background-color: #5a4647;"></span>
+                <div class="legend-text">
+                  <h4>Trụ cột 2: BẢN TÌNH CA CẢM XÚC (Tỷ lệ: 40%)</h4>
+                  <p><strong>Phong cách Trương Tiếp Trương:</strong> Lãng mạn, bay bổng nên thơ. Đẩy mạnh các bài viết kể chuyện tình dâu rể (Storytelling) ghi hình tại Phim trường riêng tư độc quyền, khơi gợi xúc cảm lãng mạn.</p>
+                </div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-color" style="background-color: #c2a792;"></span>
+                <div class="legend-text">
+                  <h4>Trụ cột 3: ĐO NI TÔN VẮC (Tỷ lệ: 25%)</h4>
+                  <p><strong>Phong cách David Ogilvy:</strong> Chuyên nghiệp, đáng tin cậy. Phân tích chi tiết form dáng nẹp eo, che khuyết điểm cô dâu, chất liệu satin thượng hạng và kỹ thuật trang điểm trong trẻo.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: ROADMAP -->
+    <div id="tab-roadmap" class="tab-panel">
+      <h2 class="section-title">🛠️ Lộ Trình Hành Động - Đất Cảng Agency SẼ LÀM GÌ?</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">
+        Chúng tôi triển khai chiến dịch Dallas Studio đồng bộ trên 3 giai đoạn thực thi khoa học. Tích chọn để theo dõi tiến độ:
+      </p>
+
+      <div class="roadmap-container">
+        
+        <!-- GĐ 1 -->
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-badge">GĐ 1</span>
+            <h3>XÂY DỰNG NỀN TẢNG</h3>
+            <p>Thời gian triển khai: Tháng 6</p>
+          </div>
+          <div class="phase-body">
+            <ul class="checklist">
+              <li class="checklist-item checked" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Tối ưu Fanpage & Logo Dallas chuẩn thương hiệu</span>
+              </li>
+              <li class="checklist-item checked" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Thiết kế Landing Page CRO chuyên nghiệp độc quyền</span>
+              </li>
+              <li class="checklist-item checked" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Cài đặt phễu Chatbot tự động thu thập thông tin lead</span>
+              </li>
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Lên Concept Visual cho bộ sưu tập váy mới nhất</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- GĐ 2 -->
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-badge">GĐ 2</span>
+            <h3>BÙNG NỔ THU LEAD</h3>
+            <p>Thời gian triển khai: Tháng 7 - Tháng 9</p>
+          </div>
+          <div class="phase-body">
+            <ul class="checklist">
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Chạy Facebook Messenger Lead Ads nhắm HP</span>
+              </li>
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Viết bài viết copywriting "phá sợ" hàng tuần</span>
+              </li>
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Sản xuất Reels/TikTok hậu trường thử váy, chụp ảnh</span>
+              </li>
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Tối ưu hóa chi phí CPL hàng ngày</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- GĐ 3 -->
+        <div class="phase-card">
+          <div class="phase-header">
+            <span class="phase-badge">GĐ 3</span>
+            <h3>CHUYỂN ĐỔI CHIẾM LĨNH</h3>
+            <p>Thời gian triển khai: Tháng 10 - Tháng 11</p>
+          </div>
+          <div class="phase-body">
+            <ul class="checklist">
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Chạy Remarketing tệp inbox/tương tác mùa cưới</span>
+              </li>
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Tinh chỉnh kịch bản chốt đơn tại showroom Quán Toan</span>
+              </li>
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Đẩy mạnh Storytelling các cặp đôi thực tế đã chụp</span>
+              </li>
+              <li class="checklist-item" onclick="toggleChecklist(this)">
+                <span class="checkbox-custom"></span>
+                <span class="item-label">Chuyển giao hạ tầng phễu & Báo cáo tổng kết ROI</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PANEL 5: PRICING & KPI -->
+    <div id="tab-pricing" class="tab-panel">
+      <h2 class="section-title">💰 Báo Giá Ngân Sách Dự Kiến & Cam Kết KPIs</h2>
+      
+      <h3 class="block-title">🚀 Cam kết chỉ số KPIs đo lường từ Đất Cảng Agency</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">120 - 150</div>
+          <div class="kpi-title">Lead / Tháng</div>
+          <div class="kpi-desc">Khách inbox hỏi giá, đặt lịch tư vấn có nhu cầu thực sự tại Hải Phòng.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">&gt; 15%</div>
+          <div class="kpi-title">Tăng trưởng Reels</div>
+          <div class="kpi-desc">Gia tăng tương tác tự nhiên dâu rể Gen Z mỗi tháng.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">100%</div>
+          <div class="kpi-title">Minh bạch số liệu</div>
+          <div class="kpi-desc">Không phí ẩn, báo cáo trực quan gửi đến bạn theo chu kỳ tuần/tháng.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">Vĩnh viễn</div>
+          <div class="kpi-title">Tài sản số</div>
+          <div class="kpi-desc">Dallas sở hữu toàn quyền landing page, chatbot và file video gốc đã sản xuất.</div>
+        </div>
+      </div>
+
+      <h3 class="block-title">💸 Báo giá chi tiết hạng mục thực thi chiến dịch</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Hạng mục dịch vụ của Đất Cảng</th>
+              <th>Đầu việc chi tiết bàn giao</th>
+              <th>Chi phí đầu tư (VNĐ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 600;">1</td>
+              <td style="font-weight: 600;">Thiết lập hạ tầng phễu số (Một lần)</td>
+              <td>Thiết kế Landing PageCRO chuyên nghiệp, thiết lập chatbot dán lead hoạt động 24/7.</td>
+              <td>8.000.000 VNĐ</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">2</td>
+              <td style="font-weight: 600;">Quản trị nội dung đa kênh (Hàng tháng)</td>
+              <td>Lập content plan 3 trụ cột, viết 12 bài viết copywriting chất lượng cao/tháng và thiết kế visual đi kèm.</td>
+              <td>6.000.000 VNĐ / tháng</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">3</td>
+              <td style="font-weight: 600;">Sản xuất video ngắn Reels/TikTok (Hàng tháng)</td>
+              <td>Quay dựng 12 video hậu trường thử váy, hậu trường chụp ảnh tại studio (Ekip xuống tiệm quay 2 lần/tháng).</td>
+              <td>8.000.000 VNĐ / tháng</td>
+            </tr>
+            <tr>
+              <td style="font-weight: 600;">4</td>
+              <td style="font-weight: 600;">Tối ưu & Vận hành quảng cáo Ads (Hàng tháng)</td>
+              <td>Thiết lập, theo dõi và tối ưu chiến dịch Facebook Lead Ads hàng ngày.</td>
+              <td>4.000.000 VNĐ / tháng</td>
+            </tr>
+            <tr style="background-color: rgba(90, 70, 71, 0.15);">
+              <td></td>
+              <td style="font-weight: 700; color: var(--accent-cream);">TỔNG CHI PHÍ VẬN HÀNH THỰC TẾ</td>
+              <td style="font-weight: 600;">Quản trị fanpage, quay video ngắn và tối ưu quảng cáo ads</td>
+              <td style="font-weight: 700; color: var(--accent-cream); font-size: 1.1rem;">18.000.000 VNĐ / tháng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">
+        *(Lưu ý: Ngân sách vận hành trên chưa bao gồm chi phí Ads chi trả trực tiếp cho Facebook. Đất Cảng đề xuất ngân sách Ads ban đầu từ 10M - 15M VNĐ/tháng để đạt hiệu quả chuyển đổi lead tốt nhất).*
+      </p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Đất Cảng Agency - Thực chiến tạo Lead, đồng hành bứt phá thương hiệu.</p>
+    </footer>
+
+  </div>
+
+  <!-- Javascript for interactive tabs & Chart.js -->
+  <script>
+    // Tab switching logic
+    function switchTab(evt, tabId) {
+      // Hide all panels
+      var panels = document.getElementsByClassName("tab-panel");
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove("active");
+      }
+
+      // Remove active class from all buttons
+      var buttons = document.getElementsByClassName("tab-btn");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+      }
+
+      // Show target panel and add active class to clicked button
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    // Checklist toggling logic
+    function toggleChecklist(element) {
+      element.classList.toggle("checked");
+    }
+
+    // Chart.js implementation
+    document.addEventListener("DOMContentLoaded", function() {
+      var ctx = document.getElementById('contentChart').getContext('2d');
+      var contentChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            'Trụ cột 1: ĐỒNG HÀNH KHÔNG NỖI SỢ (Thấu cảm)', 
+            'Trụ cột 2: BẢN TÌNH CA CẢM XÚC (Lãng mạn)', 
+            'Trụ cột 3: ĐO NI TÔN VÁC (Chuyên nghiệp)'
+          ],
+          datasets: [{
+            data: [35, 40, 25],
+            backgroundColor: [
+              '#a3928c', // Thấu cảm
+              '#5a4647', // Lãng mạn (Dallas Brown)
+              '#c2a792'  // Chuyên nghiệp
+            ],
+            borderColor: '#1e1e22',
+            borderWidth: 2,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false // We use our custom legend
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return ' ' + context.label.split(':')[0] + ': ' + context.raw + '%';
+                }
+              }
+            }
+          },
+          cutout: '65%'
+        }
+      });
+    });
+  </script>
+</body>
+</html>
