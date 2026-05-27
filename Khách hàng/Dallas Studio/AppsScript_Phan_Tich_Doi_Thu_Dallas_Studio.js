@@ -29,7 +29,7 @@ function createCompetitorAnalysisSheet() {
   var maxRows = sheet.getMaxRows();
   var maxCols = sheet.getMaxColumns();
   sheet.getRange(1, 1, maxRows, maxCols).setFontFamily("Arial");
-  sheet.showSheetKey(true); // Đảm bảo hiện lưới gridline
+  sheet.setHasGridlines(true); // Đảm bảo hiện lưới gridline
   
   // --- THIẾT KẾ BANNER CHÍNH (Dòng 1) ---
   sheet.getRange("A1:F1").merge();
