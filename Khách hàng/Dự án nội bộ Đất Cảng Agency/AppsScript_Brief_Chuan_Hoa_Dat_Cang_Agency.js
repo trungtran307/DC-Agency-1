@@ -358,18 +358,49 @@ function parseBriefMarkdown(mdText) {
       var key = rawKey.replace(/^[\*\-_]+/, "").replace(/[\*\-_]+$/, "").trim();
       var val = rawVal.replace(/^[\*\-_]+/, "").replace(/[\*\-_]+$/, "").trim();
       
-      // Loại bỏ các trường chỉ dẫn mặc định chưa được điền
-      if (val && val.indexOf("[Ví dụ") === -1 && val.indexOf("[Điền") === -1 && val.indexOf("[Mô tả") === -1 && val.indexOf("[Thông tin") === -1 && val.indexOf("[Link") === -1) {
-        
-        // Loại bỏ trường hợp key trùng lặp tiêu đề phụ
-        if (key.toLowerCase() !== "phong cách truyền thông mong muốn (brand voice)") {
-          items.push({
-            section: currentSection,
-            subSection: currentSubSection,
-            key: key,
-            value: val
-          });
+      // Nếu giá trị rỗng, kiểm tra xem các dòng tiếp theo có phải là danh sách bullet points không
+      if (val === "") {
+        var bulletPoints = [];
+        var nextIdx = i + 1;
+        while (nextIdx < lines.length) {
+          var nextLine = lines[nextIdx].trim();
+          if (nextLine.startsWith("- ") || nextLine.startsWith("* ")) {
+            if (!nextLine.startsWith("- [ ]") && !nextLine.startsWith("- [x]") && !nextLine.startsWith("- [X]")) {
+              // Nếu dòng tiếp theo chứa dấu hai chấm, coi là một cặp key-value riêng, dừng gộp
+              if (nextLine.indexOf(":") !== -1) {
+                break;
+              }
+              var pointText = nextLine.replace(/^[\*\-\s]+/, "").trim();
+              bulletPoints.push("• " + pointText);
+              nextIdx++;
+              continue;
+            }
+          }
+          if (nextLine === "") {
+            nextIdx++;
+            continue;
+          }
+          break;
         }
+        if (bulletPoints.length > 0) {
+          val = bulletPoints.join("\n");
+          i = nextIdx - 1; // Nhảy con trỏ dòng của vòng lặp chính
+        }
+      }
+      
+      // Nếu giá trị chứa chỉ dẫn/placeholder mặc định thì đưa về chuỗi rỗng
+      if (val.indexOf("[Ví dụ") !== -1 || val.indexOf("[Điền") !== -1 || val.indexOf("[Mô tả") !== -1 || val.indexOf("[Thông tin") !== -1 || val.indexOf("[Link") !== -1) {
+        val = "";
+      }
+      
+      // Loại bỏ trường hợp key trùng lặp tiêu đề phụ
+      if (key.toLowerCase() !== "phong cách truyền thông mong muốn (brand voice)") {
+        items.push({
+          section: currentSection,
+          subSection: currentSubSection,
+          key: key,
+          value: val
+        });
       }
     }
   }
