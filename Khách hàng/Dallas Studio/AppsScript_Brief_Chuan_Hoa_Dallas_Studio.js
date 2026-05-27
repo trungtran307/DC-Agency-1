@@ -63,11 +63,18 @@ var rawBriefMarkdown = `
 * **Nỗi đau thầm kín (Pain Points) khi mua sản phẩm cùng loại trên thị trường:**
   - Lo sợ ảnh cưới bị rập khuôn, các tư thế tạo dáng đơ cứng giống hệt các cặp đôi khác, chỉnh sửa photoshop quá đà làm mất đi nét tự nhiên của gương mặt.
   - Lo ngại chi phí phát sinh mập mờ sau khi ký hợp đồng (như phí di chuyển của ekip, phí vào cửa phim trường, phí trang điểm sớm...).
-  - Váy cưới thực tế tại studio cũ hỏng, lỗi mốt hoặc không được chuẩn bị chu đáo trước ngày chụp/ngày cưới.
+  - Váy cưới thực tế tại studio bị cũ hỏng, lỗi mốt, không chuẩn form thiết kế hoặc không được chuẩn bị chu đáo trước ngày chụp/ngày cưới.
+  - Lo lắng về thái độ làm việc của ekip (nhiếp ảnh gia, trợ lý) thiếu nhiệt tình, khó chịu trong buổi chụp hình kéo dài gây mệt mỏi và ức chế tâm lý cho cặp đôi.
+  - Sợ phong cách trang điểm bị lỗi thời, quá đậm làm cô dâu bị sến hoặc thay đổi hoàn toàn nét đẹp tự nhiên của khuôn mặt.
+  - Lo ngại chất lượng album cưới in ra bị mờ nhòe, màu sắc lệch chuẩn hoặc dễ bị ẩm mốc, bong tróc sau một thời gian ngắn.
+  - Lo sợ thời gian bàn giao ảnh chỉnh sửa và album kéo dài, trễ hẹn làm ảnh hưởng trực tiếp đến ngày cưới.
 * **Mong muốn/Kỳ vọng lớn nhất (Desires):**
-  - Có một bộ ảnh cưới lãng mạn, nhẹ nhàng, ghi dấu được cảm xúc thật của hai người để làm kỷ niệm trọn đời.
-  - Quy trình làm việc và bảng giá minh bạch, trọn gói tiện lợi, không phát sinh thêm chi phí ngoài thỏa thuận.
+  - Có một bộ ảnh cưới lãng mạn, nhẹ nhàng, ghi dấu được cảm xúc chân thực của hai người để làm kỷ niệm trọn đời.
+  - Quy trình làm việc và bảng giá minh bạch, trọn gói tiện lợi, cam kết không phát sinh thêm chi phí ngoài thỏa thuận.
   - Cô dâu được khoác lên mình chiếc váy cưới thiết kế tôn dáng lộng lẫy nhất, trang điểm xinh đẹp rạng rỡ nhưng vẫn giữ nét thanh tú tự nhiên.
+  - Mong muốn được ekip tư vấn concept chụp ảnh cá nhân hóa độc bản, gắn liền với câu chuyện tình yêu của riêng mình thay vì chụp rập khuôn theo mẫu.
+  - Kỳ vọng nhận được sự hỗ trợ nhiệt tình, vui vẻ từ ekip chụp để tạo không khí thoải mái, tự nhiên nhất trước ống kính.
+  - Mong muốn bàn giao sản phẩm (album in, ảnh cổng, file ảnh chỉnh sửa và ảnh gốc) đầy đủ và đúng hẹn theo cam kết trong hợp đồng.
 
 ### 4. Bối cảnh Thị trường & Đối thủ Cạnh tranh (Competitors & Market Context)
 *Đối thủ lớn nhất đang lấy đi khách hàng của bạn là ai?*
@@ -79,7 +86,7 @@ var rawBriefMarkdown = `
 
 ### 5. Ngân sách & Ràng buộc Chiến dịch (Budget & Constraints)
 *Các thông số giới hạn thực thi dự án.*
-* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** 15.000.000 VNĐ - 20.000.000 VNĐ/tháng (Chủ yếu phân bổ cho hoạt động quảng cáo Facebook thu Lead).
+* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** 
 * **Thời gian mong muốn triển khai:** Bắt đầu từ tháng 6 (Thời gian triển khai dự kiến: 06 Tháng).
 * **Ràng buộc đặc thù khác (nếu có):**
   - Hình ảnh và video truyền thông phải sử dụng 100% hình ảnh sản phẩm và khách hàng thực tế tại Dallas Studio (tuyệt đối không dùng ảnh mẫu nước ngoài, ảnh stock tải trên mạng).
