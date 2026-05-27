@@ -27,8 +27,8 @@ var rawBriefMarkdown = `
   - Fanpage chính thức: https://www.facebook.com/profile.php?id=100088915753596
 * **Thông tin người đại diện làm việc:**
   - *Họ và tên:* Vũ Thu Trang
-  - *Chức vụ:* 
-  - *Số điện thoại & Email:* 0942460556
+  - *Chức vụ:* Chủ doanh nghiệp (Owner)
+  - *Số điện thoại & Email:* 0942460556 - dallasweddingstudio@gmail.com
   - *Địa chỉ cơ sở:* 104 QUÁN TOAN - HÙNG VƯƠNG - HỒNG BÀNG - HẢI PHÒNG ( Ngay ngã 4 Quán Toan - cạnh Viettel )
 
 ---
@@ -48,17 +48,26 @@ var rawBriefMarkdown = `
 * **Mô tả ngắn về sản phẩm/dịch vụ cốt lõi:** Cho thuê váy cưới thiết kế cao cấp, chụp ảnh cưới trọn gói (Pre-wedding & Phóng sự cưới) và trang điểm cô dâu.
 * **Lợi thế bán hàng độc nhất (USP - Unique Selling Proposition):** Gu chụp ảnh, có phim trường.
 * **Bảng giá bán/Phân khúc giá:** 500$ - 1000$ (cho mỗi gói dịch vụ).
-* **Điểm yếu/Rào cản của sản phẩm (nếu có):** 
+* **Điểm yếu/Rào cản của sản phẩm (nếu có):** Dịch vụ mang tính chất thời vụ cao (tập trung vào mùa cưới từ tháng 8 đến tháng 3 năm sau); tệp khách hàng thường chỉ sử dụng dịch vụ một lần trong đời, tỷ lệ khách hàng cũ quay lại thấp.
 
 ### 3. Chân dung Khách hàng Mục tiêu (Target Audience)
 *Ai là người chi tiền thực tế cho sản phẩm này?*
-* **Nhóm đối tượng chính (B2C / B2B):** B2C - Khách nước ngoài, khách được giới thiệu.
+* **Nhóm đối tượng chính (B2C / B2B):**
+  - **Nhóm 1 - Cặp đôi trẻ hiện đại (18 - 25 tuổi):** Ưa thích phong cách ảnh cưới lãng mạn, nhẹ nhàng, tự nhiên; mong muốn khoác lên mình các thiết kế váy cưới trẻ trung; nhạy cảm với các xu hướng trên mạng xã hội (Reels, TikTok).
+  - **Nhóm 2 - Cặp đôi công sở bận rộn (25 - 34 tuổi):** Ưu tiên sự chuyên nghiệp, quy trình phục vụ trọn gói nhanh gọn, báo giá minh bạch không phát sinh chi phí ẩn.
+  - **Nhóm 3 - Cặp đôi phân khúc khá/cao cấp:** Yêu cầu khắt khe về chất lượng váy cưới thiết kế độc bản (chuẩn form, may đo) và có nhu cầu cá nhân hóa cao cho các concept ảnh cưới của riêng mình.
 * **Đặc điểm nhân khẩu học:**
   - *Độ tuổi:* 18 - 34 tuổi (tập trung vào nhóm 18-24 và 25-34).
   - *Khu vực địa lý:* Hải Phòng (80% - trong đó có 40-50% ở gần studio), Quảng Ninh và Hà Nội.
-  - *Thu nhập:* 
-* **Nỗi đau thầm kín (Pain Points) khi mua sản phẩm cùng loại trên thị trường:** 
-* **Mong muốn/Kỳ vọng lớn nhất (Desires):** 
+  - *Thu nhập:* Khá trở lên (thu nhập cá nhân từ 12 - 15 triệu VNĐ/tháng trở lên, hoặc thu nhập hộ gia đình từ 25 - 30 triệu VNĐ/tháng).
+* **Nỗi đau thầm kín (Pain Points) khi mua sản phẩm cùng loại trên thị trường:**
+  - Lo sợ ảnh cưới bị rập khuôn, các tư thế tạo dáng đơ cứng giống hệt các cặp đôi khác, chỉnh sửa photoshop quá đà làm mất đi nét tự nhiên của gương mặt.
+  - Lo ngại chi phí phát sinh mập mờ sau khi ký hợp đồng (như phí di chuyển của ekip, phí vào cửa phim trường, phí trang điểm sớm...).
+  - Váy cưới thực tế tại studio cũ hỏng, lỗi mốt hoặc không được chuẩn bị chu đáo trước ngày chụp/ngày cưới.
+* **Mong muốn/Kỳ vọng lớn nhất (Desires):**
+  - Có một bộ ảnh cưới lãng mạn, nhẹ nhàng, ghi dấu được cảm xúc thật của hai người để làm kỷ niệm trọn đời.
+  - Quy trình làm việc và bảng giá minh bạch, trọn gói tiện lợi, không phát sinh thêm chi phí ngoài thỏa thuận.
+  - Cô dâu được khoác lên mình chiếc váy cưới thiết kế tôn dáng lộng lẫy nhất, trang điểm xinh đẹp rạng rỡ nhưng vẫn giữ nét thanh tú tự nhiên.
 
 ### 4. Bối cảnh Thị trường & Đối thủ Cạnh tranh (Competitors & Market Context)
 *Đối thủ lớn nhất đang lấy đi khách hàng của bạn là ai?*
@@ -70,9 +79,11 @@ var rawBriefMarkdown = `
 
 ### 5. Ngân sách & Ràng buộc Chiến dịch (Budget & Constraints)
 *Các thông số giới hạn thực thi dự án.*
-* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** 
-* **Thời gian mong muốn triển khai:** Tháng 6/ Tháng 7 (Thời gian triển khai dự kiến: 06 Tháng).
-* **Ràng buộc đặc thù khác (nếu có):** 
+* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** 15.000.000 VNĐ - 20.000.000 VNĐ/tháng (Chủ yếu phân bổ cho hoạt động quảng cáo Facebook thu Lead).
+* **Thời gian mong muốn triển khai:** Bắt đầu từ tháng 6 (Thời gian triển khai dự kiến: 06 Tháng).
+* **Ràng buộc đặc thù khác (nếu có):**
+  - Hình ảnh và video truyền thông phải sử dụng 100% hình ảnh sản phẩm và khách hàng thực tế tại Dallas Studio (tuyệt đối không dùng ảnh mẫu nước ngoài, ảnh stock tải trên mạng).
+  - Đảm bảo tính bảo mật hình ảnh của khách hàng, chỉ đăng tải truyền thông khi có sự đồng ý bằng văn bản hoặc tin nhắn xác nhận.
 
 ---
 
@@ -81,14 +92,14 @@ var rawBriefMarkdown = `
 * **Phong cách truyền thông mong muốn (Brand Voice):**
   - [ ] **Chuyên nghiệp, Đáng tin cậy**
   - [ ] **Hóm hỉnh, Cá tính**
-  - [ ] **Chân thực, Đời thường**
-  - [ ] **Sang trọng, Đẳng cấp**
+  - [x] **Chân thực, Đời thường** (Kể các câu chuyện thử váy cưới thực tế, hậu trường chụp ảnh tự nhiên)
+  - [x] **Lãng mạn, Thanh lịch, Đầy cảm xúc** (Tập trung vào thẩm mỹ và câu chuyện tình yêu chân thực)
 * **Quy chuẩn nhận diện thương hiệu số (nếu có):**
   - *Màu sắc chủ đạo:* Nâu ấm/Sô-cô-la sẫm (#5a4647) và màu Kem nhạt (#fffaee) đại diện cho sự ấm áp, lãng mạn, cổ điển và ngọt ngào.
   - *Yêu cầu logo:* Sử dụng file logo chính thức tại thư mục Dallas Studio (tên tệp: logo.jpg) trên toàn bộ hình ảnh, video và các ấn phẩm thiết kế số.
 * **Cấm kỵ của thương hiệu (Brand Don'ts):**
-  - *Nội dung/Từ ngữ không được dùng:* 
-  - *Quy định hình ảnh:* 
+  - *Nội dung/Từ ngữ không được dùng:* Không sử dụng những từ ngữ giật gân, rẻ tiền hoặc ngôn từ so sánh dìm hàng các studio khác; tránh các chương trình khuyến mãi giảm giá quá sâu làm mất đi tính cao cấp của thương hiệu váy thiết kế.
+  - *Quy định hình ảnh:* Tránh các góc chụp quá sến sẩm, trang điểm quá đậm làm đơ cứng khuôn mặt hoặc chỉnh sửa màu sắc ảnh quá sặc sỡ, mất tự nhiên.
 `;
 
 /**
