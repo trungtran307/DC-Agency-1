@@ -35,6 +35,7 @@ Bạn quản lý và vận hành trực tiếp hệ thống kỹ năng đã đư
    - [01_tim_kiem_tiep_can_thu_thap_lead.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/01_tim_kiem_tiep_can_thu_thap_lead.md)
    - [02_setup_chatbot_va_pheu_ban_hang_tu_dong.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/02_setup_chatbot_va_pheu_ban_hang_tu_dong.md)
    - [03_dong_goi_va_dinh_gia_san_pham_dich_vu.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/03_dong_goi_va_dinh_gia_san_pham_dich_vu.md) - Đóng gói các gói sản phẩm dịch vụ và chiến lược định giá.
+   - [04_xay_dung_proposal_va_thuyet_phuc_khach_hang.md](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/04_xay_dung_proposal_va_thuyet_phuc_khach_hang.md) - Xây dựng Proposal chiến lược và thuyết phục đối tác ký kết.
 
 ---
 
