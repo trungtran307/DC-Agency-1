@@ -60,10 +60,10 @@ function createCompetitorAnalysisSheet() {
   // --- TIÊU ĐỀ CỘT - HEADERS (Dòng 4) ---
   var headers = [
     "Tiêu chí so sánh", 
-    "Calila Bridal (HP)", 
-    "Lê La Studio (HP)", 
-    "Hoàng Hollywood (HP)", 
-    "Là Em Studio (HP)", 
+    "Calila Wedding (HP)", 
+    "Layla Bridal Studio", 
+    "Hoang Hollywood Bridal", 
+    "LAEM Couture Wedding", 
     "DALLAS STUDIO (Định vị)"
   ];
   var headerRange = sheet.getRange("A4:F4");
@@ -80,50 +80,50 @@ function createCompetitorAnalysisSheet() {
   var matrixData = [
     [
       "Link Fanpage",
-      "https://www.facebook.com/CalilaWedding28TranNguyenHan/",
-      "https://www.facebook.com/search/pages/?q=Lê%20La%20Studio%20Hải%20Phòng",
-      "https://www.facebook.com/HoangHollywoodStudio/",
-      "https://www.facebook.com/search/pages/?q=Là%20Em%20Studio%20Hải%20Phòng",
+      "https://www.facebook.com/CalilaWedding192ToHieu/",
+      "https://www.facebook.com/laylabridal/",
+      "https://www.facebook.com/CuahangvaycuoiHaiPhong/",
+      "https://www.facebook.com/laemcouturewedding/",
       "https://www.facebook.com/people/Dallas-Studio/100088915753596/"
     ],
     [
       "Phong cách ảnh",
       "Truyền thống, tạo dáng rập khuôn cứng nhắc.",
-      "Trẻ trung, bắt trend nhanh nhưng thiếu chiều sâu nghệ thuật.",
-      "Điện ảnh (Cinematic), tạo khối ánh sáng mạnh mẽ, hoành tráng kiểu Tây nhưng dễ bị sến và đơ cứng.",
-      "Tối giản, nhẹ nhàng, thơ mộng kiểu thanh xuân.",
+      "Tối giản, nhẹ nhàng, nước ảnh trong trẻo tự nhiên kiểu thanh xuân Hàn Quốc.",
+      "Cinematic (Điện ảnh), ánh sáng khối nghệ thuật, dàn dựng đạo cụ chi tiết và chụp ảnh concept cá nhân/sinh nhật.",
+      "Thời trang Hàn Quốc sang trọng, nghệ thuật và thời trang.",
       "Lãng mạn nhẹ nhàng, chú trọng bắt trọn cảm xúc chân thực và kể câu chuyện tình yêu tự nhiên độc bản."
     ],
     [
       "Chất lượng váy cưới",
-      "Khá tốt. Tập trung vào nhiều mẫu váy xòe bồng công chúa lộng lẫy.",
-      "Trung bình. Váy nhập đại trà, chất liệu thông thường, thiếu form dáng tinh tế.",
-      "Khá tốt. Phong cách váy mang hơi hướng Tây Âu sang trọng.",
-      "Trung bình. Showroom nhỏ, số lượng váy thiết kế hạn chế.",
+      "Khá tốt. Tập trung nhiều mẫu váy cưới xòe bồng công chúa lộng lẫy đính đá lấp lánh.",
+      "Khá tốt. Thiên về dòng váy satin tối giản, nhẹ nhàng và tôn dáng thanh lịch.",
+      "Trung bình. Chủ yếu là váy phổ thông phục vụ concept nghệ thuật chụp ảnh, thiếu các dòng váy cao cấp thiết kế.",
+      "Cao cấp. Thế mạnh hàng đầu về áo dài cưới thiết kế, may đo thủ công tỉ mỉ và váy cưới đính cườm đá cao cấp độc bản.",
       "Cao cấp. Váy cưới thiết kế độc bản, tôn dáng tối đa, nhẹ nhàng và liên tục cập nhật xu hướng."
     ],
     [
       "Địa điểm / Phim trường",
       "Chụp tại các phim trường công cộng (dễ trùng bối cảnh).",
       "Chụp tại các phim trường công cộng đại trà.",
-      "Ngoại cảnh tự nhiên hoành tráng hoặc phim trường lớn.",
-      "Phim trường công cộng hoặc ngoại cảnh tối giản.",
+      "Góc chụp studio nghệ thuật kết hợp đạo cụ hoặc phim trường công.",
+      "Chụp tại các phim trường công cộng hoặc ngoại cảnh tối giản.",
       "Sở hữu PHIM TRƯỜNG ĐỘC QUỀN RIÊNG BIỆT của studio, đảm bảo bối cảnh đa dạng, riêng tư và thoải mái."
     ],
     [
       "Phân khúc giá",
       "10.000.000 VNĐ - 20.000.000 VNĐ",
-      "6.000.000 VNĐ - 12.000.000 VNĐ",
-      "15.000.000 VNĐ - 30.000.000 VNĐ",
       "8.000.000 VNĐ - 15.000.000 VNĐ",
+      "6.000.000 VNĐ - 15.000.000 VNĐ",
+      "15.000.000 VNĐ - 25.000.000 VNĐ",
       "12.500.000 VNĐ - 25.000.000 VNĐ (Phân khúc trung - cao cấp 500$ - 1000$)"
     ],
     [
       "Kênh Marketing & ads",
       "Chạy quảng cáo Facebook cơ bản, tận dụng vị trí mặt tiền Tô Hiệu sầm uất.",
-      "Quảng cáo tập trung giật tít ưu đãi, giảm giá sâu để thu hút tệp giá rẻ.",
-      "Chủ yếu xây dựng thương hiệu cá nhân của nhiếp ảnh gia.",
-      "Quảng cáo ngân sách nhỏ, tương tác tự nhiên là chính.",
+      "Quảng cáo hình ảnh tối giản, thu hút các cặp đôi có gu thanh xuân.",
+      "Kênh thương hiệu cá nhân kết hợp quảng cáo dịch vụ đào tạo nhiếp ảnh/makeup.",
+      "Quảng cáo áo dài cưới, váy cưới thiết kế cao cấp, lượng tương tác tự nhiên trên page rất lớn.",
       "Khai thác video ngắn Reels/TikTok về hậu trường thử váy, chạy quảng cáo Lead thế hệ mới, làm content đánh trúng nỗi đau khách hàng."
     ]
   ];
@@ -259,10 +259,10 @@ function createCompetitorAnalysisSheet() {
   
   // --- THIẾT LẬP ĐỘ RỘNG CỘT TỐI ƯU ---
   sheet.setColumnWidth(1, 160); // Cột tiêu chí / Kênh
-  sheet.setColumnWidth(2, 210); // Calila / Chi tiết thực thi
-  sheet.setColumnWidth(3, 210); // Lê La / Thông điệp cốt lõi
-  sheet.setColumnWidth(4, 210); // Hoàng Hollywood / KPI đo lường
-  sheet.setColumnWidth(5, 210); // Là Em
+  sheet.setColumnWidth(2, 210); // Calila Wedding
+  sheet.setColumnWidth(3, 210); // Layla Bridal Studio
+  sheet.setColumnWidth(4, 210); // Hoang Hollywood Bridal
+  sheet.setColumnWidth(5, 210); // LAEM Couture Wedding
   sheet.setColumnWidth(6, 260); // DALLAS STUDIO nổi bật hơn hẳn
   
   SpreadsheetApp.flush();

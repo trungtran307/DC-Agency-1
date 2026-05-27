@@ -18,14 +18,14 @@ Thị trường cưới hỏi tại Hải Phòng đang chứng kiến sự dịc
                                      |   * Mây Wedding (HN)
                                      |   * Triệu Cường Studio (HN)
                                      |
-      * Hoàng Hollywood              |   * Dallas Studio (Có phim trường riêng)
+      * Cửa hàng váy cưới HP         |   * Dallas Studio (Có phim trường riêng)
 [CONCEPT ĐIỆN ẢNH / CỰC ĐOAN] --------+-------- [ CONCEPT TỰ NHIÊN / LÃNG MẠN ]
                                      |
-      * Calila Bridal                |   * PhinDump Wedding (Đà Nẵng)
-                                     |   * Là Em Studio
-      * Lê La Studio                 |
+      * Calila Wedding               |   * PhinDump Wedding (Đà Nẵng)
+                                     |   * Là Em Couture
+      * Layla Bridal                 |
                                      |
-                       [PHÂN KHÚC TRUNG BÌNH / ĐẠI TRÀ]
+                        [PHÂN KHÚC TRUNG BÌNH / ĐẠI TRÀ]
 ```
 
 ---
@@ -34,41 +34,41 @@ Thị trường cưới hỏi tại Hải Phòng đang chứng kiến sự dịc
 
 ### 1. Đối thủ cạnh tranh trực tiếp tại Hải Phòng
 
-#### A. Calila Bridal (185 Tô Hiệu, Lê Chân, Hải Phòng)
-*   **Định vị:** Cửa hàng váy cưới và studio ảnh cưới phân khúc trung - cận cao cấp. Tập trung vào bộ sưu tập váy dáng bồng lộng lẫy và dịch vụ chu đáo.
+#### A. Calila Wedding (185 Tô Hiệu, Lê Chân, Hải Phòng)
+*   **Định vị:** Studio cưới trọn gói phân khúc trung - cao cấp tại trục đường trung tâm sầm uất.
 *   **Điểm mạnh:**
-    *   Vị trí showroom đắc địa nằm trên phố thời trang sầm uất Tô Hiệu, thu hút lượng khách vãng lai tự nhiên rất tốt.
-    *   Danh mục váy cưới bồng bềnh đa dạng, đánh trúng tâm lý cô dâu muốn nổi bật theo phong cách công chúa.
+    *   Có vị trí đắc địa (185 Tô Hiệu, dù link handle vẫn giữ 192ToHieu) thu hút dâu rể tham quan trực tiếp.
+    *   Thế mạnh lớn về bộ sưu tập váy cưới công chúa xòe bồng lộng lẫy đính kết đá lấp lánh (sparkly/glitter) lôi cuốn thị giác tốt.
+    *   Dịch vụ trọn gói đồng bộ (trang điểm, váy cưới, chụp hình).
 *   **Điểm yếu:**
-    *   Phong cách ảnh cưới và concept chụp còn mang tính lối mòn, rập khuôn kiểu truyền thống.
-    *   Chưa làm nổi bật được yếu tố cảm xúc tự nhiên hay câu chuyện tình yêu cá nhân hóa của cặp đôi.
+    *   Phong cách chụp ảnh cưới còn mang tính lối mòn, rập khuôn công nghiệp kiểu truyền thống.
+    *   Chưa có phim trường riêng độc quyền, phụ thuộc hoàn toàn vào bối cảnh phim trường công cộng đại trà dễ trùng lặp.
 
-#### B. Lê La Studio (Hải Phòng)
-*   **Định vị:** Studio ảnh cưới phong cách trẻ trung, năng động, hướng đến tệp khách hàng trẻ tuổi có ngân sách vừa phải.
+#### B. Layla Bridal Studio (Số 3, Lô 11A, Ngã 5 Sân bay, Hải Phòng)
+*   **Định vị:** Studio ảnh cưới phong cách tối giản (Minimalism), trong trẻo tự nhiên mang đậm hơi thở thanh xuân Hàn Quốc.
 *   **Điểm mạnh:**
-    *   Báo giá dịch vụ mềm, nhiều chương trình ưu đãi tặng kèm linh hoạt.
-    *   Ekip trẻ trung, cập nhật nhanh các trào lưu tạo dáng hot-trend của giới trẻ.
+    *   Nước ảnh trong trẻo, tự nhiên, chú trọng bắt khoảnh khắc cảm xúc chân thực của dâu rể.
+    *   Bộ sưu tập váy cưới satin, voan nhẹ nhàng, bay bổng, cực kỳ phù hợp với cô dâu trẻ hiện đại yêu thích sự tinh giản.
 *   **Điểm yếu:**
-    *   Váy cưới chủ yếu là hàng nhập đại trà, thiếu các thiết kế cao cấp độc bản có form dáng tinh tế.
-    *   Chưa có phim trường riêng độc quyền, phụ thuộc hoàn toàn vào các phim trường công cộng dễ bị trùng lặp bối cảnh chụp với các cặp đôi khác.
+    *   Showroom quy mô nhỏ, số lượng váy cưới thiết kế cao cấp đính kết cầu kỳ còn hạn chế.
 
-#### C. Hoàng Hollywood Studio (Hải Phòng)
-*   **Định vị:** Chụp ảnh cưới theo phong cách Cinematic (điện ảnh), tạo khối ánh sáng mạnh mẽ, bối cảnh hoành tráng mang màu sắc phương Tây cổ điển.
+#### C. Hoang Hollywood Bridal (Tầng 5, số 113 Trần Nguyên Hãn, Lê Chân, Hải Phòng)
+*   **Định vị:** Studio ảnh cưới phong cách Cinematic (điện ảnh) kết hợp chụp ảnh nghệ thuật cá nhân (concept sinh nhật) và đào tạo học viên.
 *   **Điểm mạnh:**
-    *   Ảnh có độ nét cao, độ tương phản ánh sáng mạnh, tạo cảm giác sang trọng, quyền lực.
-    *   Thích hợp cho các cặp đôi muốn có bộ ảnh cưới lộng lẫy như poster phim.
+    *   Tên Fanpage chính thức là Hoang Hollywood Bridal (handle URL là CuahangvaycuoiHaiPhong).
+    *   Mạnh về kỹ thuật ánh sáng khối nghệ thuật, dàn dựng bối cảnh chi tiết với nhiều đạo cụ độc đáo.
+    *   Có dịch vụ đào tạo chuyên nghiệp về nhiếp ảnh, Photoshop và make-up nâng cao uy tín lâu năm.
 *   **Điểm yếu:**
-    *   Phong cách chụp ánh sáng khối kén người xem, dễ làm cô dâu chú rể trông bị già hoặc biểu cảm đơ cứng nếu không biết cách diễn.
-    *   Thiếu sự mềm mại, lãng mạn đời thường đang là xu hướng được tệp khách hàng trẻ ưa chuộng.
+    *   Phong cách chụp cinematic kén khách hàng, dễ làm cô dâu chú rể trông bị già hoặc biểu cảm đơ cứng nếu không quen diễn xuất.
+    *   Váy cưới tại studio chủ yếu là dòng phổ thông phục vụ concept nghệ thuật hoặc chụp tại studio, thiếu các mẫu váy cưới thiết kế cao cấp độc bản.
 
-#### D. Là Em Studio (Hải Phòng)
-*   **Định vị:** Studio ảnh cưới phong cách tối giản, nhẹ nhàng, thơ mộng như phim tình cảm thanh xuân.
+#### D. LAEM Couture Wedding (145 Trần Nguyên Hãn, Lê Chân, Hải Phòng)
+*   **Định vị:** Thương hiệu trang phục cưới và áo dài thiết kế thủ công tinh xảo, phân khúc cao cấp/tiệm cận couture.
 *   **Điểm mạnh:**
-    *   Nước ảnh trong trẻo, nhẹ nhàng, chú trọng bắt khoảnh khắc cười tự nhiên của cặp đôi.
-    *   Khách hàng cảm thấy thoải mái, ít áp lực tạo dáng khi chụp.
+    *   Sở hữu Fanpage tương tác cực mạnh (73K+ lượt thích), uy tín lớn tại Hải Phòng.
+    *   Thương hiệu dẫn đầu về dòng **áo dài cưới thiết kế, may đo & cho thuê** dâu rể, vest chú rể và áo dài mẹ cô dâu (áo dài bà sui) với đường may thủ công tỉ mỉ, đính kết cườm đá cao cấp độc bản giúp tôn dáng hoàn hảo.
 *   **Điểm yếu:**
-    *   Quy mô showroom nhỏ, hạn chế về số lượng và chất lượng các dòng váy cưới thiết kế cao cấp.
-    *   Thương hiệu cá nhân của nhiếp ảnh gia là chính, chưa tối ưu hóa quy trình marketing đa kênh chuyên nghiệp.
+    *   Quy mô vừa phải, giá thành cho thuê và may đo rất cao, chủ yếu kén tệp cặp đôi phân khúc khá giả/thượng lưu.
 
 ### 2. Đối thủ ngoại tỉnh ảnh hưởng đến xu hướng của khách hàng Hải Phòng
 
@@ -85,14 +85,14 @@ Thị trường cưới hỏi tại Hải Phòng đang chứng kiến sự dịc
 
 ## III. MA TRẬN SO SÁNH ĐỐI THỦ CẠNH TRANH
 
-| Tiêu chí so sánh | Calila Bridal | Lê La Studio | Hoàng Hollywood | Là Em Studio | Dallas Studio (Định vị đề xuất) |
+| Tiêu chí so sánh | Calila Wedding | Layla Bridal | Hoang Hollywood Bridal | LAEM Couture Wedding | Dallas Studio (Định vị đề xuất) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Link Fanpage** | [Calila Bridal Fanpage](https://www.facebook.com/CalilaWedding28TranNguyenHan/) | [Tìm kiếm Lê La Studio](https://www.facebook.com/search/pages/?q=Lê%20La%20Studio%20Hải%20Phòng) | [Hoàng Hollywood Fanpage](https://www.facebook.com/HoangHollywoodStudio/) | [Tìm kiếm Là Em Studio](https://www.facebook.com/search/pages/?q=Là%20Em%20Studio%20Hải%20Phòng) | [Dallas Studio Fanpage](https://www.facebook.com/people/Dallas-Studio/100088915753596/) |
-| **Phong cách ảnh** | Truyền thống, rập khuôn | Trẻ trung, bắt trend | Điện ảnh (Cinematic) | Tối giản, thanh xuân | Lãng mạn nhẹ nhàng, kể chuyện bằng cảm xúc tự nhiên |
-| **Chất lượng váy cưới** | Khá - Nhiều váy công chúa | Trung bình - Váy đại trà | Khá - Phong cách Tây | Trung bình - Váy hạn chế | **Cao cấp - Váy thiết kế độc bản tôn dáng** |
-| **Địa điểm / Phim trường** | Phim trường công cộng | Phim trường công cộng | Ngoại cảnh hoành tráng | Phim trường công cộng | **Phim trường độc quyền riêng tư của studio** |
-| **Phân khúc giá** | 10 - 20 triệu VNĐ | 6 - 12 triệu VNĐ | 15 - 30 triệu VNĐ | 8 - 15 triệu VNĐ | **12.5 - 25 triệu VNĐ (500$ - 1000$)** |
-| **Hoạt động Marketing** | Chạy ads cơ bản, vị trí đẹp | Ads ưu đãi/giảm giá mạnh | Thương hiệu cá nhân | Ads ngân sách nhỏ | **Kể chuyện thương hiệu, tối ưu Reels/TikTok, chạy ads Lead thông minh** |
+| **Link Fanpage** | [Calila Wedding Fanpage](https://www.facebook.com/CalilaWedding192ToHieu/) | [Layla Bridal Fanpage](https://www.facebook.com/laylabridal/) | [Hoang Hollywood Fanpage](https://www.facebook.com/CuahangvaycuoiHaiPhong/) | [LAEM Couture Fanpage](https://www.facebook.com/laemcouturewedding/) | [Dallas Studio Fanpage](https://www.facebook.com/people/Dallas-Studio/100088915753596/) |
+| **Phong cách ảnh** | Truyền thống, rập khuôn | Tối giản, thanh xuân | Cinematic (Điện ảnh), ảnh concept nghệ thuật | Thời trang Hàn Quốc, sang trọng | Lãng mạn nhẹ nhàng, kể chuyện bằng cảm xúc tự nhiên |
+| **Chất lượng váy cưới** | Khá - Váy bồng lộng lẫy đính đá | Khá - Váy satin tối giản | Trung bình - Váy phổ thông concept | Cao cấp - Váy thiết kế & áo dài may đo tỉ mỉ | **Cao cấp - Váy thiết kế độc bản tôn dáng** |
+| **Địa điểm / Phim trường** | Phim trường công cộng | Phim trường công cộng | Góc chụp studio nghệ thuật, phim trường công | Phim trường công cộng | **Phim trường độc quyền riêng tư của studio** |
+| **Phân khúc giá** | 10 - 20 triệu VNĐ | 8 - 15 triệu VNĐ | 6 - 15 triệu VNĐ | 15 - 25 triệu VNĐ | **12.5 - 25 triệu VNĐ (500$ - 1000$)** |
+| **Hoạt động Marketing** | Chạy ads cơ bản, vị trí đẹp | Ads hình ảnh tối giản | Đào tạo học viên, quảng cáo concept | Váy thiết kế, áo dài cao cấp, tương tác fanpage lớn | **Kể chuyện thương hiệu, tối ưu Reels/TikTok, chạy ads Lead thông minh** |
 
 ---
 

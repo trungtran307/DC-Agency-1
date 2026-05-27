@@ -62,10 +62,8 @@
 
 ### 4. Bối cảnh Thị trường & Đối thủ Cạnh tranh (Competitors & Market Context)
 *Đối thủ lớn nhất đang lấy đi khách hàng của bạn là ai?*
-* **Top 3 đối thủ cạnh tranh trực tiếp:** 
-  - Tại Hải Phòng: Callila, Lê La, Hoàng Hollyhood, Là em
-  - Tại Hà Nội: Mây Wedding, Triệu Cường
-  - Tại Đà Nẵng: Phim Dump
+* **Top 4 đối thủ cạnh tranh trực tiếp tại Hải Phòng:** Calila Wedding (185 Tô Hiệu), Layla Bridal Studio (Ngã 5 Sân bay), Hoang Hollywood Bridal (113 Trần Nguyên Hãn), LAEM Couture Wedding (145 Trần Nguyên Hãn)
+* **Đối thủ ngoại tỉnh ảnh hưởng đến xu hướng:** Mây Wedding, Triệu Cường Studio (Hà Nội), PhinDump Wedding (Đà Nẵng)
 * **Sự khác biệt lớn nhất doanh nghiệp muốn định vị trước đối thủ:** Định vị Dallas Studio là thương hiệu váy cưới thiết kế và chụp ảnh cưới lãng mạn hàng đầu tại Hải Phòng.
 
 ### 5. Ngân sách & Ràng buộc Chiến dịch (Budget & Constraints)
