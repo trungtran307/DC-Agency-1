@@ -7,7 +7,7 @@
  * 3. Xóa sạch mọi mã có sẵn, dán toàn bộ mã này vào.
  * 4. Nhấn Lưu (Ctrl + S).
  * 5. Chọn hàm "createClientBriefSheet" ở thanh công cụ phía trên và nhấn nút "Chạy" (Run).
- * 6. Trang tính sẽ trực tiếp tạo thêm một sheet mới dạng "BRIEF - [Tên Thương Hiệu]" và định dạng hiển thị phong cách Warm Beige & Brown lãng mạn.
+ * 6. Trang tính sẽ trực tiếp tạo thêm một sheet mới dạng "BRIEF - [Tên Thương Hiệu]" và định dạng hiển thị tông màu Nâu sô-cô-la & Kem sữa nhã nhặn khớp với Logo.
  */
 
 // ==========================================
@@ -21,18 +21,15 @@ var rawBriefMarkdown = `
 
 ## I. THÔNG TIN CHUNG THƯƠNG HIỆU (GENERAL BRAND INFORMATION)
 
-* **Tên doanh nghiệp/Thương hiệu:** Dallas Studio (Dallas Bridal & Wedding)
-* **Sản phẩm/Ngành hàng kinh doanh:** Cửa hàng váy cưới & Studio ảnh cưới (Bridal Store & Wedding Photography) - Cung cấp dịch vụ cho thuê váy cưới thiết kế cao cấp, chụp ảnh cưới (Pre-wedding & Phóng sự cưới), trang điểm cô dâu và trang trí sự kiện/tiệc cưới trọn gói.
+* **Tên doanh nghiệp/Thương hiệu:** Dallas Studio (Dallas Wedding Studio)
+* **Sản phẩm/Ngành hàng kinh doanh:** Cửa hàng váy cưới & Studio ảnh cưới (Bridal Store & Wedding Photography) - Cung cấp dịch vụ cho thuê váy cưới thiết kế cao cấp, chụp ảnh cưới (Pre-wedding & Phóng sự cưới) và trang điểm cô dâu.
 * **Website/Fanpage hiện tại (nếu có):**
   - Fanpage chính thức: https://www.facebook.com/profile.php?id=100088915753596
-  - Kênh đối tác trang trí: https://www.facebook.com/NhaBeDecor/ (Nhà Bé Decor & Event)
 * **Thông tin người đại diện làm việc:**
-  - *Họ và tên:* Người phụ trách Dallas Studio (Liên hệ qua đại diện quản lý thương hiệu)
-  - *Chức vụ:* Đại diện quản lý vận hành studio
-  - *Số điện thoại & Email:* 0901.597.997 (hoặc 0921.597.997) - dallasweddinghp@gmail.com
-  - *Địa chỉ cơ sở:* 
-    - Cơ sở 1: 179 Tôn Đức Thắng, Lê Chân, Hải Phòng.
-    - Cơ sở 2: 94/213 Thiên Lôi, Lê Chân, Hải Phòng.
+  - *Họ và tên:* [Để trống - Đang cập nhật]
+  - *Chức vụ:* [Để trống - Đang cập nhật]
+  - *Số điện thoại & Email:* [Để trống - Đang cập nhật]
+  - *Địa chỉ cơ sở:* 104 QUÁN TOAN - HÙNG VƯƠNG - HỒNG BÀNG - HẢI PHÒNG ( Ngay ngã 4 Quán Toan - cạnh Viettel )
 
 ---
 
@@ -40,68 +37,55 @@ var rawBriefMarkdown = `
 
 ### 1. Mục tiêu Chiến dịch (Business & Campaign Objectives)
 *Những mục tiêu cụ thể khách hàng muốn đạt được sau khi kết thúc chiến dịch cùng Đất Cảng Agency là gì?*
-- [x] **Tạo Lead/Inbox trực tiếp:** Tiếp cận các cặp đôi đang lên kế hoạch kết hôn tại Hải Phòng để nhận về tối thiểu 60-80 inbox hỏi bảng giá và đặt lịch tư vấn trực tiếp tại studio mỗi tháng.
-- [x] **Nhận diện thương hiệu (Brand Awareness):** Định vị Dallas Studio là thương hiệu váy cưới thiết kế và chụp ảnh cưới phong cách Hàn Quốc/Tối giản lãng mạn hàng đầu cho giới trẻ Hải Phòng.
+- [x] **Tạo Lead/Inbox trực tiếp:** Tiếp cận các cặp đôi đang lên kế hoạch kết hôn tại Hải Phòng để nhận tin nhắn hỏi bảng giá và đặt lịch tư vấn trực tiếp tại studio.
+- [x] **Nhận diện thương hiệu (Brand Awareness):** Định vị Dallas Studio là thương hiệu váy cưới thiết kế và chụp ảnh cưới lãng mạn hàng đầu tại Hải Phòng.
 - [x] **Phát triển kênh truyền thông:** Xây dựng nội dung Fanpage, tối ưu hóa thước phim ngắn (Facebook Reels/TikTok) chia sẻ khoảnh khắc hậu trường và thử váy cưới của cô dâu để thu hút tệp khách hàng tự nhiên.
 - [ ] **Ra mắt sản phẩm mới:** Giới thiệu bộ sưu tập váy cưới mới.
-* *Chỉ số đo lường (KPI) mong muốn cụ thể:*
-  - Đạt tối thiểu 30.000 lượt tiếp cận tự nhiên từ các bạn trẻ trong độ tuổi kết hôn tại Hải Phòng và lân cận mỗi tháng.
-  - Chuyển đổi tối thiểu 70 khách hàng tiềm năng gửi tin nhắn/đăng ký nhận báo giá trọn gói/tháng.
-  - Tăng trưởng lượng theo dõi Fanpage đạt mức ổn định +1.000 followers thực tế trong chiến dịch.
+* *Chỉ số đo lường (KPI) mong muốn cụ thể:* [Để trống - Đang cập nhật]
 
 ### 2. Sản phẩm & Lợi thế Cạnh tranh Độc nhất (Product & USP)
 *Đặc tính sản phẩm và lý do lớn nhất để khách hàng chọn bạn thay vì đối thủ?*
 * **Mô tả ngắn về sản phẩm/dịch vụ cốt lõi:**
-  - **Cho thuê váy cưới (Dallas Bridal):** Váy cưới thiết kế cao cấp, váy cưới nhập khẩu Hàn Quốc chuẩn form, tôn dáng cô dâu.
-  - **Chụp ảnh cưới trọn gói (Pre-wedding):** Gói chụp ảnh cưới tại studio (concept tối giản, Hàn Quốc) hoặc chụp ngoại cảnh, phim trường.
+  - **Cho thuê váy cưới:** Váy cưới thiết kế cao cấp, chất lượng tốt, chuẩn form, tôn dáng cô dâu.
+  - **Chụp ảnh cưới trọn gói (Pre-wedding):** Gói chụp ảnh cưới tại studio (concept tối giản) hoặc chụp ngoại cảnh, phim trường.
   - **Chụp ảnh phóng sự cưới (Wedding Journalism):** Ghi lại chân thực mọi khoảnh khắc cảm xúc trong ngày ăn hỏi, ngày cưới.
   - **Trang điểm cô dâu (Bridal Makeup):** Makeup trong trẻo, tự nhiên tôn nét đẹp sẵn có của cô dâu.
-  - **Trang trí tiệc cưới/ăn hỏi trọn gói:** Kết hợp cùng đối tác chiến lược Nhà Bé Decor cung cấp dịch vụ decor gia tiên, tiệc nhà hàng độc bản.
 * **Lợi thế bán hàng độc nhất (USP - Unique Selling Proposition):**
-  - **Hệ sinh thái dịch vụ cưới hỏi đồng bộ:** Là sự kết hợp hoàn hảo giữa Dallas Studio (ảnh cưới, váy cưới, makeup) và Nhà Bé Decor & Event (đơn vị trang trí lễ cưới hỏi hàng đầu Hải Phòng). Khách hàng được sở hữu giải pháp trọn gói đồng bộ từ hình ảnh đến không gian tiệc cưới với mức chiết khấu tốt nhất.
-  - **Phong cách ảnh cưới tự nhiên, cảm xúc (Emotional & Minimalist):** Khác biệt với lối chụp truyền thống đơ cứng rập khuôn, Dallas Studio tập trung bắt trọn các khoảnh khắc tự nhiên, nụ cười chân thật và câu chuyện tình yêu riêng biệt của mỗi cặp đôi theo phong cách Hàn Quốc thanh lịch.
+  - **Phong cách ảnh cưới lãng mạn, cảm xúc:** Tập trung bắt trọn các khoảnh khắc tự nhiên, nụ cười chân thật và câu chuyện tình yêu riêng biệt của mỗi cặp đôi bằng góc chụp tinh tế.
   - **Bộ sưu tập váy cưới thiết kế liên tục cập nhật:** Đa dạng kiểu dáng từ công chúa bồng bềnh đến tối giản tinh tế, cam kết váy luôn mới và được chuẩn hóa vừa vặn với số đo của từng cô dâu.
-* **Bảng giá bán/Phân khúc giá:**
-  - Phân khúc tầm trung đến cận cao cấp:
-    - Gói chụp ảnh cưới Studio tối giản: Từ 5.500.000 VNĐ - 8.000.000 VNĐ.
-    - Gói chụp phim trường/Ngoại cảnh: Từ 8.500.000 VNĐ - 15.000.000 VNĐ.
-    - Gói trọn gói cưới (chụp ảnh, váy cưới, makeup ngày cưới): Từ 12.000.000 VNĐ - 22.000.000 VNĐ.
+* **Bảng giá bán/Phân khúc giá:** [Để trống - Đang cập nhật]
 * **Điểm yếu/Rào cản của sản phẩm (nếu có):**
-  - Mang tính chất thời vụ cao (mùa cưới từ tháng 8 đến tháng 3 âm lịch năm sau), lượng khách dồn dập vào cuối tuần đòi hỏi năng lực vận hành của ekip chụp và makeup phải cực kỳ linh hoạt và chuẩn xác.
+  - Mang tính chất thời vụ cao (mùa cưới từ mùa thu đến mùa xuân năm sau), đòi hỏi năng lực vận hành của ekip chụp và makeup phải cực kỳ linh hoạt và chuẩn xác vào các ngày cao điểm.
 
 ### 3. Chân dung Khách hàng Mục tiêu (Target Audience)
 *Ai là người chi tiền thực tế cho sản phẩm này?*
 * **Nhóm đối tượng chính (B2C):**
-  - Các cặp đôi trẻ (cô dâu và chú rể) sắp kết hôn, sinh sống và làm việc tại Hải Phòng hoặc các tỉnh lân cận (Quảng Ninh, Hải Dương).
+  - Các cặp đôi trẻ (cô dâu và chú rể) sắp kết hôn, sinh sống và làm việc tại Hải Phòng hoặc các khu vực lân cận.
 * **Đặc điểm nhân khẩu học:**
   - *Độ tuổi:* 22 - 32 tuổi.
-  - *Khu vực địa lý:* Thành phố Hải Phòng (các quận Lê Chân, Ngô Quyền, Hồng Bàng, huyện Thủy Nguyên...).
-  - *Thu nhập:* Thu nhập cá nhân từ khá trở lên (từ 10.000.000 VNĐ/tháng trở lên), có tích lũy riêng để chuẩn bị cho đám cưới.
+  - *Khu vực địa lý:* Thành phố Hải Phòng (đặc biệt là khu vực Hồng Bàng, Quán Toan...) và lân cận.
+  - *Thu nhập:* [Để trống - Đang cập nhật]
 * **Nỗi đau thầm kín (Pain Points) khi mua sản phẩm cùng loại trên thị trường:**
   - Sợ ảnh cưới bị rập khuôn, tạo dáng đơ cứng giống hệt các cặp đôi khác, chỉnh sửa ảnh quá đà làm gương mặt không còn tự nhiên.
   - Lo sợ chi phí phát sinh ẩn sau khi ký hợp đồng (như phí vào phim trường, phí đi lại của ekip, phí thuê thêm váy...).
   - Sợ váy cưới tại studio cũ hỏng, rách, lỗi mốt hoặc không được chuẩn bị kỹ càng trước ngày trọng đại.
-  - Quá bận rộn, mệt mỏi khi phải tự tìm kiếm và làm việc độc lập với nhiều bên (bên thuê váy, bên chụp ảnh, bên trang trí tiệc cưới).
 * **Mong muốn/Kỳ vọng lớn nhất (Desires):**
   - Có một bộ ảnh cưới lãng mạn, nhẹ nhàng, ghi dấu được cảm xúc thật của hai người để làm kỷ niệm trọn đời.
-  - Quy trình làm việc và bảng giá minh bạch, trọn gói tiện lợi, cam kết không phát sinh chi phí.
+  - Quy trình làm việc và bảng giá minh bạch, trọn gói tiện lợi, không phát sinh chi phí.
   - Cô dâu được khoác lên mình chiếc váy cưới lộng lẫy nhất, trang điểm xinh đẹp rạng rỡ nhưng vẫn giữ được nét tự nhiên, thanh tú của mình.
 
 ### 4. Bối cảnh Thị trường & Đối thủ Cạnh tranh (Competitors & Market Context)
 *Đối thủ lớn nhất đang lấy đi khách hàng của bạn là ai?*
-* **Top 3 đối thủ cạnh tranh trực tiếp tại Hải Phòng:**
-  - 1. *Studio Cưới A (Thương hiệu truyền thống lâu năm):* Điểm mạnh: Quy mô lớn, sở hữu phim trường riêng khép kín / Điểm yếu: Phong cách chụp hình cũ, tạo dáng sến, photoshop ảnh lỗi mốt.
-  - 2. *Studio Cưới B (Chuyên thiết kế váy cao cấp):* Điểm mạnh: Nổi tiếng với các dòng váy cưới đắt đỏ, sang xịn / Điểm yếu: Giá các gói chụp cưới đi kèm rất cao, không tiếp cận được tệp khách hàng tầm trung.
-  - 3. *Ekip Freelance Nhiếp ảnh & Makeup tự do:* Điểm mạnh: Chụp ảnh tự nhiên, giá thành linh hoạt / Điểm yếu: Không có showroom thử váy, cô dâu tự lo trang phục, tính chuyên nghiệp và cam kết dịch vụ thấp.
+* **Top 3 đối thủ cạnh tranh trực tiếp tại Hải Phòng:** [Để trống - Đang cập nhật]
 * **Sự khác biệt lớn nhất doanh nghiệp muốn định vị trước đối thủ:**
-  - Dallas Studio là một "Bridal Studio & Storyteller" – không chỉ là nơi chụp ảnh, chúng tôi kể lại câu chuyện tình yêu của hai bạn bằng hình ảnh và mang đến không gian cưới trọn vẹn nhất thông qua giải pháp kết hợp trang trí cùng Nhà Bé Decor.
+  - Dallas Studio định vị là thương hiệu váy cưới thiết kế và chụp ảnh cưới lãng mạn hàng đầu tại Hải Phòng.
 
 ### 5. Ngân sách & Ràng buộc Chiến dịch (Budget & Constraints)
 *Các thông số giới hạn thực thi dự án.*
-* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** 15.000.000 VNĐ/tháng.
-* **Thời gian mong muốn triển khai:** Triển khai từ ngày 01/06/2026, thời gian kéo dài 6 tháng bao trùm toàn bộ mùa cưới 2026 - 2027.
+* **Tổng ngân sách dự kiến (cho quảng cáo và sản xuất):** [Để trống - Đang cập nhật]
+* **Thời gian mong muốn triển khai:** [Để trống - Đang cập nhật]
 * **Ràng buộc đặc thù khác (nếu có):**
-  - Hình ảnh và video truyền thông phải sử dụng 100% hình ảnh thực tế của khách hàng chụp tại Dallas Studio hoặc ảnh thực tế cô dâu chú rể Hải Phòng (tuyệt đối không dùng ảnh mẫu nước ngoài, ảnh stock tải trên mạng).
+  - Hình ảnh và video truyền thông phải sử dụng 100% hình ảnh thực tế của khách hàng chụp tại Dallas Studio (tuyệt đối không dùng ảnh mẫu nước ngoài, ảnh stock tải trên mạng).
 
 ---
 
@@ -113,8 +97,8 @@ var rawBriefMarkdown = `
   - [x] **Chân thực, Đời thường**
   - [x] **Lãng mạn, Thanh lịch, Đầy cảm xúc**
 * **Quy chuẩn nhận diện thương hiệu số (nếu có):**
-  - *Màu sắc chủ đạo:* Trắng tinh khôi, Nâu ấm (Beige/Warm Brown) và Kem nhạt mang lại cảm giác ấm áp, tinh tế và lãng mạn.
-  - *Yêu cầu logo:* Sử dụng file logo chính thức tại thư mục Logo Đất Cảng (tên tệp: logo.jpg) trên toàn bộ hình ảnh, video và các ấn phẩm thiết kế số.
+  - *Màu sắc chủ đạo:* Nâu ấm/Sô-cô-la sẫm (#5a4647) và màu Kem nhạt (#fffaee) đại diện cho sự ấm áp, lãng mạn, cổ điển và ngọt ngào.
+  - *Yêu cầu logo:* Sử dụng file logo chính thức tại thư mục Dallas Studio (tên tệp: logo.jpg) trên toàn bộ hình ảnh, video và các ấn phẩm thiết kế số.
 * **Cấm kỵ của thương hiệu (Brand Don'ts):**
   - *Nội dung/Từ ngữ không được dùng:* Không sử dụng những từ ngữ giật gân, rẻ tiền, sáo rỗng hoặc ngôn từ so sánh dìm hàng các studio khác.
   - *Quy định hình ảnh:* Tránh các góc chụp quá sến sẩm, trang điểm đậm làm đơ cứng khuôn mặt hoặc chỉnh sửa màu sắc ảnh quá sặc sỡ, mất tự nhiên.
@@ -162,8 +146,8 @@ function createClientBriefSheet() {
   sheet.getRange("A1:C1").merge();
   var titleCell = sheet.getRange("A1");
   titleCell.setValue("CLIENT BRIEFING - THƯƠNG HIỆU: " + brandName.toUpperCase());
-  titleCell.setBackground("#5e544c"); // Nền Nâu ấm sẫm đại diện cho Dallas Studio
-  titleCell.setFontColor("#fdfbf7"); // Chữ kem sáng
+  titleCell.setBackground("#5a4647"); // Nền nâu sô-cô-la sẫm từ Logo Dallas
+  titleCell.setFontColor("#fffaee"); // Chữ màu kem nhạt từ Logo Dallas
   titleCell.setFontSize(14);
   titleCell.setFontWeight("bold");
   titleCell.setHorizontalAlignment("center");
@@ -177,7 +161,7 @@ function createClientBriefSheet() {
   var headers = ["Hạng mục khảo sát", "Yêu cầu chi tiết", "Nội dung phản hồi từ Client"];
   var headerRange = sheet.getRange("A3:C3");
   headerRange.setValues([headers]);
-  headerRange.setBackground("#8c7b6e"); // Màu nâu ấm trung tính
+  headerRange.setBackground("#5a4647"); // Đồng bộ màu nâu sô-cô-la sẫm
   headerRange.setFontColor("#ffffff");
   headerRange.setFontWeight("bold");
   headerRange.setFontSize(11);
@@ -231,8 +215,8 @@ function createClientBriefSheet() {
     
     if (style.type === "SECTION") {
       rowRange.merge();
-      rowRange.setBackground("#5e544c"); // Nền nâu đậm
-      rowRange.setFontColor("#fdfbf7"); // Chữ kem sáng
+      rowRange.setBackground("#5a4647"); // Nền nâu sô-cô-la sẫm
+      rowRange.setFontColor("#fffaee"); // Chữ kem nhạt
       rowRange.setFontWeight("bold");
       rowRange.setFontSize(11);
       rowRange.setHorizontalAlignment("left");
@@ -240,8 +224,8 @@ function createClientBriefSheet() {
     } 
     else if (style.type === "SUBSECTION") {
       rowRange.merge();
-      rowRange.setBackground("#faf6f0"); // Nền kem sữa cực nhạt
-      rowRange.setFontColor("#4e463f"); // Chữ nâu đen
+      rowRange.setBackground("#fffaee"); // Nền kem sữa cực nhạt từ Logo
+      rowRange.setFontColor("#5a4647"); // Chữ nâu sô-cô-la sẫm
       rowRange.setFontWeight("bold");
       rowRange.setFontSize(10);
       rowRange.setHorizontalAlignment("left");
@@ -253,12 +237,12 @@ function createClientBriefSheet() {
       
       // Định dạng Cột Tiêu chí (Cột B): Văn bản ngắn, CẤM ngắt dòng vô lý
       cellKey.setFontWeight("bold");
-      cellKey.setFontColor("#786c62"); // Màu nâu đất
+      cellKey.setFontColor("#5a4647"); // Màu nâu sô-cô-la
       cellKey.setHorizontalAlignment("left");
       cellKey.setWrap(false); // Ép hiển thị trên một dòng duy nhất
       
       // Định dạng Cột Phản hồi (Cột C): Văn bản dài, tự xuống dòng tự động
-      cellValue.setFontColor("#2d2824"); // Chữ nâu đen sẫm
+      cellValue.setFontColor("#2d2824"); // Chữ sẫm tối dễ đọc
       cellValue.setWrap(true); // Xuống dòng tự động
       cellValue.setHorizontalAlignment("left");
       
@@ -266,7 +250,7 @@ function createClientBriefSheet() {
       if (style.idx % 2 === 0) {
         rowRange.setBackground("#ffffff");
       } else {
-        rowRange.setBackground("#fdfbf9"); // Kem nhạt mượt mà
+        rowRange.setBackground("#fffaee"); // Màu kem nhạt đồng bộ từ Logo
       }
       
       // TUYỆT ĐỐI KHÔNG gọi setRowHeight trên các dòng DATA chứa nội dung dài
