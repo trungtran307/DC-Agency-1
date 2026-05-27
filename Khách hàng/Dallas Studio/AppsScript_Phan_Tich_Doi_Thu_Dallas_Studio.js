@@ -60,11 +60,11 @@ function createCompetitorAnalysisSheet() {
   // --- TIÊU ĐỀ CỘT - HEADERS (Dòng 4) ---
   var headers = [
     "Tiêu chí so sánh", 
-    '=HYPERLINK("https://www.facebook.com/CalilaWedding28TranNguyenHan/", "Calila Bridal (HP)")', 
-    '=HYPERLINK("https://www.facebook.com/search/pages/?q=Lê%20La%20Studio%20Hải%20Phòng", "Lê La Studio (HP)")', 
-    '=HYPERLINK("https://www.facebook.com/HoangHollywoodStudio/", "Hoàng Hollywood (HP)")', 
-    '=HYPERLINK("https://www.facebook.com/search/pages/?q=Là%20Em%20Studio%20Hải%20Phòng", "Là Em Studio (HP)")', 
-    '=HYPERLINK("https://www.facebook.com/profile.php?id=100088915753596", "DALLAS STUDIO (Định vị)")'
+    "Calila Bridal (HP)", 
+    "Lê La Studio (HP)", 
+    "Hoàng Hollywood (HP)", 
+    "Là Em Studio (HP)", 
+    "DALLAS STUDIO (Định vị)"
   ];
   var headerRange = sheet.getRange("A4:F4");
   headerRange.setValues([headers]);
@@ -78,6 +78,14 @@ function createCompetitorAnalysisSheet() {
   
   // --- NỘI DUNG MA TRẬN SO SÁNH ---
   var matrixData = [
+    [
+      "Link Fanpage",
+      "https://www.facebook.com/CalilaWedding28TranNguyenHan/",
+      "https://www.facebook.com/search/pages/?q=Lê%20La%20Studio%20Hải%20Phòng",
+      "https://www.facebook.com/HoangHollywoodStudio/",
+      "https://www.facebook.com/search/pages/?q=Là%20Em%20Studio%20Hải%20Phòng",
+      "https://www.facebook.com/people/Dallas-Studio/100088915753596/"
+    ],
     [
       "Phong cách ảnh",
       "Truyền thống, tạo dáng rập khuôn cứng nhắc.",
@@ -120,13 +128,13 @@ function createCompetitorAnalysisSheet() {
     ]
   ];
   
-  var matrixRange = sheet.getRange(5, 1, 5, 6);
+  var matrixRange = sheet.getRange(5, 1, 6, 6);
   matrixRange.setValues(matrixData);
   matrixRange.setFontSize(9.5);
   matrixRange.setVerticalAlignment("top");
   
   // Định dạng viền và màu nền cho Ma trận so sánh
-  for (var r = 5; r <= 9; r++) {
+  for (var r = 5; r <= 10; r++) {
     // Zebra striping cho các đối thủ cạnh tranh (Cột A đến E)
     var rowBg = (r % 2 === 1) ? "#ffffff" : "#fcfbf9";
     sheet.getRange(r, 1, 1, 5).setBackground(rowBg);
@@ -143,69 +151,69 @@ function createCompetitorAnalysisSheet() {
     dallasCell.setFontWeight("bold");
   }
   
-  // Dòng 10 trống
-  sheet.setRowHeight(10, 15);
+  // Dòng 11 trống
+  sheet.setRowHeight(11, 15);
   
-  // --- PHÂN PHẦN II: PHÂN TÍCH SWOT CỦA DALLAS (Dòng 11) ---
-  sheet.getRange("A11:F11").merge();
-  var secTitle2 = sheet.getRange("A11");
+  // --- PHÂN PHẦN II: PHÂN TÍCH SWOT CỦA DALLAS (Dòng 12) ---
+  sheet.getRange("A12:F12").merge();
+  var secTitle2 = sheet.getRange("A12");
   secTitle2.setValue("II. PHÂN TÍCH SWOT & ĐỊNH VỊ CHIẾN LƯỢC CỦA DALLAS STUDIO");
   secTitle2.setBackground("#fffaee");
   secTitle2.setFontColor("#5a4647");
   secTitle2.setFontWeight("bold");
   secTitle2.setFontSize(11);
   secTitle2.setVerticalAlignment("middle");
-  sheet.setRowHeight(11, 30);
+  sheet.setRowHeight(12, 30);
   
-  // Thiết kế bảng SWOT 4 ô (Dòng 12 đến 16)
+  // Thiết kế bảng SWOT 4 ô (Dòng 13 đến 17)
   // Tiêu đề SWOT
-  sheet.getRange("A12:C12").merge().setValue("ĐIỂM MẠNH (STRENGTHS)").setBackground("#5a4647").setFontColor("#fffaee").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
-  sheet.getRange("D12:F12").merge().setValue("ĐIỂM YẾU (WEAKNESSES)").setBackground("#806e6e").setFontColor("#ffffff").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
+  sheet.getRange("A13:C13").merge().setValue("ĐIỂM MẠNH (STRENGTHS)").setBackground("#5a4647").setFontColor("#fffaee").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
+  sheet.getRange("D13:F13").merge().setValue("ĐIỂM YẾU (WEAKNESSES)").setBackground("#806e6e").setFontColor("#ffffff").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
   
-  // Nội dung S và W (Dòng 13)
+  // Nội dung S và W (Dòng 14)
   var strengthsText = "• Có gu ảnh cưới lãng mạn nhẹ nhàng, bắt trọn khoảnh khắc cảm xúc tự nhiên rõ ràng.\n• Sở hữu PHIM TRƯỜNG ĐỘC QUỀN RIÊNG BIỆT giúp khách hàng có bối cảnh riêng tư, không lo chen chúc.\n• Bộ sưu tập váy cưới thiết kế cao cấp độc bản, chuẩn form tôn dáng cô dâu tốt.";
   var weaknessesText = "• Showroom tại Quán Toan nằm khá xa trung tâm thành phố Hải Phòng (Hồng Bàng/Lê Chân), hạn chế lượng khách vãng lai trực tiếp vào cửa hàng.\n• Thương hiệu Dallas Studio còn mới mẻ trên môi trường số, độ phủ truyền thông thấp hơn đối thủ lâu năm.";
   
-  sheet.getRange("A13:C13").merge().setValue(strengthsText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
-  sheet.getRange("D13:F13").merge().setValue(weaknessesText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
-  sheet.setRowHeight(13, 85);
+  sheet.getRange("A14:C14").merge().setValue(strengthsText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
+  sheet.getRange("D14:F14").merge().setValue(weaknessesText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
+  sheet.setRowHeight(14, 85);
   
-  // Dòng 14 trống phân tách S-W và O-T
-  sheet.setRowHeight(14, 10);
+  // Dòng 15 trống phân tách S-W và O-T
+  sheet.setRowHeight(15, 10);
   
-  // Tiêu đề O và T (Dòng 15)
-  sheet.getRange("A15:C15").merge().setValue("CƠ HỘI (OPPORTUNITIES)").setBackground("#a3928c").setFontColor("#ffffff").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
-  sheet.getRange("D15:F15").merge().setValue("THÁCH THỨC (THREATS)").setBackground("#c2b5b0").setFontColor("#5a4647").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
+  // Tiêu đề O và T (Dòng 16)
+  sheet.getRange("A16:C16").merge().setValue("CƠ HỘI (OPPORTUNITIES)").setBackground("#a3928c").setFontColor("#ffffff").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
+  sheet.getRange("D16:F16").merge().setValue("THÁCH THỨC (THREATS)").setBackground("#c2b5b0").setFontColor("#5a4647").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
   
-  // Nội dung O và T (Dòng 16)
+  // Nội dung O và T (Dòng 17)
   var opportunitiesText = "• Tệp khách hàng trẻ Gen Z và Millennials tại Hải Phòng đang chán ghét ảnh cưới công nghiệp rập khuôn và khao khát tính chân thực, cảm xúc.\n• Nhu cầu váy cưới thiết kế tối giản, gọn nhẹ đang lên ngôi mạnh mẽ.";
   var threatsText = "• Cuộc chiến phá giá, tặng quà khuyến mãi khủng từ các studio phân khúc phổ thông làm nhiễu thông tin khách hàng.\n• Đối thủ lớn tại trung tâm Hải Phòng và Hà Nội liên tục đổ ngân sách truyền thông bám đuổi.";
   
-  sheet.getRange("A16:C16").merge().setValue(opportunitiesText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
-  sheet.getRange("D16:F16").merge().setValue(threatsText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
-  sheet.setRowHeight(16, 85);
+  sheet.getRange("A17:C17").merge().setValue(opportunitiesText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
+  sheet.getRange("D17:F17").merge().setValue(threatsText).setVerticalAlignment("top").setFontSize(9.5).setWrap(true);
+  sheet.setRowHeight(17, 85);
   
-  // Dòng 17 trống
-  sheet.setRowHeight(17, 15);
+  // Dòng 18 trống
+  sheet.setRowHeight(18, 15);
   
-  // --- PHÂN PHẦN III: CHIẾN THUẬT HÀNH ĐỘNG (Dòng 18) ---
-  sheet.getRange("A18:F18").merge();
-  var secTitle3 = sheet.getRange("A18");
+  // --- PHÂN PHẦN III: CHIẾN THUẬT HÀNH ĐỘNG (Dòng 19) ---
+  sheet.getRange("A19:F19").merge();
+  var secTitle3 = sheet.getRange("A19");
   secTitle3.setValue("III. CHIẾN THUẬT MARKETING HÀNH ĐỘNG DÀNH CHO ĐẤT CẢNG AGENCY");
   secTitle3.setBackground("#fffaee");
   secTitle3.setFontColor("#5a4647");
   secTitle3.setFontWeight("bold");
   secTitle3.setFontSize(11);
   secTitle3.setVerticalAlignment("middle");
-  sheet.setRowHeight(18, 30);
+  sheet.setRowHeight(19, 30);
   
-  // Dòng 19: Headers của Chiến thuật
+  // Dòng 20: Headers của Chiến thuật
   var tacticHeaders = ["Kênh triển khai", "Chi tiết hoạt động thực thi", "Nội dung thông điệp cốt lõi", "KPI & Đo lường kỳ vọng", "", ""];
-  sheet.getRange("A19:D19").setValues([tacticHeaders.slice(0,4)]);
-  sheet.getRange("A19:D19").setBackground("#5a4647").setFontColor("#ffffff").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
-  sheet.setRowHeight(19, 25);
+  sheet.getRange("A20:D20").setValues([tacticHeaders.slice(0,4)]);
+  sheet.getRange("A20:D20").setBackground("#5a4647").setFontColor("#ffffff").setFontWeight("bold").setFontSize(10).setHorizontalAlignment("center");
+  sheet.setRowHeight(20, 25);
   
-  // Dòng 20 đến 22: Các hàng chiến thuật
+  // Dòng 21 đến 23: Các hàng chiến thuật
   var tacticsData = [
     [
       "1. Content 'Phá sợ'",
@@ -226,10 +234,10 @@ function createCompetitorAnalysisSheet() {
       "Thu thập tối thiểu 80% Lead chất lượng đổ về Inbox hỏi giá và đặt lịch tư vấn."
     ]
   ];
-  sheet.getRange("A20:D22").setValues(tacticsData);
-  sheet.getRange("A20:D22").setFontSize(9.5).setVerticalAlignment("top").setWrap(true);
+  sheet.getRange("A21:D23").setValues(tacticsData);
+  sheet.getRange("A21:D23").setFontSize(9.5).setVerticalAlignment("top").setWrap(true);
   
-  for (var r = 20; r <= 22; r++) {
+  for (var r = 21; r <= 23; r++) {
     sheet.getRange(r, 1).setFontWeight("bold").setFontColor("#5a4647");
     var rowBg = (r % 2 === 0) ? "#ffffff" : "#fcfbf9";
     sheet.getRange(r, 1, 1, 4).setBackground(rowBg);
@@ -240,14 +248,14 @@ function createCompetitorAnalysisSheet() {
   
   // --- THIẾT LẬP ĐƯỜNG VIỀN TOÀN BẢNG ---
   // Viền cho Ma trận so sánh
-  sheet.getRange("A4:F9").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange("A4:F10").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
   // Viền cho bảng SWOT
-  sheet.getRange("A12:C13").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
-  sheet.getRange("D12:F13").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
-  sheet.getRange("A15:C16").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
-  sheet.getRange("D15:F16").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange("A13:C14").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange("D13:F14").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange("A16:C17").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange("D16:F17").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
   // Viền cho Bảng chiến thuật
-  sheet.getRange("A19:D22").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange("A20:D23").setBorder(true, true, true, true, true, true, "#e9e4df", SpreadsheetApp.BorderStyle.SOLID);
   
   // --- THIẾT LẬP ĐỘ RỘNG CỘT TỐI ƯU ---
   sheet.setColumnWidth(1, 160); // Cột tiêu chí / Kênh

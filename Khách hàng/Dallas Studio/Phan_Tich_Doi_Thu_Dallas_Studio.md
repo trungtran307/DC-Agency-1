@@ -87,6 +87,7 @@ Thị trường cưới hỏi tại Hải Phòng đang chứng kiến sự dịc
 
 | Tiêu chí so sánh | Calila Bridal | Lê La Studio | Hoàng Hollywood | Là Em Studio | Dallas Studio (Định vị đề xuất) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Link Fanpage** | [Calila Bridal Fanpage](https://www.facebook.com/CalilaWedding28TranNguyenHan/) | [Tìm kiếm Lê La Studio](https://www.facebook.com/search/pages/?q=Lê%20La%20Studio%20Hải%20Phòng) | [Hoàng Hollywood Fanpage](https://www.facebook.com/HoangHollywoodStudio/) | [Tìm kiếm Là Em Studio](https://www.facebook.com/search/pages/?q=Là%20Em%20Studio%20Hải%20Phòng) | [Dallas Studio Fanpage](https://www.facebook.com/people/Dallas-Studio/100088915753596/) |
 | **Phong cách ảnh** | Truyền thống, rập khuôn | Trẻ trung, bắt trend | Điện ảnh (Cinematic) | Tối giản, thanh xuân | Lãng mạn nhẹ nhàng, kể chuyện bằng cảm xúc tự nhiên |
 | **Chất lượng váy cưới** | Khá - Nhiều váy công chúa | Trung bình - Váy đại trà | Khá - Phong cách Tây | Trung bình - Váy hạn chế | **Cao cấp - Váy thiết kế độc bản tôn dáng** |
 | **Địa điểm / Phim trường** | Phim trường công cộng | Phim trường công cộng | Ngoại cảnh hoành tráng | Phim trường công cộng | **Phim trường độc quyền riêng tư của studio** |
