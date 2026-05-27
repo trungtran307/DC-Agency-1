@@ -10,143 +10,144 @@ Hành trình hôn nhân của mỗi cặp đôi bắt đầu bằng những kho�
 
 Tuy nhiên, rào cản lớn nhất của Dallas là showroom nằm ở **Quán Toan (Hồng Bàng)** – cách xa khu vực trung tâm sầm uất Hải Phòng (Lê Chân/Ngô Quyền), hạn chế lượng khách vãng lai trực tiếp ghé tiệm. 
 
-Đất Cảng Agency hân hạnh gửi đến Dallas Studio Bản đề xuất chiến lược Marketing này, không chỉ giúp Dallas xóa nhòa rào cản địa lý mà còn biến showroom Quán Toan thành **"tọa độ phải đến"** của các cặp đôi Hải Phòng thông qua chiến lược tiếp cận số thông minh, nhấn mạnh giá trị thấu cảm cảm xúc chân thực và sự minh bạch tuyệt đối.
+Đất Cảng Agency hân hạnh gửi đến Dallas Studio Bản đề xuất chiến lược Marketing này, được thiết lập theo cấu trúc quy chuẩn 5 phần để cùng Dallas xóa nhòa rào cản địa lý và bứt phá doanh số.
 
 ---
 
-## 💎 TAB 1: GIÁ TRỊ HỢP TÁC - KHÁCH HÀNG ĐƯỢC GÌ?
+## I. PHÂN TÍCH BRAND CLIENT
 
-Hợp tác cùng Đất Cảng Agency, Dallas Studio sẽ không nhận được những đầu việc rời rạc, mà nhận lại các **giải pháp tăng trưởng doanh số và định hình vị thế thương hiệu lâu dài**:
+### 1. Thông tin chung thương hiệu (Brand Profile)
+*   **Tên thương hiệu:** Tiệm cưới Dallas (Dallas Studio).
+*   **Ngành hàng kinh doanh:** Cửa hàng váy cưới & Studio ảnh cưới (Bridal Store & Wedding Photography).
+*   **Địa chỉ showroom:** 104 Quán Toan, Hùng Vương, Hồng Bàng, Hải Phòng (Ngay ngã tư Quán Toan, cạnh Viettel).
+*   **Người đại diện:** Vũ Thu Trang (Chủ doanh nghiệp).
+*   **Sản phẩm & Dịch vụ cốt lõi:** Cho thuê váy cưới thiết kế cao cấp, chụp ảnh cưới (Pre-wedding & Phóng sự cưới), trang điểm cô dâu chuyên nghiệp.
 
-### 1. Giải tỏa triệt để "5 nỗi sợ kinh điển" của dâu rể Hải Phòng
-Chúng ta sẽ định hình truyền thông để dâu rể cảm thấy Dallas là nơi an toàn và thấu hiểu họ nhất:
-*   **Sợ tạo dáng đơ cứng ➔ Được giải tỏa:** Dallas ghi dấu những cái tựa đầu bình yên, nụ cười đùa vui tự nhiên, cam kết bắt trọn khoảnh khắc cảm xúc thật của hai bạn chứ không bắt "diễn" rập khuôn.
-*   **Sợ phát sinh chi phí ➔ Được bảo đảm:** Dallas cam kết báo giá trọn gói 100% bằng hợp đồng minh bạch, không chi phí ẩn (phí di chuyển, vé phim trường, trang điểm sớm...).
-*   **Sợ váy cưới cũ lỗi mốt ➔ Được thỏa mãn:** Dâu được khoác lên chiếc váy cưới satin/voan thiết kế nước 1 chuẩn phom nẹp eo tôn dáng hoàn hảo.
-*   **Sợ makeup sến/đậm ➔ Được tự tin:** Phong cách makeup trong trẻo chuẩn Hàn giữ trọn nét thanh tú tự nhiên của cô dâu.
-*   **Sợ ekip gắt gỏng ➔ Được chăm sóc:** Ekip Dallas phục vụ vui vẻ, xem dâu rể như những người bạn thân thiết để buổi chụp ảnh là một ngày hẹn hò hạnh phúc.
+### 2. Lợi thế bán hàng độc nhất (USPs - Unique Selling Propositions)
+*   **Phim trường riêng tư độc quyền:** Bối cảnh riêng biệt thuộc sở hữu của studio, giúp dâu rể tự do đùa vui và thể hiện cảm xúc chân thật nhất mà không lo chen chúc dưới nắng nóng hay bị người lạ dòm ngó như các phim trường công cộng.
+*   **Bộ sưu tập váy cưới thiết kế nẹp eo:** Dòng váy thiết kế cao cấp satin/voan che khuyết điểm hoàn hảo, tôn dáng tôn da tối đa và được stylist tinh chỉnh vừa khít theo số đo riêng của cô dâu.
 
-### 2. Trực quan hóa lợi thế cạnh tranh độc quyền (USPs)
-*   **Phim trường riêng tư độc quyền:** Nơi dâu rể tự do đùa vui và thể hiện cảm xúc chân thật nhất mà không lo chen chúc dưới nắng nóng hay bị người lạ dòm ngó như các phim trường công cộng.
-*   **Váy cưới Bespoke tôn dáng tôn vương:** Dòng váy cưới cao cấp liên tục cập nhật xu hướng và được stylist tinh chỉnh ôm sát số đo từng cô dâu.
-
-### 3. Thông điệp định vị cốt lõi của chiến dịch
-> **"DALLAS STUDIO - CHỤP TỰ NHIÊN, ĐẸP TÔN DÁNG, TRỌN GÓI AN TÂM"**
-> *Dallas không bán những bộ ảnh cưới rập khuôn công nghiệp. Dallas lưu giữ bản tình ca cảm xúc chân thực của riêng hai bạn tại không gian riêng tư lãng mạn.*
-
----
-
-## 📊 TAB 2: SWOT & BẢN ĐỒ ĐỊNH VỊ ĐỐI THỦ
-
-### 1. Phân tích SWOT của Dallas Studio:
+### 3. Phân tích SWOT của Dallas Studio
 *   **Điểm mạnh (Strengths):**
-    *   Gu thẩm mỹ chụp ảnh cưới lãng mạn tự nhiên, bắt khoảnh khắc xuất sắc.
-    *   Sở hữu phim trường riêng tư độc quyền đa dạng bối cảnh.
-    *   Dòng váy cưới thiết kế nẹp eo cao cấp chuẩn form tôn dáng.
+    *   Gu ảnh cưới lãng mạn nhẹ nhàng rõ rệt, bắt khoảnh khắc tự nhiên xuất sắc.
+    *   Sở hữu phim trường riêng tư độc quyền đa dạng bối cảnh chụp.
+    *   Năng lực thiết kế váy cưới chuẩn form nẹp eo độc quyền che khuyết điểm tốt.
 *   **Điểm yếu (Weaknesses):**
-    *   Vị trí showroom Quán Toan xa trung tâm thành phố, hạn chế khách vãng lai.
-    *   Độ phủ thương hiệu số còn thấp, chưa khai thác mạnh kênh video ngắn (Reels, TikTok).
+    *   Showroom Quán Toan nằm xa trung tâm thành phố, hạn chế lượng khách vãng lai ghé tiệm.
+    *   Độ phủ thương hiệu trên môi trường số còn thấp, chưa tối ưu hóa video ngắn đa kênh.
 *   **Cơ hội (Opportunities):**
-    *   Tệp khách hàng Gen Z và Millennials tại Hải Phòng chán ghét ảnh cưới công nghiệp rập khuôn và khao khát cảm xúc thật.
-    *   Nhu cầu váy thiết kế thanh lịch, satin tối giản lên ngôi mạnh mẽ.
+    *   Tệp khách trẻ Gen Z/Millennials tại Hải Phòng chán ghét ảnh cưới công nghiệp rập khuôn và khao khát cảm xúc tự nhiên, mộc mạc.
+    *   Nhu cầu váy satin tối giản, nhẹ nhàng đang lên ngôi mạnh mẽ.
 *   **Thách thức (Threats):**
-    *   Cuộc chiến phá giá, tặng quà khuyến mãi của các studio đại trà phân khúc phổ thông.
+    *   Cuộc chiến phá giá, tặng quà khuyến mãi khủng từ các studio phân khúc phổ thông làm nhiễu thông tin.
 
-### 2. Bản đồ đối thủ cạnh tranh & Khoảng trống thị trường Hải Phòng:
+### 4. Định vị đối thủ cạnh tranh trực tiếp tại Hải Phòng
+Dallas Studio tự tin cạnh tranh sòng phẳng với các đối thủ lớn nhờ định vị khác biệt rõ rệt:
+*   **Calila Wedding (185 Tô Hiệu):** Thương hiệu cưới trung-cao cấp mặt tiền Tô Hiệu đắc địa. Váy cưới công chúa xòe bồng lộng lẫy đính đá lấp lánh (glitter) lôi cuốn thị giác. Tuy nhiên phong cách ảnh cưới mang tính lối mòn, rập khuôn công nghiệp kiểu cũ tại phim trường công cộng đại trà.
+*   **Layla Bridal Studio (Ngã 5 Sân bay):** Studio ảnh cưới tối giản (Minimalism) Hàn Quốc, nước ảnh trong trẻo thanh xuân ngọt ngào và dòng váy satin tối giản. Tuy nhiên showroom quy mô nhỏ, hạn chế các dòng váy cưới thiết kế cao cấp đính kết lộng lẫy cho ngày cưới lớn.
+*   **Hoang Hollywood Bridal (113 Trần Nguyên Hãn):** Thế mạnh về kỹ thuật chụp ảnh Cinematic (điện ảnh), tạo khối ánh sáng mạnh mẽ, chụp ảnh concept cá nhân/sinh nhật nghệ thuật và đào tạo học viên. Tuy nhiên phong cách chụp kén người xem, dễ bị đơ hoặc trông bị già; dòng váy cưới phổ thông thiếu phom dáng thiết kế tinh tế.
+*   **LAEM Couture Wedding (145 Trần Nguyên Hãn):** Dẫn đầu thị trường về áo dài cưới thiết kế thủ công tinh xảo, may đo dâu rể, vest chú rể và áo dài mẹ cô dâu (áo dài bà sui). Phân khúc giá cao, kén khách phổ thông.
 
-| Tiêu chí | Calila Wedding (185 Tô Hiệu) | Layla Bridal Studio (Ngã 5 Sân bay) | Hoang Hollywood Bridal (113 Trần Nguyên Hãn) | LAEM Couture Wedding (145 Trần Nguyên Hãn) | DALLAS STUDIO (Định vị đề xuất) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Link Fanpage** | [Calila Fanpage](https://www.facebook.com/CalilaWedding192ToHieu/) | [Layla Fanpage](https://www.facebook.com/laylabridal/) | [Hoang Hollywood](https://www.facebook.com/CuahangvaycuoiHaiPhong/) | [LAEM Couture](https://www.facebook.com/laemcouturewedding/) | [Dallas Studio](https://www.facebook.com/people/Dallas-Studio/100088915753596/) |
-| **Phong cách ảnh** | Truyền thống, rập khuôn công nghiệp | Tối giản, thanh xuân trong trẻo Hàn Quốc | Cinematic (Điện ảnh), ánh sáng khối sắc nét | Hàn Quốc sang trọng nghệ thuật | **Lãng mạn nhẹ nhàng, bắt cảm xúc thật tự nhiên** |
-| **Váy cưới** | Khá - Nhiều váy xòe bồng công chúa lấp lánh | Khá - Satin tối giản nhẹ nhàng | Trung bình - Váy phổ thông concept nghệ thuật | Cao cấp - Áo dài thiết kế đính đá tỉ mỉ | **Cao cấp - Váy thiết kế độc bản tôn dáng** |
-| **Bối cảnh chụp** | Phim trường công cộng đại trà | Phim trường công cộng | Góc chụp studio nghệ thuật | Phim trường công cộng | **Phim trường riêng tư độc quyền của studio** |
-| **Marketing** | Ads cơ bản, vị trí Tô Hiệu đắc địa | Ads tối giản thanh xuân | Đào tạo học viên, PR cá nhân | Ads váy thiết kế, page tương tác tự nhiên lớn | **Storytelling cảm xúc, Ads Lead, Reels/TikTok** |
-
-➔ **Khoảng trống thị trường (Market Gap):** Calila và các tiệm lớn trung tâm tuy vị trí đẹp nhưng chất lượng ảnh bị công nghiệp hóa, bối cảnh trùng lặp. Layla thiên về tối giản nhưng showroom quy mô nhỏ thiếu váy lộng lẫy. LAEM rất mạnh về áo dài nhưng giá rất cao. 
-**Dallas hoàn toàn tự tin chiếm lĩnh khoảng trống bằng định vị: Studio sở hữu phim trường riêng tư độc quyền mang lại trải nghiệm chụp ảnh lãng mạn tự nhiên kết hợp váy cưới thiết kế tôn dáng cao cấp với chi phí minh bạch trọn gói.**
+➔ **Lỗ hổng thị trường (Market Gap):** Rất nhiều studio lớn tại trung tâm Hải Phòng dù có vị trí đẹp nhưng chất lượng ảnh bị công nghiệp hóa và bối cảnh phim trường công cộng bị quá tải, sáo rỗng. Dallas hoàn toàn tự tin chiếm lĩnh khoảng trống thị trường bằng định vị: **Studio tiên phong cung cấp trải nghiệm chụp ảnh cưới lãng mạn kể chuyện cảm xúc chân thực kết hợp váy cưới thiết kế độc bản tôn dáng tại phim trường riêng tư, cam kết trọn gói không phát sinh chi phí ẩn.**
 
 ---
 
-## 👰 TAB 3: CHÂN DUNG KHÁCH HÀNG & KẾ HOẠCH NỘI DUNG
+## II. MỤC TIÊU CHIẾN LƯỢC
 
-### 1. Bản đồ thấu cảm (Empathy Map) của dâu rể Hải Phòng:
-*   **Họ Nghĩ & Cảm thấy gì?** Mong muốn một bộ ảnh cưới là niềm tự hào trọn đời, lo lắng về khuyết điểm vóc dáng khi thử váy, sợ ekip chụp khó tính làm buổi chụp mệt mỏi căng thẳng.
-*   **Họ Nghe thấy gì?** Bạn bè phàn nàn về các chi phí phát sinh mập mờ sau khi chụp, lời khuyên nên lên Hà Nội chụp cho đẹp tự nhiên.
-*   **Họ Nhìn thấy gì?** Các album ảnh cưới của bạn bè trông giống hệt nhau, các mẫu váy cưới đại trà bị lỗi mốt lỗi form.
-*   **Họ Nói & Làm gì?** Tìm kiếm từ khóa tư vấn váy cưới thiết kế, lướt Reels/TikTok xem video hậu trường chụp ảnh cưới, hỏi xin bảng giá trọn gói qua inbox.
+### 1. Mục tiêu kinh doanh & Marketing (Business & Campaign Objectives)
+Chiến dịch marketing 06 tháng (Bắt đầu từ tháng 6) hướng tới sự cân bằng hoàn hảo giữa hiệu quả doanh số thực tế và định vị thương hiệu:
+*   **80% Tập trung tạo Lead/Inbox chất lượng cao:** Tiếp cận tối đa tệp khách hàng dâu rể đang lên kế hoạch cưới tại Hải Phòng và các vùng lân cận để nhận tin nhắn hỏi bảng giá, tư vấn và chuyển đổi thành lịch hẹn thực tế tại showroom.
+*   **20% Xây dựng nhận diện thương hiệu số (Brand Awareness):** Định vị Dallas Studio là thương hiệu váy cưới thiết kế nẹp eo chuẩn form và studio chụp ảnh lãng mạn tự nhiên hàng đầu tại Hải Phòng.
 
-### 2. Kế hoạch phân bổ nội dung (Content Strategy):
-Đất Cảng Agency xây dựng nội dung fanpage Dallas dựa trên 3 trụ cột thực chiến, phối hợp nhịp nhàng các phong cách Copywriter bậc thầy:
+### 2. Các chỉ số đo lường hiệu suất cam kết (SMART KPIs)
+*   **Qualified Leads (Khách hàng tiềm năng chất lượng):** Đạt tối thiểu **120 - 150 Lead chất lượng/tháng** hỏi giá, đặt lịch tư vấn trực tiếp qua inbox (trong giai đoạn bùng nổ quảng cáo).
+*   **Chi phí trên mỗi Lead chất lượng (CPL):** Tối ưu hóa chi phí quảng cáo nằm trong biên độ an toàn cho phép của studio.
+*   **Tỷ lệ chốt hợp đồng showroom:** Đạt mục tiêu **tỷ lệ chốt đơn > 75%** lượng dâu rể ghé tiệm nhờ quy trình tư vấn và đặc quyền mặc thử váy thiết kế nước 1 trực tiếp.
+*   **Tăng trưởng tương tác tự nhiên (Organic Reach):** Đạt mức tăng trưởng tối thiểu **15 - 20% mỗi tháng** trên các định dạng video ngắn Reels/TikTok về hậu trường thử váy, chụp ảnh cưới.
+
+---
+
+## III. GIẢI PHÁP MARKETING TỪ ĐẤT CẢNG
+
+### 1. Campaign Idea & Tính cách thương hiệu đồng nhất
+> **"THE EMPATHETIC ROMANTIC STYLIST"**
+> *Dallas không bán những bộ ảnh cưới rập khuôn công nghiệp. Dallas cùng dâu rể viết nên câu chuyện tình yêu cảm xúc chân thực nhất bằng sự thấu cảm của người bạn, chất thơ của người kể chuyện lãng mạn và sự tỉ mỉ của chuyên gia thiết kế thời thượng.*
+
+### 2. 3 Trụ cột nội dung thực chiến kết hợp 3 trường phái Copywriter
+Đất Cảng Agency phân bổ ngân sách sản xuất nội dung theo tỷ lệ chuẩn để giải quyết mọi rào cản tâm lý của dâu rể:
+
+*   **Trụ cột 1: ĐỒNG HÀNH KHÔNG NỖI SỢ (Tỷ lệ: 35% - Phong cách Linh Phan):**
+    *   *Mục tiêu:* Hóa giải 5 nỗi sợ kinh điển (sợ ảnh đơ, sợ chi phí phát sinh, sợ makeup sến, sợ váy cũ, sợ ekip gắt). Viết bằng giọng điệu thấu cảm, chân thành như người bạn thân trò chuyện.
+    *   *Ý tưởng Hooks:* *"Góc cam kết: 3 chi phí ẩn dễ phát sinh nhất khi chụp ảnh cưới và cách Dallas trọn gói 100% bằng hợp đồng."* hoặc *"Làm sao để chú rể không bị 'đơ' trước ống kính? Bí quyết bắt trọn khoảnh khắc tự nhiên từ Dallas."*
+*   **Trụ cột 2: BẢN TÌNH CA CẢM XÚC (Tỷ lệ: 40% - Phong cách Trương Tiếp Trương):**
+    *   *Mục tiêu:* Khai thác chất liệu cảm xúc mộc mạc và lợi thế bối cảnh **phim trường riêng tư độc quyền**. Viết bằng chất giọng trữ tình, giàu cảm xúc, kể câu chuyện tình của riêng mỗi cặp đôi.
+    *   *Ý tưởng Hooks:* *"Phim trường độc quyền Dallas: Nơi dâu rể tự do hẹn hò, không lo chen chúc dưới nắng nóng, không lo người lạ nhìn ngó."* hoặc *"Chúng tôi không chụp những bức ảnh bắt bạn phải cười gượng gạo, Dallas lưu giữ cái tựa đầu bình yên của riêng hai bạn."*
+*   **Trụ cột 3: ĐO NI TÔN VÁC (Tỷ lệ: 25% - Phong cách David Ogilvy):**
+    *   *Mục tiêu:* Khẳng định đẳng cấp váy cưới thiết kế nẹp eo tôn dáng che khuyết điểm và trang điểm trong trẻo chuẩn nét thanh tú. Viết bằng phong cách chuyên nghiệp, cung cấp thông tin chất liệu satin/voan cao cấp và kỹ thuật may đo tỉ mỉ.
+    *   *Ý tưởng Hooks:* *"Dành riêng cho cô dâu lo lắng về bắp tay to hay vòng 2 chưa thon gọn: Trải nghiệm phom dáng nẹp eo độc quyền tại showroom Dallas."* hoặc *"Trang điểm cô dâu chuẩn Dallas: Giữ trọn nét thanh tú tự nhiên của gương mặt, chỉ thêm phần rạng rỡ và trong trẻo."*
+
+### 3. Giải pháp hạ tầng kỹ thuật số & Phễu tự động thu Lead
+*   **01 Landing Page chuẩn CRO:** Thiết kế trang đích tối ưu hóa tỷ lệ chuyển đổi, trưng bày trực quan các album ảnh, các mẫu váy thiết kế, bối cảnh phim trường riêng và bảng giá trọn gói minh bạch.
+*   **Hệ thống Chatbot dán Lead tự động:** Tự động hóa quy trình đón tiếp dâu rể trên Facebook Messenger 24/7. Tự động khảo sát nhu cầu cơ bản (ngày cưới, ngân sách dự kiến), tự động dán nhãn lead chất lượng và chuyển tiếp trực tiếp cho bộ phận tư vấn của Dallas xử lý.
+*   **Facebook Messenger Lead Ads:** Triển khai quảng cáo tin nhắn trực diện target đối tuổi 18-34 sinh sống tại Hải Phòng (ưu tiên bán kính gần showroom Hồng Bàng, Quán Toan, An Dương).
+
+---
+
+## IV. LỘ TRÌNH TRIỂN KHAI DỰ KIẾN
+
+Lộ trình triển khai chiến dịch 6 tháng được chia làm 3 giai đoạn cụ thể:
 
 ```
-[ TỶ LỆ PHÂN BỔ NỘI DUNG DALLAS STUDIO ]
-  ├── 35% Trụ cột 1: ĐỒNG HÀNH KHÔNG NỖI SỢ (Phong cách: Linh Phan - Thấu cảm, viết như trò chuyện)
-  ├── 40% Trụ cột 2: BẢN TÌNH CA CẢM XÚC (Phong cách: Trương Tiếp Trương - Trữ tình lãng mạn)
-  └── 25% Trụ cột 3: ĐO NI TÔN VÁC (Phong cách: David Ogilvy - Chuyên nghiệp, thông số giá trị thực tế)
+[ LỘ TRÌNH TRIỂN KHAI CHIẾN DỊCH DALLAS STUDIO ]
+  │
+  ├──► GIAI ĐOẠN 1: THIẾT LẬP NỀN TẢNG (Tháng 6)
+  │    (Tối ưu fanpage, thiết kế Landing Page CRO, cài đặt chatbot tự động).
+  │
+  ├──► GIAI ĐOẠN 2: BÙNG NỔ THU LEAD (Tháng 7 - Tháng 9)
+  │    (Chạy Facebook Lead Ads, viết bài copywriting phá sợ, sản xuất Reels/TikTok).
+  │
+  └──► GIAI ĐOẠN 3: TỐI ƯU CHUYỂN ĐỔI (Tháng 10 - Tháng 11)
+       (Quảng cáo Remarketing bám đuổi, tối ưu kịch bản sales chốt đơn tại showroom).
 ```
 
-*   **Trụ cột 1 (35%):** Giải tỏa triệt để nỗi sợ tạo dáng đơ, sợ makeup sến, sợ phát sinh phí.
-*   **Trụ cột 2 (40%):** Kể những câu chuyện tình yêu lãng mạn chân thật tại bối cảnh phim trường riêng tư của Dallas.
-*   **Trụ cột 3 (25%):** Phân tích form dáng váy nẹp eo tôn dáng, chất liệu cao cấp và gu makeup tự nhiên rạng rỡ của chuyên gia.
+### 1. Giai đoạn 1: Thiết lập hạ tầng phễu số & Xây dựng nền tảng (Tháng 6)
+*   Chuẩn hóa giao diện nhận diện thương hiệu số của Dallas Studio (phối màu Chocolate Brown & Soft Cream).
+*   Xây dựng hoàn thiện 01 Landing Page CRO và tích hợp hệ thống Chatbot Messenger tự động phân loại dâu rể.
+*   Lên kịch bản visual concept cho bộ sưu tập váy mới nhất và buổi quay chụp hậu trường đầu tiên.
+
+### 2. Giai đoạn 2: Bùng nổ thu Lead & Video ngắn đa kênh (Tháng 7 - Tháng 9)
+*   Kích hoạt chiến dịch Facebook Messenger Lead Ads nhắm thẳng tệp dâu rể Hải Phòng.
+*   Sản xuất và đăng tải đều đặn 3 video ngắn (Reels/TikTok)/tuần ghi lại hậu trường thử váy che khuyết điểm, cảnh ekip đùa vui tự nhiên hướng dẫn tạo dáng tại phim trường riêng tư của Dallas.
+*   Biên soạn bài viết copywriting hàng tuần theo tỷ lệ vàng của 3 trụ cột nội dung.
+
+### 3. Giai đoạn 3: Remarketing bám đuổi & Tối ưu chốt đơn tiệm (Tháng 10 - Tháng 11)
+*   Triển khai chiến dịch quảng cáo bám đuổi (Remarketing) gửi các ưu đãi đặc quyền mùa cưới thu đông nhắm vào tệp khách hàng đã inbox hoặc tương tác trang.
+*   Tinh chỉnh kịch bản chat và quy trình thử váy thực tế tại showroom Quán Toan để nâng cao tỷ lệ chuyển đổi chốt hợp đồng trực tiếp.
+*   Đo lường, báo cáo số liệu và chuyển giao vĩnh viễn hạ tầng phễu cho Dallas Studio.
 
 ---
 
-## 🛠️ TAB 4: LỘ TRÌNH HÀNH ĐỘNG - ĐẤT CẢNG AGENCY SẼ LÀM GÌ?
+## V. DỰ TRÙ NGÂN SÁCH
 
-Chiến dịch tổng thể kéo dài 06 tháng (Bắt đầu từ tháng 6) được chia làm 3 giai đoạn thực thi nghiêm ngặt:
+Để Dallas Studio hoàn toàn an tâm khi đầu tư ngân sách, Đất Cảng Agency đưa ra bảng dự toán chi tiết, minh bạch, cam kết 100% không phát sinh chi phí ẩn ngoài hợp đồng:
 
-### GIAI ĐOẠN 1: SETUP HẠ TẦNG PHỄU & XÂY DỰNG NỀN TẢNG (Tháng 6)
-*   **Đất Cảng Agency sẽ làm gì:**
-    *   Tối ưu hóa cấu trúc Fanpage Dallas Studio (chuẩn hóa thông tin liên hệ, avatar, cover phối màu Chocolate Brown & Soft Cream).
-    *   Thiết kế 01 **Landing Page chuẩn CRO (Tối ưu chuyển đổi)** giới thiệu trọn vẹn album ảnh, mẫu váy thiết kế, bối cảnh phim trường độc quyền và bảng giá trọn gói.
-    *   Thiết lập phễu Chatbot tự động: tự động gửi tin nhắn chào mừng, phân loại nhu cầu dâu rể (ngày cưới, ngân sách dự kiến) và tự động dán lead/chuyển lead cho bộ phận tư vấn Dallas.
-    *   Lên kế hoạch và định hình visual concept cho bộ ảnh và video truyền thông đầu tiên.
+### 1. Chi phí đầu tư hạ tầng & Vận hành chiến dịch:
 
-### GIAI ĐOẠN 2: BÙNG NỔ CHIẾN DỊCH QUẢNG CÁO LEAD & VIDEO NGẮN (Tháng 7 - Tháng 9)
-*   **Đất Cảng Agency sẽ làm gì:**
-    *   **Facebook Lead Ads:** Thiết lập chiến dịch chạy quảng cáo tin nhắn trực tiếp nhắm chọn tệp khách hàng 18-34 tuổi tại Hải Phòng (tập trung Hồng Bàng, Quán Toan, An Dương, Thủy Nguyên).
-    *   Thông điệp quảng cáo: *"Nhận ngay bảng giá trọn gói ảnh cưới lãng mạn tại Phim trường riêng tư & Tặng đặc quyền thử váy cưới thiết kế tôn dáng nước 1 miễn phí"* để kích thích đăng ký inbox tối đa.
-    *   **Sản xuất Video ngắn (TikTok/Reels):** Ekip Đất Cảng xuống tận showroom Dallas ghi hình hậu trường dâu thử váy nẹp eo, ekip setup hướng dẫn dâu rể cười đùa tự nhiên, đăng tải đều đặn 3 video ngắn/tuần.
-    *   Biên soạn loạt bài viết copywriting "phá sợ" và storytelling lãng mạn.
-
-### GIAI ĐOẠN 3: REMARKETING & TỐI ƯU HÓA TỶ LỆ CHỐT ĐƠN (Tháng 10 - Tháng 11)
-*   **Đất Cảng Agency sẽ làm gì:**
-    *   Chạy quảng cáo **Remarketing (Bám đuổi)** nhắm vào tệp dâu rể đã inbox hoặc tương tác page nhưng chưa đặt lịch hẹn, gửi các ưu đãi đặc quyền mùa cưới thu đông.
-    *   Tối ưu hóa kịch bản chat chatbot và quy trình tư vấn trực tiếp tại showroom của bộ phận sales Dallas để nâng cao tỷ lệ chốt hợp đồng.
-    *   Đo lường, kiểm tra hiệu suất quảng cáo hàng tuần, tối ưu chi phí trên mỗi lead chất lượng (CPL).
-
----
-
-## 💰 TAB 5: BÁO GIÁ DỰ KIẾN & CAM KẾT KẾT QUẢ
-
-### 1. Bảng phân bổ ngân sách chiến dịch (Dự kiến):
-
-| STT | Hạng mục thực thi của Đất Cảng Agency | Chi tiết công việc bàn giao | Chi phí đầu tư (VNĐ) |
+| STT | Hạng mục dịch vụ thực thi của Đất Cảng | Chi tiết công việc và sản phẩm bàn giao | Chi phí đầu tư (VNĐ) |
 | :--- | :--- | :--- | :--- |
-| 1 | **Thiết lập hạ tầng phễu số** | Setup fanpage, thiết kế Landing Page độc quyền, thiết lập chatbot tự động dán lead. | 8.000.000 (Một lần) |
-| 2 | **Quản trị nội dung đa kênh** | Biên soạn content plan, viết bài copywriting theo 3 trụ cột (12 bài viết chất lượng cao/tháng), thiết kế hình ảnh truyền thông đi kèm. | 6.000.000 / tháng |
-| 3 | **Sản xuất Video ngắn (TikTok/Reels)** | Quay dựng video hậu trường showroom/phim trường (12 video ngắn chất lượng cao/tháng). Ekip xuống tiệm 2 lần/tháng. | 8.000.000 / tháng |
-| 4 | **Vận hành & Tối ưu quảng cáo Ads** | Thiết lập, theo dõi và tối ưu chiến dịch Facebook Lead Ads hàng ngày. | 4.000.000 / tháng |
-| * | **TỔNG CHI PHÍ VẬN HÀNH HÀNG THÁNG** | *(Hạng mục 2 + 3 + 4)* | **18.000.000 / tháng** |
+| 1 | **Thiết lập hạ tầng phễu số (Một lần)** | Setup fanpage, thiết kế Landing Page CRO chuyên nghiệp, cấu trúc phễu Chatbot tự động dán lead. | **8.000.000** (Thanh toán 1 lần) |
+| 2 | **Quản trị nội dung đa kênh (Hàng tháng)** | Lập content plan, viết 12 bài copywriting/tháng theo 3 trụ cột phối hợp giọng điệu, thiết kế visual đi kèm. | **6.000.000** / tháng |
+| 3 | **Sản xuất Video ngắn TikTok/Reels (Hàng tháng)** | Quay dựng 12 video ngắn chất lượng cao/tháng về hậu trường dâu thử váy nẹp eo, ekip hướng dẫn dạo chơi phim trường (Ekip xuống tiệm quay 2 lần/tháng). | **8.000.000** / tháng |
+| 4 | **Tối ưu & Vận hành quảng cáo Ads (Hàng tháng)** | Setup và tối ưu chiến dịch Facebook Lead Ads hàng ngày để thu về lead chất lượng. | **4.000.000** / tháng |
+| **Σ** | **TỔNG CHI PHÍ VẬN HÀNH HÀNG THÁNG** | *(Hạng mục 2 + 3 + 4)* | **18.000.000** / tháng |
 
-*(Lưu ý: Ngân sách trên chưa bao gồm ngân sách chi trả trực tiếp cho Facebook để chạy quảng cáo Ads, ngân sách Ads đề xuất ban đầu từ 10.000.000 - 15.000.000 VNĐ/tháng).*
-
-### 2. Cam kết kết quả (Expected KPIs):
-Để Dallas hoàn toàn an tâm khi xuống tiền hợp tác, Đất Cảng Agency đưa ra các chỉ số đo lường cam kết cụ thể:
-*   **Số lượng Lead chất lượng (Qualified Leads):** Cam kết mang về tối thiểu **120 - 150 Lead chất lượng/tháng** hỏi giá, đặt lịch tư vấn trực tiếp qua inbox (trong giai đoạn chạy bùng nổ Ads).
-*   **Tỷ lệ tương tác tự nhiên:** Tăng lượt tiếp cận tự nhiên (Reach) trên kênh Reels/TikTok tối thiểu 15-20% mỗi tháng nhờ chuỗi hậu trường lãng mạn.
-*   **Tài sản bàn giao vĩnh viễn (Deliverables):**
-    *   *01 Landing Page hoàn chỉnh chuẩn CRO.*
-    *   *Hệ thống Chatbot tự động thu lead hoạt động 24/7.*
-    *   *Toàn bộ file thiết kế gốc, video Reels/TikTok chất lượng cao đã sản xuất.*
-    *   *Báo cáo số liệu minh bạch, phân tích hiệu quả hàng tuần/hàng tháng gửi tận tay Dallas.*
+### 2. Gợi ý ngân sách quảng cáo Ads (Chi trả cho Facebook):
+*   **Ngân sách chạy Ads đề xuất:** Từ **10.000.000 VNĐ - 15.000.000 VNĐ/tháng** (Ngân sách này do Dallas chi trả trực tiếp cho nền tảng Facebook, Đất Cảng Agency đóng vai trò tối ưu hóa để mang lại hiệu quả cao nhất trên từng đồng chi phí).
 
 ---
 
 ## ✍️ CAM KẾT ĐỒNG HÀNH TỪ ĐẤT CẢNG AGENCY
-Đất Cảng Agency không cam kết những con số ảo hay lượt thích trang vô nghĩa. Chúng tôi cam kết đồng hành cùng Dallas Studio bằng tất cả gu thẩm mỹ tinh tế, sự thấu cảm chân thành và kỹ thuật tối ưu số sắc bén để đưa thương hiệu của Dallas bứt phá dẫn đầu tại Hải Phòng. 
-
-**Dallas Studio đã sẵn sàng cùng Đất Cảng Agency kiến tạo nên những bản tình ca cảm xúc mùa cưới này chưa?**
+Đất Cảng Agency cam kết đồng hành cùng Dallas Studio bằng tất cả chuyên môn tối ưu số sắc bén, gu thẩm mỹ tinh tế và sự thấu cảm chân thành để đưa thương hiệu của Dallas bứt phá dẫn đầu Hải Phòng trong mùa cưới năm nay.
 
 *Ngày lập đề xuất:* 27/05/2026  
 **ĐẠI DIỆN ĐẤT CẢNG AGENCY**  

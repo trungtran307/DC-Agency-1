@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bản Đề Xuất Chiến Lược Marketing - Dallas Studio</title>
+  <title>Đề Xuất Chiến Lược Marketing Kỹ Thuật Số - Dallas Studio</title>
   <!-- Google Fonts: Inter & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,7 @@
     }
 
     .header-info h1 {
-      font-size: 2.2rem;
+      font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: var(--accent-cream);
@@ -128,7 +128,7 @@
       border-radius: 12px;
       padding: 1.2rem;
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       transition: var(--transition);
@@ -143,6 +143,7 @@
 
     .tab-btn i {
       font-size: 1.4rem;
+      font-style: normal;
     }
 
     .tab-btn:hover {
@@ -197,7 +198,7 @@
       gap: 0.5rem;
     }
 
-    /* Cards Layout */
+    /* Grid Layouts */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -208,6 +209,13 @@
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-1-2 {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
       gap: 2rem;
       margin-bottom: 2rem;
     }
@@ -231,15 +239,35 @@
       border-left: 4px solid var(--accent-gold);
     }
 
-    /* Tab 1: Value Card Special styles */
-    .pain-fear-list {
+    /* Brand Profile Specific Styles */
+    .profile-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .profile-list li {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .profile-list li strong {
+      color: var(--accent-gold);
+      min-width: 160px;
+      flex-shrink: 0;
+    }
+
+    .usp-list {
       list-style-type: none;
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
     }
 
-    .pain-fear-item {
+    .usp-item {
       background-color: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
@@ -250,20 +278,14 @@
       transition: var(--transition);
     }
 
-    .pain-fear-item:hover {
+    .usp-item:hover {
       background-color: rgba(255, 250, 238, 0.02);
       border-color: var(--primary-chocolate-light);
     }
 
-    .fear-icon {
+    .usp-icon {
       font-size: 1.5rem;
-      color: #ef4444;
-      line-height: 1;
-    }
-
-    .solution-icon {
-      font-size: 1.5rem;
-      color: #10b981;
+      color: var(--accent-gold);
       line-height: 1;
     }
 
@@ -279,31 +301,7 @@
       color: var(--text-muted);
     }
 
-    .quote-box {
-      background: linear-gradient(135deg, rgba(90, 70, 71, 0.1) 0%, rgba(194, 167, 146, 0.05) 100%);
-      border: 1px dashed var(--accent-gold);
-      border-radius: 16px;
-      padding: 2.5rem;
-      text-align: center;
-      margin-top: 2rem;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
-    }
-
-    .quote-box blockquote {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 500;
-      font-style: italic;
-      color: var(--accent-cream);
-      margin-bottom: 1rem;
-    }
-
-    .quote-box p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    /* Tab 2: Comparison & SWOT */
+    /* SWOT Grid */
     .swot-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -345,7 +343,7 @@
       color: var(--accent-gold);
     }
 
-    /* Table styles */
+    /* Comparison Table Styles */
     .table-container {
       overflow-x: auto;
       border: 1px solid var(--border-soft);
@@ -405,7 +403,7 @@
       text-decoration: underline;
     }
 
-    /* Tab 3: Empathy Map & Content Chart */
+    /* Empathy Map */
     .empathy-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -438,9 +436,10 @@
       line-height: 1.5;
     }
 
+    /* Chart Layout */
     .chart-layout {
       display: grid;
-      grid-template-columns: 450px 1fr;
+      grid-template-columns: 400px 1fr;
       gap: 3rem;
       align-items: center;
     }
@@ -490,7 +489,7 @@
       line-height: 1.4;
     }
 
-    /* Tab 4: Roadmap checklist */
+    /* Roadmap Styles */
     .roadmap-container {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -599,7 +598,7 @@
       text-decoration: line-through;
     }
 
-    /* Tab 5: Pricing & KPI */
+    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -644,7 +643,67 @@
       line-height: 1.3;
     }
 
-    /* Footer decoration */
+    .quote-box {
+      background: linear-gradient(135deg, rgba(90, 70, 71, 0.1) 0%, rgba(194, 167, 146, 0.05) 100%);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .quote-box blockquote {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--accent-cream);
+      margin-bottom: 1rem;
+    }
+
+    .quote-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Infrastructure phễu */
+    .infra-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .infra-card {
+      background-color: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .infra-card:hover {
+      border-color: var(--primary-chocolate-light);
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .infra-card h4 {
+      font-size: 1.1rem;
+      color: var(--accent-gold);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .infra-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer Decoration */
     footer {
       border-top: 1px solid var(--border-soft);
       padding-top: 2rem;
@@ -659,7 +718,7 @@
       .tabs-nav {
         grid-template-columns: repeat(3, 1fr);
       }
-      .grid-3, .roadmap-container, .kpi-grid {
+      .grid-3, .roadmap-container, .kpi-grid, .infra-grid {
         grid-template-columns: 1fr 1fr;
       }
       .chart-layout {
@@ -688,7 +747,7 @@
       .tabs-nav {
         grid-template-columns: 1fr;
       }
-      .grid-2, .grid-3, .roadmap-container, .kpi-grid, .empathy-grid, .swot-grid {
+      .grid-2, .grid-3, .grid-1-2, .roadmap-container, .kpi-grid, .empathy-grid, .swot-grid, .infra-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -701,325 +760,367 @@
     <!-- HEADER -->
     <header>
       <div class="header-info">
-        <h1>Bản Đề Xuất Chiến Lược Marketing</h1>
-        <p>Thực chiến tạo Lead & Khẳng định vị thế dẫn đầu Hải Phòng</p>
+        <h1>Bản Đề Xuất Chiến Lược Marketing Kỹ Thuật Số</h1>
+        <p>Dallas Studio - Chụp tự nhiên, đẹp tôn dáng, trọn gói an tâm</p>
       </div>
       <div class="header-meta">
         <div class="agency-name">Đất Cảng Agency</div>
-        <div class="client-name">Đối tác: Dallas Studio</div>
+        <div class="client-name">Khách hàng: Dallas Studio (Quán Toan, HP)</div>
       </div>
     </header>
 
-    <!-- TABS NAVIGATION -->
+    <!-- TABS NAVIGATION (Restructured exactly to the 5 requested sections) -->
     <div class="tabs-nav">
-      <button class="tab-btn active" onclick="switchTab(event, 'tab-value')">
-        <i>🤝</i>
-        <span>Giá trị hợp tác</span>
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-brand')">
+        <i>💎</i>
+        <span>Phân tích Brand Client</span>
       </button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-market')">
-        <i>📊</i>
-        <span>SWOT & Đối thủ</span>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-objectives')">
+        <i>🎯</i>
+        <span>Mục tiêu chiến lược</span>
       </button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-audience')">
-        <i>👰</i>
-        <span>Insight & Nội dung</span>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-solutions')">
+        <i>💡</i>
+        <span>Giải pháp Marketing</span>
       </button>
       <button class="tab-btn" onclick="switchTab(event, 'tab-roadmap')">
-        <i>🛠️</i>
-        <span>Lộ trình hành động</span>
+        <i>📅</i>
+        <span>Lộ trình triển khai</span>
       </button>
-      <button class="tab-btn" onclick="switchTab(event, 'tab-pricing')">
+      <button class="tab-btn" onclick="switchTab(event, 'tab-budget')">
         <i>💰</i>
-        <span>Báo giá & KPIs</span>
+        <span>Dự trù Ngân sách</span>
       </button>
     </div>
 
-    <!-- PANEL 1: VALUE PROPOSITION -->
-    <div id="tab-value" class="tab-panel active">
-      <h2 class="section-title">🤝 Định Vị Giá Trị Hợp Tác - Dallas Studio ĐƯỢC GÌ?</h2>
+    <!-- PANEL 1: PHÂN TÍCH BRAND CLIENT -->
+    <div id="tab-brand" class="tab-panel active">
+      <h2 class="section-title">💎 Phân Tích Brand Client - Dallas Studio</h2>
       
       <div class="grid-2">
+        <!-- Brand Profile Card -->
         <div class="card card-highlight">
-          <h3 class="block-title">🚀 Lợi thế cạnh tranh đột phá (USPs)</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
-            Đất Cảng Agency tập trung khai thác và trực quan hóa các thế mạnh cốt lõi khác biệt hoàn toàn với đối thủ cạnh tranh trên môi trường số:
-          </p>
-          <div class="pain-fear-list">
-            <div class="pain-fear-item">
-              <span class="solution-icon">✨</span>
+          <h3 class="block-title">🏢 Hồ sơ thương hiệu (Brand Profile)</h3>
+          <ul class="profile-list" style="margin-top: 1rem;">
+            <li><strong>Tên thương hiệu:</strong> <span>Tiệm cưới Dallas (Dallas Studio)</span></li>
+            <li><strong>Ngành hàng:</strong> <span>Cửa hàng váy cưới & Studio ảnh cưới (Bridal Store & Wedding Photography)</span></li>
+            <li><strong>Địa chỉ showroom:</strong> <span>104 Quán Toan, Hùng Vương, Hồng Bàng, Hải Phòng (Cạnh Viettel)</span></li>
+            <li><strong>Người đại diện:</strong> <span>Chị Vũ Thu Trang (Chủ doanh nghiệp)</span></li>
+            <li><strong>Dịch vụ cốt lõi:</strong> <span>Cho thuê váy cưới thiết kế, chụp ảnh cưới (Pre-wedding & Phóng sự), trang điểm cô dâu</span></li>
+          </ul>
+        </div>
+
+        <!-- USPs Card -->
+        <div class="card">
+          <h3 class="block-title">🚀 Lợi thế cạnh tranh độc nhất (USPs)</h3>
+          <div class="usp-list" style="margin-top: 1rem;">
+            <div class="usp-item">
+              <span class="usp-icon">🎬</span>
               <div class="item-body">
                 <h4>Phim trường riêng tư độc quyền</h4>
-                <p>Nơi dâu rể tự do đùa vui và thể hiện cảm xúc chân thật nhất mà không lo chen chúc dưới nắng nóng hay bị người lạ nhìn ngó.</p>
+                <p>Bối cảnh riêng tư, giúp dâu rể tự do đùa vui và thể hiện cảm xúc chân thật nhất mà không lo chen chúc dưới nắng nóng hay bị người lạ nhìn ngó.</p>
               </div>
             </div>
-            <div class="pain-fear-item">
-              <span class="solution-icon">✨</span>
+            <div class="usp-item">
+              <span class="usp-icon">👗</span>
               <div class="item-body">
-                <h4>Bộ sưu tập váy thiết kế chuẩn form nẹp eo</h4>
-                <p>Dòng váy cưới satin/voan cao cấp tôn dáng tôn da cô dâu tối đa, liên tục cập nhật và được stylist căn chỉnh khít số đo.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 class="block-title">🛡️ Đồng hành hóa giải "5 nỗi sợ" của dâu rể Hải Phòng</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
-            Đưa tính cách "Thấu cảm" vào mọi bài viết để biến Dallas thành điểm đến tin cậy tuyệt đối:
-          </p>
-          <div class="pain-fear-list" style="gap: 0.6rem;">
-            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
-              <span class="fear-icon">✕</span>
-              <div class="item-body">
-                <h4 style="font-size: 0.95rem;">Sợ tạo dáng bị đơ ➔ Dallas bắt khoảnh khắc đùa vui tự nhiên.</h4>
-              </div>
-            </div>
-            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
-              <span class="fear-icon">✕</span>
-              <div class="item-body">
-                <h4 style="font-size: 0.95rem;">Sợ chi phí phát sinh ➔ Dallas cam kết trọn gói 100% bằng hợp đồng.</h4>
-              </div>
-            </div>
-            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
-              <span class="fear-icon">✕</span>
-              <div class="item-body">
-                <h4 style="font-size: 0.95rem;">Sợ váy cưới cũ lỗi mốt ➔ Dallas cung cấp váy cưới thiết kế nước 1.</h4>
-              </div>
-            </div>
-            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
-              <span class="fear-icon">✕</span>
-              <div class="item-body">
-                <h4 style="font-size: 0.95rem;">Sợ trang điểm sến/đậm ➔ Dallas trang điểm trong trẻo chuẩn nét thanh tú.</h4>
-              </div>
-            </div>
-            <div class="pain-fear-item" style="padding: 0.6rem 1rem;">
-              <span class="fear-icon">✕</span>
-              <div class="item-body">
-                <h4 style="font-size: 0.95rem;">Sợ ekip gắt gỏng ➔ Dallas xem dâu rể như những người bạn.</h4>
+                <h4>Váy cưới thiết kế nẹp eo độc quyền</h4>
+                <p>Phom dáng thiết kế nẹp eo tối ưu che mọi khuyết điểm bắp tay, vòng 2; chất liệu satin/voan cao cấp tinh tế tôn dáng tôn da tối đa.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="quote-box">
-        <blockquote>"DALLAS STUDIO - CHỤP TỰ NHIÊN, ĐẸP TÔN DÁNG, TRỌN GÓI AN TÂM"</blockquote>
-        <p>Thông điệp định vị cốt lõi biến Dallas Studio thành sự lựa chọn lý tưởng của dâu rể hiện đại</p>
-      </div>
-    </div>
-
-    <!-- PANEL 2: SWOT & COMPETITORS -->
-    <div id="tab-market" class="tab-panel">
-      <h2 class="section-title">📊 Bản Đồ Định Vị Thị Trường & Phân Tích SWOT</h2>
-      
+      <!-- SWOT Matrix -->
+      <h3 class="block-title" style="margin-top: 2rem; margin-bottom: 1.2rem;">📊 Ma trận SWOT của Dallas Studio</h3>
       <div class="swot-grid">
         <div class="swot-card swot-s">
           <h3 class="block-title" style="color: #10b981;">Điểm mạnh (Strengths)</h3>
           <ul>
-            <li>Gu ảnh cưới lãng mạn nhẹ nhàng rõ rệt.</li>
-            <li>Sở hữu phim trường riêng tư độc quyền bối cảnh.</li>
-            <li>Bộ sưu tập váy thiết kế nẹp eo cao cấp chuẩn form dáng.</li>
+            <li>Gu ảnh cưới lãng mạn nhẹ nhàng rõ rệt, bắt khoảnh khắc tự nhiên xuất sắc.</li>
+            <li>Sở hữu phim trường riêng tư độc quyền đa dạng bối cảnh chụp.</li>
+            <li>Năng lực thiết kế váy cưới chuẩn form nẹp eo độc quyền che khuyết điểm tốt.</li>
           </ul>
         </div>
         <div class="swot-card swot-w">
           <h3 class="block-title" style="color: #ef4444;">Điểm yếu (Weaknesses)</h3>
           <ul>
-            <li>Showroom Quán Toan nằm xa trung tâm thành phố Hải Phòng.</li>
-            <li>Thương hiệu mới nổi trên số, độ phủ truyền thông chưa sâu rộng.</li>
+            <li>Showroom Quán Toan nằm xa trung tâm thành phố (Hồng Bàng), hạn chế khách vãng lai.</li>
+            <li>Độ phủ thương hiệu trên môi trường số còn thấp, chưa tối ưu hóa video ngắn đa kênh.</li>
           </ul>
         </div>
         <div class="swot-card swot-o">
           <h3 class="block-title" style="color: #3b82f6;">Cơ hội (Opportunities)</h3>
           <ul>
-            <li>Tệp khách trẻ chán nản ảnh cưới công nghiệp rập khuôn.</li>
-            <li>Khao khát cảm xúc tự nhiên & váy tối giản, satin lên ngôi.</li>
+            <li>Tệp khách trẻ Hải Phòng chán ghét ảnh cưới công nghiệp rập khuôn, muốn cảm xúc thật.</li>
+            <li>Xu hướng váy satin tối giản, nhẹ nhàng, thanh lịch đang lên ngôi mạnh mẽ.</li>
           </ul>
         </div>
         <div class="swot-card swot-t">
           <h3 class="block-title" style="color: #f59e0b;">Thách thức (Threats)</h3>
           <ul>
-            <li>Các studio phân khúc giá rẻ phá giá quyết liệt để kéo khách.</li>
-            <li>Đối thủ trung tâm Hải Phòng đổ ngân sách quảng cáo dày đặc.</li>
+            <li>Cuộc chiến phá giá, tặng quà khủng vô tội vạ từ các studio phổ thông.</li>
+            <li>Các đối thủ lớn tại trung tâm Hải Phòng đổ ngân sách quảng cáo cực mạnh để hút lead.</li>
           </ul>
         </div>
       </div>
 
-      <h3 class="block-title">🔍 Ma trận so sánh định vị đối thủ Hải Phòng</h3>
+      <!-- Competitors -->
+      <h3 class="block-title" style="margin-top: 2rem; margin-bottom: 1.2rem;">🔍 Phân tích định vị đối thủ cạnh tranh tại Hải Phòng</h3>
       <div class="table-container">
         <table>
           <thead>
             <tr>
               <th>Tiêu chí so sánh</th>
-              <th>Calila Wedding (HP)</th>
-              <th>Layla Bridal Studio</th>
-              <th>Hoang Hollywood Bridal</th>
-              <th>LAEM Couture Wedding</th>
+              <th>Calila Wedding (185 Tô Hiệu)</th>
+              <th>Layla Bridal (Ngã 5 Sân bay)</th>
+              <th>Hoang Hollywood (113 Trần Nguyên Hãn)</th>
+              <th>LAEM Couture (145 Trần Nguyên Hãn)</th>
               <th style="background-color: #4a3839;">DALLAS STUDIO (Chúng ta)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="font-weight: 600;">Link Fanpage</td>
-              <td><a href="https://www.facebook.com/CalilaWedding192ToHieu/" target="_blank">Link Calila</a></td>
-              <td><a href="https://www.facebook.com/laylabridal/" target="_blank">Link Layla</a></td>
-              <td><a href="https://www.facebook.com/CuahangvaycuoiHaiPhong/" target="_blank">Link Hoang Hollywood</a></td>
-              <td><a href="https://www.facebook.com/laemcouturewedding/" target="_blank">Link LAEM</a></td>
-              <td class="highlight-cell"><a href="https://www.facebook.com/people/Dallas-Studio/100088915753596/" target="_blank" style="color: var(--accent-cream)">Link Dallas</a></td>
+              <td style="font-weight: 600;">Link Facebook</td>
+              <td><a href="https://www.facebook.com/CalilaWedding192ToHieu/" target="_blank">Facebook Calila</a></td>
+              <td><a href="https://www.facebook.com/laylabridal/" target="_blank">Facebook Layla</a></td>
+              <td><a href="https://www.facebook.com/CuahangvaycuoiHaiPhong/" target="_blank">Facebook Hoang Hollywood</a></td>
+              <td><a href="https://www.facebook.com/laemcouturewedding/" target="_blank">Facebook LAEM</a></td>
+              <td class="highlight-cell"><a href="https://www.facebook.com/people/Dallas-Studio/100088915753596/" target="_blank" style="color: var(--accent-cream)">Facebook Dallas</a></td>
             </tr>
             <tr>
-              <td style="font-weight: 600;">Phong cách ảnh</td>
-              <td>Truyền thống, tạo dáng rập khuôn cứng nhắc</td>
-              <td>Tối giản, thanh xuân ngọt ngào kiểu Hàn Quốc</td>
-              <td>Cinematic, ánh sáng khối nghệ thuật, ảnh sinh nhật</td>
-              <td>Hàn Quốc sang trọng nghệ thuật</td>
-              <td class="highlight-cell">Lãng mạn nhẹ nhàng, bắt cảm xúc thật tự nhiên</td>
+              <td style="font-weight: 600;">Phong cách ảnh cưới</td>
+              <td>Truyền thống, rập khuôn công nghiệp, chụp phim trường công cộng</td>
+              <td>Tối giản, trong trẻo thanh xuân kiểu Hàn Quốc, studio nhỏ</td>
+              <td>Cinematic, ánh sáng khối mạnh mẽ, concept kén người xem</td>
+              <td>Hàn Quốc sang trọng nghệ thuật, kén khách phổ thông</td>
+              <td class="highlight-cell">Lãng mạn nhẹ nhàng, kể chuyện cảm xúc mộc mạc tự nhiên</td>
             </tr>
             <tr>
-              <td style="font-weight: 600;">Chất lượng váy cưới</td>
-              <td>Khá tốt - váy bồng lộng lẫy đính đá lấp lánh</td>
-              <td>Khá tốt - váy satin tối giản nhẹ nhàng tôn dáng</td>
-              <td>Trung bình - váy phổ thông concept nghệ thuật</td>
-              <td>Cao cấp - áo dài cưới thiết kế đính đá thủ công tỉ mỉ</td>
-              <td class="highlight-cell">Cao cấp - váy thiết kế độc bản ôm khít nẹp eo tôn dáng dâu</td>
+              <td style="font-weight: 600;">Dòng váy cưới chính</td>
+              <td>Váy cưới công chúa xòe bồng đính đá lấp lánh (glitter) lôi cuốn</td>
+              <td>Váy satin tối giản nhẹ nhàng, mộc mạc tôn dáng</td>
+              <td>Váy cưới phổ thông dòng thương mại bình dân</td>
+              <td>Áo dài cưới thiết kế tinh xảo, may đo, phân khúc cao cấp</td>
+              <td class="highlight-cell">Váy thiết kế nẹp eo chuẩn phom che khuyết điểm độc quyền</td>
             </tr>
             <tr>
-              <td style="font-weight: 600;">Bối cảnh chụp</td>
-              <td>Phim trường công cộng (dễ trùng bối cảnh)</td>
-              <td>Phim trường công cộng đại trà</td>
-              <td>Studio góc chụp nghệ thuật kết hợp phim trường công</td>
-              <td>Phim trường công cộng</td>
-              <td class="highlight-cell">Sở hữu PHIM TRƯỜNG RIÊNG TƯ ĐỘC QUYỀN thoải mái</td>
-            </tr>
-            <tr>
-              <td style="font-weight: 600;">Kênh Marketing</td>
-              <td>Ads cơ bản, vị trí Tô Hiệu đắc địa</td>
-              <td>Ads hình ảnh tối giản, thu hút cặp đôi có gu</td>
-              <td>Thương hiệu cá nhân, quảng cáo học viên đào tạo</td>
-              <td>Ads váy thiết kế, áo dài cưới, page tương tác lớn</td>
-              <td class="highlight-cell">Storytelling cảm xúc, chạy Ads Lead thông minh, Reels/TikTok</td>
+              <td style="font-weight: 600;">Định vị thị trường</td>
+              <td>Trung - cao cấp mặt tiền lớn, ảnh công nghiệp đại trà</td>
+              <td>Phân khúc có gu, tối giản thanh lịch, ngân sách vừa phải</td>
+              <td>Chụp concept nghệ thuật/đào tạo học viên chụp ảnh cưới</td>
+              <td>Phân khúc áo dài cưới thủ công cao cấp và may đo dâu rể</td>
+              <td class="highlight-cell">Studio lãng mạn cảm xúc, váy nẹp eo tôn dáng, phim trường riêng tư</td>
             </tr>
           </tbody>
         </table>
       </div>
+      
+      <div class="quote-box">
+        <blockquote>➔ KHOẢNG TRỐNG THỊ TRƯỜNG (MARKET GAP)</blockquote>
+        <p>Trong khi các studio lớn ở trung tâm Hải Phòng bị công nghiệp hóa bối cảnh đại trà, Dallas Studio hoàn toàn tự tin chiếm lĩnh thị trường nhờ định vị: <strong>"Trải nghiệm chụp ảnh lãng mạn nhẹ nhàng cảm xúc chân thực kết hợp váy cưới nẹp eo độc bản tôn dáng tại phim trường riêng tư, cam kết trọn gói 100% không phát sinh."</strong></p>
+      </div>
     </div>
 
-    <!-- PANEL 3: INSIGHT & CONTENT -->
-    <div id="tab-audience" class="tab-panel">
-      <h2 class="section-title">👰 Thấu Cảm Khách Hàng & Chiến Lược Nội Dung Đa Kênh</h2>
+    <!-- PANEL 2: MỤC TIÊU CHIẾN LƯỢC -->
+    <div id="tab-objectives" class="tab-panel">
+      <h2 class="section-title">🎯 Mục Tiêu Chiến Lược Chiến Dịch MKT</h2>
       
-      <h3 class="block-title">🎯 Bản đồ thấu cảm (Empathy Map) dâu rể Hải Phòng</h3>
+      <div class="grid-2">
+        <div class="card card-highlight">
+          <h3 class="block-title">🚀 Định hướng chiến dịch 06 tháng (Tháng 6 - Tháng 11)</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.2rem; font-size: 0.95rem;">
+            Chiến dịch được thiết lập chặt chẽ nhằm tối ưu hóa phễu chuyển đổi lead khách hàng nhưng vẫn gia tăng giá trị thương hiệu dài hạn:
+          </p>
+          <ul class="profile-list">
+            <li style="margin-bottom: 0.8rem;">
+              <strong>80% Tập trung tạo LEAD:</strong>
+              <span>Triển khai quảng cáo tin nhắn tiếp cận tối đa cô dâu chú rể tại Hải Phòng, kéo tin nhắn hỏi giá, xin tư vấn và chuyển đổi thành lịch hẹn thử váy trực tiếp.</span>
+            </li>
+            <li>
+              <strong>20% Nhận diện số:</strong>
+              <span>Định vị Dallas Studio là điểm đến uy tín số 1 về váy thiết kế nẹp eo cao cấp và album ảnh cưới lãng mạn, kể câu chuyện tình của dâu rể Hải Phòng.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="block-title">🛡️ Khắc phục rào cản địa lý (Showroom Quán Toan)</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Rào cản showroom xa trung tâm sẽ được hóa giải bằng <strong>Hạ tầng phễu số thông minh</strong> và <strong>Chiến lược nội dung thấu cảm</strong>. Chúng ta không bắt khách hàng đi quãng đường xa chỉ để "nghe tư vấn suông". 
+            Chúng ta thu hút họ bằng trải nghiệm mặc thử váy thiết kế nước 1 độc quyền, cam kết không phát sinh bằng hợp đồng rõ ràng và chăm sóc tự động 24/7 thông qua chatbot, biến khoảng cách địa lý thành sự hào hứng xứng đáng để ghé showroom.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <h3 class="block-title" style="margin-top: 2rem; margin-bottom: 1.2rem;">📊 Chỉ số đo lường hiệu suất cam kết (SMART KPIs)</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">120 - 150</div>
+          <div class="kpi-title">Qualified Leads / Tháng</div>
+          <div class="kpi-desc">Lượng khách hàng inbox hỏi giá cưới, đặt lịch tư vấn, để lại số điện thoại mỗi tháng khi chạy ads.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">&gt; 75%</div>
+          <div class="kpi-title">Tỷ lệ chốt tại tiệm</div>
+          <div class="kpi-desc">Mục tiêu dâu rể ghé tiệm chốt hợp đồng trực tiếp nhờ quy trình chăm sóc, kịch bản thử váy nước 1 cực tốt.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">15% - 20%</div>
+          <div class="kpi-title">Tăng trưởng Reels/TikTok</div>
+          <div class="kpi-desc">Tăng lượng tương tác tự nhiên dâu rể Hải Phòng trên các video ngắn hậu trường qua mỗi tháng.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">100%</div>
+          <div class="kpi-title">Minh bạch tài sản số</div>
+          <div class="kpi-desc">Bàn giao toàn quyền quản trị Landing Page, cấu trúc Chatbot tự động và file video gốc cho Dallas Studio.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: GIẢI PHÁP MARKETING TỪ ĐẤT CẢNG -->
+    <div id="tab-solutions" class="tab-panel">
+      <h2 class="section-title">💡 Giải Pháp Marketing Thực Chiến Từ Đất Cảng Agency</h2>
+      
+      <div class="quote-box">
+        <blockquote>CAMPAGN CORE IDEA: "THE EMPATHETIC ROMANTIC STYLIST"</blockquote>
+        <p>Dallas Studio không bán những bộ ảnh cưới rập khuôn công nghiệp. Dallas cùng dâu rể viết nên câu chuyện tình yêu bằng sự **thấu cảm** của người bạn thân, **chất thơ** của người kể chuyện lãng mạn và **sự tỉ mỉ** của chuyên gia thiết kế váy cưới nẹp eo tôn dáng thời thượng.</p>
+      </div>
+
+      <!-- Empathy Map -->
+      <h3 class="block-title" style="margin-bottom: 1.2rem;">🎯 Bản đồ thấu cảm (Empathy Map) dâu rể Hải Phòng</h3>
       <div class="empathy-grid">
         <div class="empathy-card">
-          <div class="emp-label">Nghĩ & Cảm thấy</div>
+          <div class="emp-label" style="color: #ef4444;">Nghĩ & Cảm thấy</div>
           <div class="emp-val">
-            • Mong bộ ảnh cưới thật cảm xúc và là niềm tự hào.<br>
-            • Lo lắng lộ khuyết điểm cơ thể khi mặc váy.<br>
-            • Sợ ekip khó tính làm buổi chụp mệt mỏi đơ cứng.
+            • Lo lắng lộ khuyết điểm vòng 2 to, bắp tay thô khi lên ảnh cưới.<br>
+            • Sợ biểu cảm đơ cứng, ekip gắt gỏng làm mệt mỏi.<br>
+            • Mong muốn bộ ảnh lãng mạn tự nhiên của riêng mình.
           </div>
         </div>
         <div class="empathy-card">
-          <div class="emp-label">Nghe thấy</div>
+          <div class="emp-label" style="color: #3b82f6;">Nghe thấy</div>
           <div class="emp-val">
-            • Bạn bè phàn nàn về phát sinh chi phí sau chụp ảnh.<br>
-            • Lời khuyên lên Hà Nội để có ảnh cưới sang trọng tự nhiên.<br>
-            • Studio rẻ tiền thường bàn giao ảnh mờ nhạt.
+            • Bạn bè kêu ca đi chụp ảnh phát sinh hàng triệu đồng chi phí ẩn.<br>
+            • Lời đồn chụp ảnh cưới phim trường đông đúc chen lấn mệt mỏi.<br>
+            • Lời khen các studio có gu thiết kế váy cưới tỉ mỉ tôn dáng.
           </div>
         </div>
         <div class="empathy-card">
-          <div class="emp-label">Nhìn thấy</div>
+          <div class="emp-label" style="color: #f59e0b;">Nhìn thấy</div>
           <div class="emp-val">
-            • Album ảnh cưới của bạn bè trông giống hệt nhau.<br>
-            • Các mẫu váy cưới nhập đại trà bị lỗi mốt lỗi phom dáng.<br>
-            • Nhiều Reels/TikTok hậu trường cô dâu biến hình.
+            • Album ảnh cưới của bạn bè trông rập khuôn y hệt nhau.<br>
+            • Quảng cáo váy cưới đại trà, phom dáng cũ lỗi thời.<br>
+            • Các video hậu trường biến hình ngọt ngào trên Reels/TikTok.
           </div>
         </div>
         <div class="empathy-card">
-          <div class="emp-label">Nói & Làm</div>
+          <div class="emp-label" style="color: #10b981;">Nói & Làm</div>
           <div class="emp-val">
-            • Tìm kiếm từ khóa váy thiết kế che khuyết điểm.<br>
-            • So sánh bảng giá của các tiệm ở Hồng Bàng/Lê Chân.<br>
-            • Inbox hỏi giá trọn gói và các khuyến mãi.
+            • Tìm kiếm từ khóa váy cưới thiết kế che bắp tay, tôn dáng nẹp eo.<br>
+            • So sánh các showroom ở Hồng Bàng/trung tâm để lựa chọn.<br>
+            • Inbox hỏi giá trọn gói, yêu cầu cam kết rõ ràng.
           </div>
         </div>
       </div>
 
+      <!-- 3 Content Pillars & Chart -->
       <div class="card" style="margin-bottom: 2rem;">
-        <h3 class="block-title">📊 3 Trụ cột nội dung (Content Pillars) của Đất Cảng Agency</h3>
+        <h3 class="block-title">📊 3 Trụ cột nội dung thực chiến & 3 Phong cách Copywriter</h3>
         <div class="chart-layout">
-          <!-- Chart -->
+          <!-- Chart.js Doughnut -->
           <div class="chart-container">
             <canvas id="contentChart"></canvas>
           </div>
           
-          <!-- Legend -->
+          <!-- Detailed pillars -->
           <div class="chart-legend">
             <ul>
               <li class="legend-item">
-                <span class="legend-color" style="background-color: #a3928c;"></span>
+                <span class="legend-color" style="background-color: #c2a792;"></span>
                 <div class="legend-text">
-                  <h4>Trụ cột 1: ĐỒNG HÀNH KHÔNG NỖI SỢ (Tỷ lệ: 35%)</h4>
-                  <p><strong>Phong cách Linh Phan:</strong> Giọng điệu chân thành, thấu cảm sâu sắc. Viết như trò chuyện để hóa giải 5 nỗi sợ kinh điển (sợ đơ, sợ makeup sến, sợ phát sinh chi phí mập mờ) mang lại sự an tâm tuyệt đối.</p>
+                  <h4>Trụ cột 1: ĐỒNG HÀNH KHÔNG NỖI SỢ (Tỷ lệ: 35% - Copywriter Linh Phan)</h4>
+                  <p>Hóa giải 5 nỗi sợ của dâu rể (sợ đơ, sợ makeup sến, sợ phát sinh chi phí ẩn mập mờ, sợ váy cưới cũ). Viết bằng giọng điệu thấu cảm, chân thành như một người bạn thân bên cạnh vỗ về.</p>
                 </div>
               </li>
               <li class="legend-item">
                 <span class="legend-color" style="background-color: #5a4647;"></span>
                 <div class="legend-text">
-                  <h4>Trụ cột 2: BẢN TÌNH CA CẢM XÚC (Tỷ lệ: 40%)</h4>
-                  <p><strong>Phong cách Trương Tiếp Trương:</strong> Lãng mạn, bay bổng nên thơ. Đẩy mạnh các bài viết kể chuyện tình dâu rể (Storytelling) ghi hình tại Phim trường riêng tư độc quyền, khơi gợi xúc cảm lãng mạn.</p>
+                  <h4>Trụ cột 2: BẢN TÌNH CA CẢM XÚC (Tỷ lệ: 40% - Copywriter Trương Tiếp Trương)</h4>
+                  <p>Khai thác triệt để thế mạnh phim trường riêng tư độc quyền của Dallas. Kể câu chuyện tình yêu trữ tình, tự nhiên, lãng mạn như phim của riêng từng cặp đôi dâu rể.</p>
                 </div>
               </li>
               <li class="legend-item">
-                <span class="legend-color" style="background-color: #c2a792;"></span>
+                <span class="legend-color" style="background-color: #806e6e;"></span>
                 <div class="legend-text">
-                  <h4>Trụ cột 3: ĐO NI TÔN VẮC (Tỷ lệ: 25%)</h4>
-                  <p><strong>Phong cách David Ogilvy:</strong> Chuyên nghiệp, đáng tin cậy. Phân tích chi tiết form dáng nẹp eo, che khuyết điểm cô dâu, chất liệu satin thượng hạng và kỹ thuật trang điểm trong trẻo.</p>
+                  <h4>Trụ cột 3: ĐO NI TÔN VẮC (Tỷ lệ: 25% - Copywriter David Ogilvy)</h4>
+                  <p>Phân tích tỉ mỉ phom dáng nẹp eo độc quyền tôn dáng che khuyết điểm tối đa, chất liệu satin tinh xảo và kỹ thuật trang điểm trong trẻo nhẹ nhàng làm nổi bật nét thanh tú tự nhiên.</p>
                 </div>
               </li>
             </ul>
           </div>
         </div>
       </div>
+
+      <!-- Funnel Infrastructure -->
+      <h3 class="block-title" style="margin-top: 2.5rem; margin-bottom: 1rem;">🌐 Hạ tầng kỹ thuật số & Phễu tự động chuyển đổi Lead</h3>
+      <div class="infra-grid">
+        <div class="infra-card">
+          <h4><span>📄</span> Landing Page chuẩn CRO</h4>
+          <p>Thiết kế trang đích chuyên nghiệp phối màu Chocolate & Soft Cream trưng bày trực quan bộ váy cưới thiết kế nẹp eo, ảnh chụp phim trường độc quyền và bảng giá trọn gói minh bạch kích thích lead đăng ký.</p>
+        </div>
+        <div class="infra-card">
+          <h4><span>🤖</span> Chatbot Automation 24/7</h4>
+          <p>Hệ thống kịch bản trả lời Messenger tự động đón tiếp dâu rể, khảo sát nhu cầu cơ bản (ngày cưới, ngân sách), tự động dán nhãn lead nóng/ấm để sales showroom Dallas chốt đơn kịp thời.</p>
+        </div>
+        <div class="infra-card">
+          <h4><span>🎯</span> Facebook Lead Ads</h4>
+          <p>Triển khai quảng cáo tin nhắn Messenger trúng tệp khách hàng tuổi 18-34, đã đính hôn hoặc đang quan tâm dịch vụ cưới tại Hải Phòng (An Dương, Hồng Bàng, Lê Chân).</p>
+        </div>
+      </div>
     </div>
 
-    <!-- PANEL 4: ROADMAP -->
+    <!-- PANEL 4: LỘ TRÌNH TRIỂN KHAI DỰ KIẾN -->
     <div id="tab-roadmap" class="tab-panel">
-      <h2 class="section-title">🛠️ Lộ Trình Hành Động - Đất Cảng Agency SẼ LÀM GÌ?</h2>
+      <h2 class="section-title">📅 Lộ Trình Triển Khai Dự Kiến (Chiến dịch 06 tháng)</h2>
       <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">
-        Chúng tôi triển khai chiến dịch Dallas Studio đồng bộ trên 3 giai đoạn thực thi khoa học. Tích chọn để theo dõi tiến độ:
+        Quy trình triển khai được chia làm 3 giai đoạn khoa học giúp Dallas Studio xây dựng hạ tầng vững chắc, bùng nổ lead nóng và tối ưu hoá doanh thu showroom. Nhấn vào từng công việc để đánh dấu hoàn thành:
       </p>
 
       <div class="roadmap-container">
         
-        <!-- GĐ 1 -->
+        <!-- Phase 1 -->
         <div class="phase-card">
           <div class="phase-header">
             <span class="phase-badge">GĐ 1</span>
-            <h3>XÂY DỰNG NỀN TẢNG</h3>
+            <h3>THIẾT LẬP NỀN TẢNG</h3>
             <p>Thời gian triển khai: Tháng 6</p>
           </div>
           <div class="phase-body">
             <ul class="checklist">
               <li class="checklist-item checked" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Tối ưu Fanpage & Logo Dallas chuẩn thương hiệu</span>
+                <span class="item-label">Chuẩn hóa nhận diện thương hiệu số của Dallas Studio</span>
               </li>
               <li class="checklist-item checked" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Thiết kế Landing Page CRO chuyên nghiệp độc quyền</span>
+                <span class="item-label">Thiết kế & Tối ưu 01 Landing Page chuẩn CRO</span>
               </li>
               <li class="checklist-item checked" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Cài đặt phễu Chatbot tự động thu thập thông tin lead</span>
+                <span class="item-label">Cài đặt phễu Chatbot Messenger phân loại lead tự động</span>
               </li>
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Lên Concept Visual cho bộ sưu tập váy mới nhất</span>
+                <span class="item-label">Lên concept visual cho BST váy cưới & hậu trường tiệm</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- GĐ 2 -->
+        <!-- Phase 2 -->
         <div class="phase-card">
           <div class="phase-header">
             <span class="phase-badge">GĐ 2</span>
@@ -1030,25 +1131,25 @@
             <ul class="checklist">
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Chạy Facebook Messenger Lead Ads nhắm HP</span>
+                <span class="item-label">Kích hoạt Facebook Messenger Lead Ads nhắm HP</span>
               </li>
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Viết bài viết copywriting "phá sợ" hàng tuần</span>
+                <span class="item-label">Đăng tải 3 video ngắn (Reels/TikTok)/tuần hậu trường tiệm</span>
               </li>
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Sản xuất Reels/TikTok hậu trường thử váy, chụp ảnh</span>
+                <span class="item-label">Viết bài copywriting 3 trụ cột (Thấu cảm/Lãng mạn/Chuyên môn)</span>
               </li>
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Tối ưu hóa chi phí CPL hàng ngày</span>
+                <span class="item-label">Đo lường & Tối ưu chi phí CPL tin nhắn hàng ngày</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- GĐ 3 -->
+        <!-- Phase 3 -->
         <div class="phase-card">
           <div class="phase-header">
             <span class="phase-badge">GĐ 3</span>
@@ -1059,19 +1160,19 @@
             <ul class="checklist">
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Chạy Remarketing tệp inbox/tương tác mùa cưới</span>
+                <span class="item-label">Triển khai quảng cáo Remarketing bám đuổi tệp khách inbox</span>
               </li>
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Tinh chỉnh kịch bản chốt đơn tại showroom Quán Toan</span>
+                <span class="item-label">Tối ưu kịch bản sales, mặc thử váy chốt đơn tại tiệm</span>
               </li>
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Đẩy mạnh Storytelling các cặp đôi thực tế đã chụp</span>
+                <span class="item-label">Đẩy mạnh Storytelling về các đám cưới thực tế của dâu rể</span>
               </li>
               <li class="checklist-item" onclick="toggleChecklist(this)">
                 <span class="checkbox-custom"></span>
-                <span class="item-label">Chuyển giao hạ tầng phễu & Báo cáo tổng kết ROI</span>
+                <span class="item-label">Báo cáo ROI tổng kết và bàn giao vĩnh viễn phễu hạ tầng</span>
               </li>
             </ul>
           </div>
@@ -1080,87 +1181,82 @@
       </div>
     </div>
 
-    <!-- PANEL 5: PRICING & KPI -->
-    <div id="tab-pricing" class="tab-panel">
-      <h2 class="section-title">💰 Báo Giá Ngân Sách Dự Kiến & Cam Kết KPIs</h2>
-      
-      <h3 class="block-title">🚀 Cam kết chỉ số KPIs đo lường từ Đất Cảng Agency</h3>
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-num">120 - 150</div>
-          <div class="kpi-title">Lead / Tháng</div>
-          <div class="kpi-desc">Khách inbox hỏi giá, đặt lịch tư vấn có nhu cầu thực sự tại Hải Phòng.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num">&gt; 15%</div>
-          <div class="kpi-title">Tăng trưởng Reels</div>
-          <div class="kpi-desc">Gia tăng tương tác tự nhiên dâu rể Gen Z mỗi tháng.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num">100%</div>
-          <div class="kpi-title">Minh bạch số liệu</div>
-          <div class="kpi-desc">Không phí ẩn, báo cáo trực quan gửi đến bạn theo chu kỳ tuần/tháng.</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num">Vĩnh viễn</div>
-          <div class="kpi-title">Tài sản số</div>
-          <div class="kpi-desc">Dallas sở hữu toàn quyền landing page, chatbot và file video gốc đã sản xuất.</div>
-        </div>
-      </div>
+    <!-- PANEL 5: DỰ TRÙ NGÂN SÁCH -->
+    <div id="tab-budget" class="tab-panel">
+      <h2 class="section-title">💰 Dự Trù Ngân Sách Thực Thi Minh Bạch</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">
+        Đất Cảng Agency cam kết báo giá trọn gói 100% minh bạch, tuyệt đối không phát sinh bất kỳ khoản phí ẩn nào ngoài hợp đồng:
+      </p>
 
-      <h3 class="block-title">💸 Báo giá chi tiết hạng mục thực thi chiến dịch</h3>
+      <h3 class="block-title">💸 1. Phí đầu tư hạ tầng & Vận hành chiến dịch hàng tháng</h3>
       <div class="table-container">
         <table>
           <thead>
             <tr>
               <th>STT</th>
-              <th>Hạng mục dịch vụ của Đất Cảng</th>
-              <th>Đầu việc chi tiết bàn giao</th>
-              <th>Chi phí đầu tư (VNĐ)</th>
+              <th>Hạng mục dịch vụ thực thi từ Đất Cảng</th>
+              <th>Đầu việc chi tiết bàn giao sản phẩm</th>
+              <th>Đơn giá đầu tư (VNĐ)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td style="font-weight: 600;">1</td>
               <td style="font-weight: 600;">Thiết lập hạ tầng phễu số (Một lần)</td>
-              <td>Thiết kế Landing PageCRO chuyên nghiệp, thiết lập chatbot dán lead hoạt động 24/7.</td>
-              <td>8.000.000 VNĐ</td>
+              <td>Setup fanpage, thiết kế Landing Page CRO chuyên nghiệp, cấu tạo chatbot tự động phân loại dâu rể.</td>
+              <td><strong>8.000.000 VNĐ</strong> (Thanh toán 1 lần)</td>
             </tr>
             <tr>
               <td style="font-weight: 600;">2</td>
               <td style="font-weight: 600;">Quản trị nội dung đa kênh (Hàng tháng)</td>
-              <td>Lập content plan 3 trụ cột, viết 12 bài viết copywriting chất lượng cao/tháng và thiết kế visual đi kèm.</td>
-              <td>6.000.000 VNĐ / tháng</td>
+              <td>Lên content plan 3 trụ cột thấu cảm, viết 12 bài copywriting/tháng, thiết kế hình ảnh visual chất lượng cao đi kèm.</td>
+              <td><strong>6.000.000 VNĐ</strong> / tháng</td>
             </tr>
             <tr>
               <td style="font-weight: 600;">3</td>
-              <td style="font-weight: 600;">Sản xuất video ngắn Reels/TikTok (Hàng tháng)</td>
-              <td>Quay dựng 12 video hậu trường thử váy, hậu trường chụp ảnh tại studio (Ekip xuống tiệm quay 2 lần/tháng).</td>
-              <td>8.000.000 VNĐ / tháng</td>
+              <td style="font-weight: 600;">Sản xuất Video ngắn Reels/TikTok (Hàng tháng)</td>
+              <td>Quay dựng 12 video ngắn/tháng về hậu trường thử váy, trang điểm, chụp phim trường (Ekip xuống showroom 2 lần/tháng).</td>
+              <td><strong>8.000.000 VNĐ</strong> / tháng</td>
             </tr>
             <tr>
               <td style="font-weight: 600;">4</td>
               <td style="font-weight: 600;">Tối ưu & Vận hành quảng cáo Ads (Hàng tháng)</td>
-              <td>Thiết lập, theo dõi và tối ưu chiến dịch Facebook Lead Ads hàng ngày.</td>
-              <td>4.000.000 VNĐ / tháng</td>
+              <td>Setup, tối ưu hóa chiến dịch Facebook Lead Ads hàng ngày mang lead chất lượng cao về.</td>
+              <td><strong>4.000.000 VNĐ</strong> / tháng</td>
             </tr>
             <tr style="background-color: rgba(90, 70, 71, 0.15);">
               <td></td>
               <td style="font-weight: 700; color: var(--accent-cream);">TỔNG CHI PHÍ VẬN HÀNH THỰC TẾ</td>
-              <td style="font-weight: 600;">Quản trị fanpage, quay video ngắn và tối ưu quảng cáo ads</td>
+              <td style="font-weight: 600;">Gồm Hạng mục 2 + 3 + 4 (Quản trị nội dung + Quay video ngắn + Quản lý quảng cáo)</td>
               <td style="font-weight: 700; color: var(--accent-cream); font-size: 1.1rem;">18.000.000 VNĐ / tháng</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">
-        *(Lưu ý: Ngân sách vận hành trên chưa bao gồm chi phí Ads chi trả trực tiếp cho Facebook. Đất Cảng đề xuất ngân sách Ads ban đầu từ 10M - 15M VNĐ/tháng để đạt hiệu quả chuyển đổi lead tốt nhất).*
-      </p>
+
+      <div class="grid-2" style="margin-top: 2rem;">
+        <div class="card card-highlight">
+          <h3 class="block-title">💳 2. Ngân sách chạy Ads đề xuất (Chi trả cho Facebook)</h3>
+          <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+            *   <strong>Mức đề xuất:</strong> Từ <strong>10.000.000 VNĐ - 15.000.000 VNĐ / tháng</strong>.
+            *   Mức ngân sách quảng cáo này được thanh toán trực tiếp cho Facebook. Đất Cảng Agency sẽ đóng vai trò tối ưu hóa thuật toán hàng ngày để đảm bảo mang lại hiệu quả cao nhất trên từng đồng chi phí của Dallas.
+          </p>
+        </div>
+        
+        <div class="card">
+          <h3 class="block-title">🎁 Cam kết từ Đất Cảng Agency</h3>
+          <ul class="profile-list">
+            <li><strong>Chất lượng Leads:</strong> <span>Nhận leads dâu rể thật tại Hải Phòng có nhu cầu kết hôn năm nay.</span></li>
+            <li><strong>Bàn giao tài sản:</strong> <span>Bàn giao 100% Landing Page và Chatbot vĩnh viễn thuộc sở hữu của Dallas.</span></li>
+            <li><strong>Đồng hành:</strong> <span>Đất Cảng không chỉ chạy ads; chúng tôi tư vấn quy trình sales showroom để tăng tỷ lệ chốt đơn.</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <!-- FOOTER -->
     <footer>
-      <p>© 2026 Đất Cảng Agency - Thực chiến tạo Lead, đồng hành bứt phá thương hiệu.</p>
+      <p>© 2026 Đất Cảng Agency - Thực chiến tạo Lead, khẳng định vị thế dẫn đầu Hải Phòng.</p>
     </footer>
 
   </div>
@@ -1205,9 +1301,9 @@
           datasets: [{
             data: [35, 40, 25],
             backgroundColor: [
-              '#a3928c', // Thấu cảm
+              '#c2a792', // Thấu cảm (Accent Gold)
               '#5a4647', // Lãng mạn (Dallas Brown)
-              '#c2a792'  // Chuyên nghiệp
+              '#806e6e'  // Chuyên nghiệp (Dallas Brown Light)
             ],
             borderColor: '#1e1e22',
             borderWidth: 2,
