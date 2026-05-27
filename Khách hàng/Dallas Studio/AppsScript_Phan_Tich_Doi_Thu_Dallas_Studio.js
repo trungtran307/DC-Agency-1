@@ -60,11 +60,11 @@ function createCompetitorAnalysisSheet() {
   // --- TIÊU ĐỀ CỘT - HEADERS (Dòng 4) ---
   var headers = [
     "Tiêu chí so sánh", 
-    "Calila Bridal (HP)", 
-    "Lê La Studio (HP)", 
-    "Hoàng Hollywood (HP)", 
-    "Là Em Studio (HP)", 
-    "DALLAS STUDIO (Định vị)"
+    '=HYPERLINK("https://www.facebook.com/CalilaWedding28TranNguyenHan/", "Calila Bridal (HP)")', 
+    '=HYPERLINK("https://www.facebook.com/search/pages/?q=Lê%20La%20Studio%20Hải%20Phòng", "Lê La Studio (HP)")', 
+    '=HYPERLINK("https://www.facebook.com/HoangHollywoodStudio/", "Hoàng Hollywood (HP)")', 
+    '=HYPERLINK("https://www.facebook.com/search/pages/?q=Là%20Em%20Studio%20Hải%20Phòng", "Là Em Studio (HP)")', 
+    '=HYPERLINK("https://www.facebook.com/profile.php?id=100088915753596", "DALLAS STUDIO (Định vị)")'
   ];
   var headerRange = sheet.getRange("A4:F4");
   headerRange.setValues([headers]);
