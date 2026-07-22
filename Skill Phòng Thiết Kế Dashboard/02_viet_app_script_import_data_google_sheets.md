@@ -74,6 +74,11 @@ Trang tính tạo ra phải tuân thủ các quy tắc thiết kế thẩm mỹ 
   - Hãy để Google Sheets tự động điều chỉnh chiều cao hàng (Auto Row Height) để hiển thị trọn vẹn toàn bộ đoạn văn. Việc giới hạn chiều cao dòng dữ liệu dài sẽ gây ra lỗi nghiêm trọng: chữ bị cắt cụt (mất chữ) khi hiển thị.
   - Chỉ được đặt chiều cao cố định cho các hàng tiêu đề Banner (`55px - 60px`), dòng trống tạo giãn cách (`12px - 15px`), và dòng Header cột (`30px - 35px`).
 - **Căn lề số liệu:** Số thứ tự, mã số, trạng thái căn giữa (`center`). Số tiền, tỷ lệ căn phải (`right`). Tất cả các cột văn bản/nội dung căn trái (`left`).
+- **Xử lý Đường dẫn (Hyperlink RichTextValue):** 
+  - BẮT BUỘC KHÔNG BAO GIỜ in ra các đường link (URL) dạng thô dài dòng chiếm diện tích trên trang tính.
+  - LUÔN LUÔN viết hàm phụ trợ (ví dụ `createRichTextWithLinks(text)`) để tìm kiếm các URL trong chuỗi văn bản bằng Regex và chuyển đổi chúng thành đối tượng `RichTextValue`.
+  - Chỉ gán các đường link này ẩn dưới những từ khóa ngắn gọn, lịch sự (ví dụ: "Website", "Fanpage", "Link") để người dùng có thể click trực tiếp mà bảng tính vẫn giữ được sự gọn gàng, đẳng cấp.
+  - Cú pháp chuẩn: Dùng `SpreadsheetApp.newRichTextValue().setText(text).setLinkUrl(start, end, url).build()` và gán bằng lệnh `cell.setRichTextValue(rtv)`.
 
 ---
 

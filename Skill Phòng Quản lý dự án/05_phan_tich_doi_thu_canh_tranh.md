@@ -27,3 +27,4 @@
 1. **Bảng so sánh đối thủ hiển thị trong chat:** 
    - Cột thông tin bao gồm: Đối thủ, Kênh chính, Chiến thuật nổi bật, Lỗ hổng dịch vụ, Chiến thuật tấn công của ta.
 2. **Lưu trữ cục bộ:** Lưu phân tích đối thủ thành file `Phan_tich_Doi_thu_[Ten_Khach_Hang].md` trong thư mục dự án của khách hàng.
+3. **Đồng bộ Brief:** Sau khi thu thập được đường link Website và Fanpage của các đối thủ, BẮT BUỘC phải mở lại file Brief (`Brief_[TenKhachHang].md` và file Apps Script Brief tương ứng) để cập nhật (lưu ngược lại) các đường link này vào mục "Top 3 đối thủ cạnh tranh trực tiếp".

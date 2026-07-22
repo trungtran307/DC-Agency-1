@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bản Đề Xuất Hợp Tác - Nhật Tiến Steel | Đất Cảng Agency</title>
+    <style>
+        :root {
+            --primary-navy: #0F2027;
+            --secondary-navy: #203A43;
+            --accent-orange: #F2994A;
+            --text-light: #F8F9FA;
+            --text-dark: #333333;
+            --bg-light: #F4F7F6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+        }
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(to bottom, var(--primary-navy), var(--secondary-navy));
+            color: var(--text-light);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar-header {
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-header h2 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .sidebar-header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #ccc;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-menu li {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 20px;
+            font-size: 14.5px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--accent-orange);
+            color: var(--primary-navy);
+            font-weight: bold;
+            padding-left: 25px;
+        }
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            width: calc(100% - 260px);
+            box-sizing: border-box;
+            min-height: 100vh;
+        }
+        .section-container {
+            display: none; /* Hide all sections by default */
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .section-container.active {
+            display: block; /* Show only active section */
+            animation: fadeInTab 0.5s ease-out forwards;
+        }
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1.section-title {
+            color: var(--primary-navy);
+            border-bottom: 3px solid var(--accent-orange);
+            display: inline-block;
+            padding-bottom: 8px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        p {
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .card {
+            background: var(--bg-light);
+            padding: 25px;
+            border-top: 4px solid var(--accent-orange);
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: var(--secondary-navy);
+            font-size: 18px;
+        }
+        /* Images */
+        .img-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .img-container {
+            text-align: center;
+        }
+        .img-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .img-container img:hover {
+            transform: scale(1.03);
+        }
+        .img-container p {
+            font-weight: bold;
+            color: var(--secondary-navy);
+            margin-top: 15px;
+        }
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 15px;
+            border: 1px solid #eee;
+            text-align: left;
+            line-height: 1.6;
+        }
+        th {
+            background-color: var(--secondary-navy);
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 15px;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .highlight {
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+        /* Intro Section */
+        .intro-wrapper {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .intro-title {
+            color: var(--primary-navy);
+            font-size: 40px;
+            text-transform: uppercase;
+            border-bottom: 5px solid var(--accent-orange);
+            display: inline-block;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        .intro-agency {
+            color: var(--secondary-navy);
+            font-size: 26px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .intro-pic {
+            font-size: 20px;
+            color: #555;
+            background: var(--bg-light);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            border: 1px solid #ddd;
+        }
+        /* Lightbox Slider */
+        .lightbox-overlay {
+            display: none; position: fixed; z-index: 9999;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center;
+        }
+        .lightbox-overlay.active { display: flex; }
+        .lightbox-img {
+            max-width: 90%; max-height: 90vh; border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8); user-select: none; transition: transform 0.3s;
+        }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            font-size: 40px; color: white; cursor: pointer;
+            background: rgba(255,255,255,0.1); border-radius: 50%;
+            width: 60px; height: 60px; display: flex;
+            justify-content: center; align-items: center;
+            transition: 0.3s; user-select: none;
+        }
+        .lightbox-nav:hover { background: var(--accent-orange); color: var(--primary-navy); }
+        .lightbox-prev { left: 30px; }
+        .lightbox-next { right: 30px; }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 30px;
+            font-size: 40px; color: white; cursor: pointer; transition: 0.3s; user-select: none;
+        }
+        .lightbox-close:hover { color: var(--accent-orange); }
+        .lightbox-caption {
+            position: absolute; bottom: 30px; color: white; font-size: 18px;
+            background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 30px;
+        }
+        .slide-trigger { cursor: pointer; }
+
+        /* Tree Diagram */
+        .tree {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 20px;
+            overflow-x: auto;
+        }
+        .tree ul {
+            padding-top: 20px; position: relative;
+            display: flex; justify-content: center;
+            margin: 0; padding-left: 0;
+        }
+        .tree li {
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+        }
+        .tree li::before, .tree li::after{
+            content: '';
+            position: absolute; top: 0; right: 50%;
+            border-top: 2px solid #ccc;
+            width: 50%; height: 20px;
+        }
+        .tree li::after{
+            right: auto; left: 50%;
+            border-left: 2px solid #ccc;
+        }
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+        .tree li:only-child{ padding-top: 0;}
+        .tree li:first-child::before, .tree li:last-child::after{
+            border: 0 none;
+        }
+        .tree li:first-child::after{
+            border-radius: 5px 0 0 0;
+        }
+        .tree li:last-child::before{
+            border-right: 2px solid #ccc;
+            border-radius: 0 5px 0 0;
+        }
+        .tree ul ul::before{
+            content: '';
+            position: absolute; top: 0; left: 50%;
+            border-left: 2px solid #ccc;
+            width: 0; height: 20px;
+        }
+        .tree li a {
+            border: 2px solid #eee;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #fff;
+            background: var(--primary-navy);
+            font-size: 14px;
+            display: inline-block;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .tree li a span {
+            display: block;
+            font-size: 12px;
+            color: #ff9900;
+            margin-top: 5px;
+            font-weight: normal;
+        }
+        .tree li a.orange { background: var(--accent-orange); color: #fff; border: 2px solid var(--accent-orange); }
+        .tree li a.orange span { color: var(--primary-navy); font-weight: bold; }
+        .tree li a.node-content { background: #28a745; color: #fff; border: 2px solid #28a745; }
+        .tree li a.node-content span { color: #d4edda; font-weight: bold; }
+        .tree li a.node-media { background: #17a2b8; color: #fff; border: 2px solid #17a2b8; }
+        .tree li a.node-media span { color: #d1ecf1; font-weight: bold; }
+        .tree li a.light { background: #fff; color: var(--primary-navy); border: 2px solid var(--accent-orange); }
+        .tree li a.light span { color: #666; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>NHẬT TIẾN STEEL</h2>
+            <p>Marketing Proposal 2026</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#intro" class="nav-link active">0. Lời Mở Đầu</a></li>
+            <li><a href="#brief" class="nav-link">1. Client Brief</a></li>
+            <li><a href="#vas" class="nav-link">2. Phân Tích VAS</a></li>
+            <li><a href="#competitor" class="nav-link">3. Phân Tích Đối Thủ</a></li>
+            <li><a href="#insight" class="nav-link">4. Customer Insight</a></li>
+            <li><a href="#pillars" class="nav-link">5. Content Pillars</a></li>
+            <li><a href="#logo" class="nav-link">6. Logo Briefing</a></li>
+            <li><a href="#logodrafts" class="nav-link">7. Mẫu Ý Tưởng Logo</a></li>
+            <li><a href="#master" class="nav-link">8. Master Proposal</a></li>
+            <li><a href="#action" class="nav-link">9. Action Plan 3 Tháng</a></li>
+            <li><a href="#team" class="nav-link">10. Dự Kiến Nhân Sự Triển Khai</a></li>
+            <li><a href="#budget" class="nav-link">11. Ngân Sách Dự Kiến</a></li>
+            <li><a href="#reference" class="nav-link">12. Tài Liệu Tham Khảo</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- Section 0: Lời Mở Đầu -->
+        <div id="intro" class="section-container active">
+            <div class="intro-wrapper">
+                <h1 class="intro-title">Đề Xuất Marketing<br>Thép Nhật Tiến</h1>
+                <div class="intro-agency">Đơn vị thực hiện: Đất Cảng Agency</div>
+                <div class="intro-pic">Người phụ trách: <strong>Duy Linh</strong></div>
+            </div>
+        </div>
+
+        <!-- Section 1: Brief -->
+        <div id="brief" class="section-container">
+            <h1 class="section-title">1. Client Briefing Toàn Diện</h1>
+            <p>Hồ sơ thông tin thương hiệu chi tiết từ phía khách hàng (Nhật Tiến Steel) làm cơ sở hoạch định chiến lược.</p>
+            
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Thông Tin Chung</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="card" style="border-top: 3px solid var(--primary-navy);">
+                    <p style="margin-bottom: 8px;"><strong>Tên Doanh Nghiệp:</strong> Nhật Tiến Steel</p>
+                    <p style="margin-bottom: 8px;"><strong>Ngành Hàng:</strong> Phân phối Vật liệu xây dựng (Thép VAS...)</p>
+                    <p style="margin-bottom: 0;"><strong>Website:</strong> <a href="https://thepnhattien.vn/" target="_blank" style="color: var(--accent-orange);">thepnhattien.vn</a></p>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--primary-navy);">
+                    <p style="margin-bottom: 8px;"><strong>Người Đại Diện:</strong> Mr. Trọng</p>
+                    <p style="margin-bottom: 8px;"><strong>Chức Vụ:</strong> Đại diện Thương hiệu</p>
+                    <p style="margin-bottom: 0;"><strong>Điện Thoại:</strong> 0828.655.598</p>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. 5 Trụ Cột Chiến Dịch</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3 style="color: var(--accent-orange);">1. Mục tiêu (Objectives)</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Tạo Lead/Inbox:</strong> Tăng doanh số bán hàng trực tiếp.</li>
+                        <li style="margin-bottom: 10px;"><strong>Brand Awareness:</strong> Định vị thương hiệu cao cấp tại địa phương.</li>
+                        <li><strong>KPI:</strong> Mở rộng thương hiệu, giáo dục người dân sử dụng thép VAS.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-orange);">2. Sản phẩm & USP</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Cốt lõi:</strong> NPP Cấp 1 các dòng thép VLXD, trọng tâm đẩy mạnh VAS.</li>
+                        <li style="margin-bottom: 10px;"><strong>Lợi thế (USP):</strong> Chứng chỉ xanh, nguồn hàng trực tiếp nhà máy Nam Cầu Kiền.</li>
+                        <li><strong>Bảo chứng:</strong> Cấp cho Cầu Hoàng Văn Thụ, Trung tâm Hành chính Hải Phòng...</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-orange);">3. Chân dung Khách hàng</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Phân khúc:</strong> B2B (Nhà thầu lớn nhỏ) & B2C (Người dân xây nhà).</li>
+                        <li style="margin-bottom: 10px;"><strong>Khu vực:</strong> Hải Phòng, Quảng Ninh, Thái Bình, Hải Dương.</li>
+                        <li><strong>Mong muốn:</strong> Vật liệu uy tín, minh bạch, có CO/CQ rõ ràng.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-orange);">4. Đối thủ cạnh tranh</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Top Đối thủ:</strong> Hòa Phát, Việt Đức, Việt Nhật.</li>
+                        <li><strong>Định vị khác biệt:</strong> Không đối đầu vĩ mô. Khẳng định NPP cấp 1 uy tín nhất khu vực gắn với công trình biểu tượng.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-orange);">5. Ngân sách & Ràng buộc</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Thời gian:</strong> Triển khai từ tháng 6, hướng tới dài hạn.</li>
+                        <li style="margin-bottom: 10px;"><strong>Kênh ưu tiên:</strong> Facebook Fanpage.</li>
+                        <li><strong>Ràng buộc:</strong> Tập trung mạnh đẩy thương hiệu thép VAS tới tệp B2C.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">III. Yêu Cầu Sáng Tạo (Creative Direction)</h2>
+            <table>
+                <tr>
+                    <th width="30%">Hạng mục</th>
+                    <th>Chi tiết yêu cầu</th>
+                </tr>
+                <tr>
+                    <td><strong>Tone of Voice</strong></td>
+                    <td>Chuyên nghiệp, đáng tin cậy nhưng vẫn <strong>Chân thực, Đời thường</strong> (Phù hợp dân xây dựng).</td>
+                </tr>
+                <tr>
+                    <td><strong>Brand Colors</strong></td>
+                    <td><span style="color: var(--primary-navy); font-weight: bold; display: inline-flex; align-items: center;">Xanh Navy <span style="display:inline-block; width:16px; height:16px; background-color: var(--primary-navy); margin-left:5px; border-radius:3px; border:1px solid #ccc;"></span></span> và <span style="color: var(--accent-orange); font-weight: bold; display: inline-flex; align-items: center;">Cam <span style="display:inline-block; width:16px; height:16px; background-color: var(--accent-orange); margin-left:5px; border-radius:3px; border:1px solid #ccc;"></span></span> (Theo nhận diện logo mới).</td>
+                </tr>
+                <tr>
+                    <td><strong>Yêu cầu Logo</strong></td>
+                    <td>Sử dụng biểu tượng <strong>4 cột thép kết hợp hoa sen</strong>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Brand Don'ts (Cấm kỵ)</strong></td>
+                    <td>Tuyệt đối không sử dụng hình ảnh công trình thi công kém chất lượng, lụp xụp, mất an toàn. Hình ảnh dự án cần 100% chuyên nghiệp.</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 2: Phân Tích VAS -->
+        <div id="vas" class="section-container">
+            <h1 class="section-title">2. Phân Tích Nhà Máy Thép VAS</h1>
+            <p>Hiểu rõ "người khổng lồ" mà Nhật Tiến đang đứng trên vai để mượn lực truyền thông và tạo bảo chứng uy tín.</p>
+            
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Tổng Quan Về VAS Group</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">1. Thông Tin Cơ Bản</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Tập đoàn:</strong> VAS Group (Thành lập năm 1997)</li>
+                        <li style="margin-bottom: 10px;"><strong>Khẩu hiệu:</strong> "Vững vàng Tâm Thép"</li>
+                        <li><strong>Website:</strong> <a href="https://vasgroup.vn" target="_blank" style="color: var(--accent-orange);">vasgroup.vn</a></li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">2. Tầm Nhìn & Triết Lý</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Tầm nhìn:</strong> Phát triển bền vững, công nghiệp nặng thân thiện môi trường.</li>
+                        <li><strong>Triết lý:</strong> Đề cao chữ TÍN, minh bạch cam kết, tạo giá trị thật.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. Quy Mô & Năng Lực Sản Xuất</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3 style="color: var(--accent-orange);">1. Công Suất Tổng</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Phôi thép:</strong> 4.850.000 tấn/năm.</li>
+                        <li style="margin-bottom: 10px;"><strong>Thép xây dựng:</strong> 3.000.000 tấn/năm.</li>
+                        <li><strong>Hệ thống:</strong> Hơn 6.000 nhân sự & Cảng biển Quốc tế riêng.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--accent-orange);">2. Hệ Thống Nhà Máy</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>Nghi Sơn (Thanh Hóa):</strong> Tổ hợp sản xuất lớn nhất.</li>
+                        <li style="color: var(--accent-orange); font-weight: bold; margin-bottom: 10px;">👉 Hải Phòng (Nam Cầu Kiền): Nguồn cung cấp trực tiếp 100% cho Nhật Tiến Steel.</li>
+                        <li><strong>Miền Trung & Nam:</strong> Đà Nẵng, Bình Dương, TP.HCM.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">III. Bảo Chứng Chất Lượng & Công Trình</h2>
+            <table>
+                <tr>
+                    <th width="30%">Phân Loại</th>
+                    <th>Dự Án Tiêu Biểu Bằng Thép VAS</th>
+                </tr>
+                <tr>
+                    <td><strong>Giao Thông & Hạ Tầng</strong></td>
+                    <td>Cao tốc Bắc Nam, Cầu Dây Văng Sông Hiếu, <span style="color: var(--accent-orange); font-weight: bold;">Cầu Hoàng Văn Thụ (Hải Phòng)</span>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Công Trình Công Cộng</strong></td>
+                    <td>KDL Bà Nà Hills, TTTM Nguyễn Kim, <span style="color: var(--accent-orange); font-weight: bold;">Trung tâm Hành chính Hải Phòng</span>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Căn Hộ & Khách Sạn</strong></td>
+                    <td>Asiana Đà Nẵng, Aqua City, Lacasa Quận 7, Marvella Nha Trang.</td>
+                </tr>
+            </table>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">IV. Định Hướng Content Cho Nhật Tiến</h2>
+            <div class="card" style="background-color: var(--secondary-navy); color: white; border-top: 4px solid var(--accent-orange);">
+                <h3 style="color: var(--accent-orange); margin-top: 0;">Góc Nhìn Truyền Thông Chốt Sales</h3>
+                <p style="font-size: 18px; font-style: italic; margin-bottom: 15px;">"Chúng tôi không sản xuất thép, chúng tôi là đường ống dẫn thép VAS chuẩn xịn nhất, nhanh nhất từ nhà máy Nam Cầu Kiền đến tận móng công trình của bạn."</p>
+                <ul style="padding-left: 20px;">
+                    <li style="margin-bottom: 10px;"><strong>Mượn Uy Tín:</strong> Dùng các đại dự án của VAS làm "bảo chứng vĩ mô" kết hợp với các công trình thực tế của Nhật Tiến làm "bảo chứng vi mô".</li>
+                    <li><strong>Mượn Hệ Sinh Thái:</strong> Nhấn mạnh việc lấy hàng trực tiếp từ Thép VAS Hải Phòng (Nam Cầu Kiền) giúp tối ưu chi phí, giá rẻ hơn và 100% hàng chính hãng.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 3: Phân Tích Đối Thủ -->
+        <div id="competitor" class="section-container">
+            <h1 class="section-title">3. Phân Tích Đối Thủ Cạnh Tranh</h1>
+            <p>Bóc tách 3 ông lớn trên thị trường để tìm ra "Kẽ hở chiến lược" cho Nhật Tiến Steel.</p>
+            
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <!-- Hòa Phát -->
+                <div class="card" style="border-top: 4px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy); border-bottom: 1px solid #eee; padding-bottom: 10px;">1. Thép Hòa Phát <br><span style="font-size: 14px; font-weight: normal; color: #666;">(Kẻ khổng lồ số 1 thị trường)</span></h3>
+                    <p style="margin-bottom: 10px;"><strong>Định vị:</strong> Quy mô khổng lồ, lò cao khép kín.</p>
+                    <p style="margin-bottom: 10px;"><strong>Thông điệp:</strong> Uy tín quốc dân, siêu dự án quốc gia.</p>
+                    <p style="margin-bottom: 10px;"><strong>Nổi bật Digital:</strong> Website cực kỳ chuyên nghiệp (có chuyên mục "Dấu hiệu nhận biết"), Fanpage tương tác khủng.</p>
+                    <div style="background-color: rgba(242, 153, 74, 0.1); padding: 15px; border-left: 3px solid var(--accent-orange); margin-top: 20px; border-radius: 4px;">
+                        <strong style="color: var(--accent-orange);">🎯 Cơ Hội Cho Nhật Tiến:</strong><br>
+                        <span style="font-size: 15px;">Hòa Phát giao tiếp ở tầm vĩ mô. Nhật Tiến hãy đánh vào sự <strong>"Thấu hiểu địa phương" (Local King)</strong>, bảo chứng uy tín cấp tỉnh và dịch vụ linh hoạt cho thầu nhỏ.</span>
+                    </div>
+                </div>
+
+                <!-- Việt Nhật -->
+                <div class="card" style="border-top: 4px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy); border-bottom: 1px solid #eee; padding-bottom: 10px;">2. Thép Việt Nhật (VJS) <br><span style="font-size: 14px; font-weight: normal; color: #666;">(Định vị Cao cấp & Công nghệ)</span></h3>
+                    <p style="margin-bottom: 10px;"><strong>Định vị:</strong> Thép cao cấp, công nghệ Danieli - Italia.</p>
+                    <p style="margin-bottom: 10px;"><strong>Thông điệp:</strong> Sự đẳng cấp, tiêu chuẩn quốc tế.</p>
+                    <p style="margin-bottom: 10px;"><strong>Nổi bật Digital:</strong> Tập trung khoe dự án hạng sang (Grand Marina, Vinhomes), Profile công ty đa ngôn ngữ.</p>
+                    <div style="background-color: rgba(242, 153, 74, 0.1); padding: 15px; border-left: 3px solid var(--accent-orange); margin-top: 20px; border-radius: 4px;">
+                        <strong style="color: var(--accent-orange);">🎯 Cơ Hội Cho Nhật Tiến:</strong><br>
+                        <span style="font-size: 15px;">VJS bỏ qua phân khúc bình dân. Nhật Tiến mang lại <strong>"Giá trị thực tế cho nhà dân"</strong> - Thép chuẩn quốc gia nhưng giá cả phù hợp, không xa hoa màu mè.</span>
+                    </div>
+                </div>
+
+                <!-- Việt Đức -->
+                <div class="card" style="border-top: 4px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy); border-bottom: 1px solid #eee; padding-bottom: 10px;">3. Thép Việt Đức <br><span style="font-size: 14px; font-weight: normal; color: #666;">(Phủ sóng Ống thép & Công trình)</span></h3>
+                    <p style="margin-bottom: 10px;"><strong>Định vị:</strong> Tập đoàn đa năng (có cả Bất động sản).</p>
+                    <p style="margin-bottom: 10px;"><strong>Thông điệp:</strong> SP chất lượng cho các công trình tiêu biểu.</p>
+                    <p style="margin-bottom: 10px;"><strong>Nổi bật Digital:</strong> Chia Hotline tư vấn rất rõ ràng (Ống thép riêng, Thép xây dựng riêng) để tối ưu phễu KH.</p>
+                    <div style="background-color: rgba(242, 153, 74, 0.1); padding: 15px; border-left: 3px solid var(--accent-orange); margin-top: 20px; border-radius: 4px;">
+                        <strong style="color: var(--accent-orange);">🎯 Cơ Hội Cho Nhật Tiến:</strong><br>
+                        <span style="font-size: 15px;">Việt Đức phân tán nguồn lực. Nhật Tiến sẽ <strong>chuyên môn hóa 100% vào Thép Xây Dựng</strong>, tạo cảm giác chuyên gia tập trung nhất.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy -->
+            <div class="card" style="background-color: var(--secondary-navy); color: white; border-top: 4px solid var(--accent-orange); margin-top: 40px;">
+                <h3 style="color: var(--accent-orange); margin-top: 0; font-size: 20px;">💡 Tổng Kết: Chiến Lược Từ Việc Bắt Bài Đối Thủ</h3>
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li style="margin-bottom: 10px;"><strong>Định vị khác biệt:</strong> Trở thành "Vua Địa Phương" (Local King). Khẩu hiệu: <i>"Thép chuẩn Quốc gia - Dựng xây quê hương"</i>.</li>
+                    <li style="margin-bottom: 10px;"><strong>Chiến thuật Nội dung:</strong> Học Hòa Phát làm series "Dấu hiệu nhận biết thép" bằng Video ngắn. Tập trung Review công trình nhà dân để tạo sự gần gũi.</li>
+                    <li><strong>Tối ưu Phễu liên hệ:</strong> Học Việt Đức, thiết lập luồng Hotline và thông điệp tách biệt cho 2 tệp B2C (Người mua lẻ) và B2B (Nhà thầu sỉ).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 4: Customer Insight -->
+        <div id="insight" class="section-container">
+            <h1 class="section-title">4. Customer Insight & Nỗi Đau</h1>
+            <p>Bóc tách tâm lý khách hàng để đưa ra thông điệp "trúng đích", đánh đúng tử huyệt cảm xúc.</p>
+            
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Chân Dung Khách Hàng</h2>
+            <div class="card-grid">
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">1. Nhóm B2C (Gia Chủ / Ra quyết định)</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 8px;"><strong>Độ tuổi:</strong> 35 - 55 tuổi (Thường cất nhà lần đầu/lần hai).</li>
+                        <li style="margin-bottom: 8px;"><strong>Tâm lý:</strong> Cực kỳ cẩn thận với kết cấu móng/cột. Không rành kỹ thuật, thường nghe thợ.</li>
+                        <li><strong>Hành vi:</strong> Hay chọn hãng theo "số đông", tra cứu cách nhận biết thật/giả.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">2. Nhóm B2B (Nhà Thầu / Thợ Xây)</h3>
+                    <ul style="padding-left: 20px;">
+                        <li style="margin-bottom: 8px;"><strong>Độ tuổi:</strong> 30 - 50 tuổi.</li>
+                        <li style="margin-bottom: 8px;"><strong>Tâm lý:</strong> Rành kỹ thuật, chịu áp lực tiến độ. Uy tín gắn liền với độ bền công trình.</li>
+                        <li><strong>Hành vi:</strong> Đòi hỏi chiết khấu tốt, giao hỏa tốc (có xe cẩu) và giấy tờ CO/CQ.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. Nỗi Đau (Pain Points)</h2>
+            <div class="card-grid">
+                <div class="card" style="border-left: 4px solid #E74C3C; border-top: none;">
+                    <h3 style="color: #E74C3C;">Nỗi Đau B2C (Chủ nhà)</h3>
+                    <p style="margin-bottom: 10px;">• <strong>Sợ thép âm:</strong> Sợ bị đại lý/thầu "trộn" thép thiếu ly, thép non vào móng nhà.</p>
+                    <p>• <strong>Sợ rỉ sét:</strong> Sợ thép để ngoài trời lâu ngày trước khi đổ bê tông bị hư hại.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid #E74C3C; border-top: none;">
+                    <h3 style="color: #E74C3C;">Nỗi Đau B2B (Nhà thầu)</h3>
+                    <p style="margin-bottom: 10px;">• <strong>Sợ trễ tiến độ:</strong> Đại lý giao chậm làm 10 người thợ phải ngồi chơi xơi nước.</p>
+                    <p>• <strong>Sợ bão giá:</strong> Ký hợp đồng trọn gói xong giá thép vọt lên làm thầu chịu lỗ.</p>
+                </div>
+            </div>
+
+            <div class="card" style="background-color: var(--primary-navy); color: white; margin-top: 30px; text-align: center; border-top: none; padding: 40px 30px;">
+                <h3 style="color: var(--accent-orange); font-size: 22px; margin-top: 0; text-transform: uppercase;">💡 Sự Thật Ngầm Hiểu (Insight)</h3>
+                <p style="font-size: 18px; font-style: italic; line-height: 1.8; color: #E0E0E0; margin-bottom: 0;">"Thép Hòa Phát hay Việt Nhật nổi tiếng thật đấy, nhưng mua ở đại lý thì ai đảm bảo 100% chính hãng? Tôi không cần một thương hiệu vĩ mô quá xa xôi. Tôi cần một nhà phân phối uy tín <strong>ngay tại địa phương</strong>, có đủ giấy tờ đỏ chứng minh, và bảo chứng bằng chính những <strong>công trình lớn ngay tại quê hương tôi</strong>."</p>
+            </div>
+        </div>
+
+        <!-- Section 5: Content Pillars -->
+        <div id="pillars" class="section-container">
+            <h1 class="section-title">5. Tuyến Nội Dung (Content Pillars)</h1>
+            <p>Dựa trên định vị <strong>"Local King"</strong> và thông điệp cốt lõi: <strong style="color: var(--accent-orange);">"Thép chuẩn Quốc gia - Bảo chứng cho ngôi nhà của bạn."</strong></p>
+            
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                
+                <!-- Pillar 1 -->
+                <div class="card" style="border-top: 5px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy); font-size: 20px; text-transform: uppercase;">I. Uy Tín Bảo Chứng (40%)</h3>
+                    <p><strong>Mục tiêu:</strong> Đập tan nỗi lo thép giả/thiếu ly của chủ nhà. Xây dựng niềm tin vững chắc.</p>
+                    <table style="margin-top: 15px;">
+                        <tr>
+                            <th width="30%">Góc độ khai thác (Angle)</th>
+                            <th>Định hướng & Headline mẫu</th>
+                        </tr>
+                        <tr>
+                            <td><strong>1. Công trình biểu tượng</strong></td>
+                            <td>Kể chuyện hậu trường cung cấp thép cho Trung tâm hành chính Hải Phòng, Cầu Hoàng Văn Thụ.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Loại thép nào đủ tiêu chuẩn 'gánh' Trung tâm hành chính Hải Phòng? - Câu trả lời nằm dưới móng nhà bạn."</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Minh bạch Chứng chỉ</strong></td>
+                            <td>Video chuyên gia hướng dẫn đọc CO/CQ, dấu hiệu dập nổi logo VAS trên cây thép.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "3 phút kiểm tra thép móng cùng chuyên gia - Không bao giờ sợ mua nhầm thép thiếu ly."</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Lời thề người làm nghề</strong></td>
+                            <td>Cam kết chất lượng 100% từ Chủ doanh nghiệp. Chịu trách nhiệm cho mọi công trình.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Nhật Tiến không bán thép, chúng tôi bán sự kê cao gối ngủ cho chủ nhà."</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="card" style="border-top: 5px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy); font-size: 20px; text-transform: uppercase;">II. Thấu Hiểu & Đồng Hành (35%)</h3>
+                    <p><strong>Mục tiêu:</strong> Tạo sự gần gũi "thực chiến", chứng minh là người anh em am hiểu thổ nhưỡng địa phương.</p>
+                    <table style="margin-top: 15px;">
+                        <tr>
+                            <th width="30%">Góc độ khai thác (Angle)</th>
+                            <th>Định hướng & Headline mẫu</th>
+                        </tr>
+                        <tr>
+                            <td><strong>1. Nhật ký công trường</strong></td>
+                            <td>Hình ảnh xe cẩu len lỏi ngõ hẻm mờ sáng, các mẻ đổ móng nhà dân thực tế.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Ngõ nhỏ 2m phố Cầu Đất? Xe cẩu Nhật Tiến vẫn hạ thép an toàn tận chân công trình."</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Tư vấn thổ nhưỡng</strong></td>
+                            <td>Khuyên dùng thép chuẩn, cách xử lý móng vùng nhiễm mặn/gần biển Hải Phòng.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Xây nhà gần biển Đồ Sơn: Xử lý thép móng thế nào để 50 năm không rỉ sét?"</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Chất Đất Cảng</strong></td>
+                            <td>Lồng ghép văn hóa: Làm thật ăn thật, ăn sóng nói gió nhưng uy tín là vàng.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Cách người Hải Phòng chọn thép: Không nghe quảng cáo, chỉ nhìn chất lượng thực tế!"</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="card" style="border-top: 5px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy); font-size: 20px; text-transform: uppercase;">III. Tốc Độ & Năng Lực (25%)</h3>
+                    <p><strong>Mục tiêu:</strong> Thu hút và giữ chân B2B (Nhà thầu) bằng năng lực cốt lõi: Nhanh - Đủ - Rẻ.</p>
+                    <table style="margin-top: 15px;">
+                        <tr>
+                            <th width="30%">Góc độ khai thác (Angle)</th>
+                            <th>Định hướng & Headline mẫu</th>
+                        </tr>
+                        <tr>
+                            <td><strong>1. Logistic thần tốc</strong></td>
+                            <td>Phô diễn dàn xe cẩu, kho bãi. Cam kết giao hỏa tốc không để thợ chờ.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Thợ đổ móng gọi, Nhật Tiến có mặt sau 2 giờ - Cam kết không trễ 1 phút tiến độ."</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Cam kết bình ổn giá</strong></td>
+                            <td>Nhập trực tiếp từ VAS Nam Cầu Kiền giúp thầu chốt giá an toàn, không lo bão giá.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Bão giá thép không làm khó được anh em thầu ruột của Nhật Tiến."</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Đặc quyền B2B</strong></td>
+                            <td>Tri ân chủ thầu, chiết khấu nội bộ, xây dựng cộng đồng đối tác bền vững.<br>
+                            <span style="color: var(--accent-orange); font-style: italic; font-weight: bold;">👉 "Đồng hành cùng bác thầu Trần Văn A: 10 năm gắn bó, 100 công trình bền vững."</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Section 6: Logo Brief -->
+        <div id="logo" class="section-container">
+            <h1 class="section-title">6. Bản Định Hướng Thiết Kế Logo (Logo Brief)</h1>
+            <p>Phân tích đề bài và hướng tiếp cận thiết kế từ Đất Cảng Agency.</p>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Tổng Quan & Yêu Cầu Từ Client</h2>
+            <div class="card-grid">
+                <div class="card" style="border-top: 3px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy);">1. Thông tin nền tảng</h3>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Tên thương hiệu:</strong> Nhật Tiến Steel</li>
+                        <li><strong>Ngành nghề:</strong> Phân phối thép xây dựng (VAS, Hòa Phát...)</li>
+                        <li><strong>Định vị cốt lõi:</strong> "Local King" tại Hải Phòng - Chuyên gia địa phương minh bạch, tốc độ và uy tín.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">2. "Đề bài" của Client</h3>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Cảm giác mang lại:</strong> Thể hiện sức mạnh công nghiệp nặng, cứng cáp, nam tính và an tâm tuyệt đối.</li>
+                        <li><strong>Giới hạn thiết kế:</strong> KHÔNG dùng mô-típ cũ như mái nhà, bánh răng cưa rập khuôn.</li>
+                        <li><strong>Yêu cầu đặc biệt:</strong> Client muốn có hình ảnh "Đóa hoa sen" nhưng tuyệt đối KHÔNG mềm mại, sến súa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. Giải Pháp Từ Đất Cảng Agency</h2>
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                <div class="card" style="border-left: 5px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy);">1. Phân tích bài toán mâu thuẫn</h3>
+                    <p>"Hoa sen" vốn dĩ mang tính nữ, mềm mại và uyển chuyển. Ngược lại, "Ngành thép" đòi hỏi sự thô ráp, góc cạnh và vĩ mô.<br>👉 <strong>Nhiệm vụ đặt ra:</strong> Phải "Cơ khí hóa" (Mechanicalize) một hình tượng hữu cơ.</p>
+                </div>
+                <div class="card" style="border-left: 5px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">2. Concept Chủ Đạo: HOA SEN THÉP (The Mechanical Lotus)</h3>
+                    <p><strong>Ý tưởng cốt lõi:</strong> Sử dụng cấu trúc <strong>"Dầm thép chữ H / Cột thép xây dựng"</strong> kết hợp lại với nhau theo quy tắc đối xứng để tạo ảo giác quang học (Negative Space) hình đóa sen đang nở.</p>
+                    <p><strong>Tại sao chọn concept này?</strong> Cột thép đại diện cho tính cốt lõi của sản phẩm, móng nhà vững chắc. Hoa sen đại diện cho sự vươn lên. Sự kết hợp này mang lại 1 Logo vừa thỏa mãn sự cứng cáp B2B, vừa có chiều sâu ý nghĩa văn hóa.</p>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">III. Phân Tích Hình Khối & Màu Sắc</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3 style="color: var(--primary-navy);">1. Hình Khối (Shape & Structure)</h3>
+                    <p><strong>Cấu trúc:</strong> 4 cột sắt/dầm thép thẳng đứng vươn lên.</p>
+                    <p><strong>Kỹ thuật:</strong> Khoảng trống (Negative Space) giữa các cột thép tình cờ tạo ra đường nét của một búp sen. Các cột được vát chéo góc ở đỉnh dứt khoát.</p>
+                    <p><strong>Thị giác:</strong> Cực kỳ tối giản, kiến trúc vĩ mô, nhìn xa giống như 4 tòa tháp chọc trời mọc lên từ một nền móng vững chắc.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--primary-navy);">2. Màu Sắc (Brand Colors)</h3>
+                    <p><span style="display:inline-block; width:15px; height:15px; background:#1C355E; border-radius:3px; margin-right:5px; vertical-align:middle;"></span><strong>Xanh Navy:</strong> Màu chủ đạo. Thể hiện sự chuyên nghiệp, độ bền vững và uy tín (Trust).</p>
+                    <p><span style="display:inline-block; width:15px; height:15px; background:#F37021; border-radius:3px; margin-right:5px; vertical-align:middle;"></span><strong>Cam Sáng:</strong> Màu điểm xuyết. Tượng trưng cho lò nung luyện kim, sức sống và tốc độ giao hàng.</p>
+                </div>
+            </div>
+
+            <div class="card" style="background-color: #f8f9fa; margin-top: 30px; text-align: center; border: 1px dashed var(--primary-navy);">
+                <h3 style="color: var(--primary-navy); margin-top: 0;">🛠 Định Hướng Ứng Dụng Thực Tế</h3>
+                <p style="margin-bottom: 0;">Với nét thẳng và mảng khối đậm, logo dễ dàng được <strong>khắc laser/dập nổi</strong> lên thân thép. Màu Xanh/Cam bắt sáng tốt trên <strong>biển hiệu, bạt xe cẩu</strong>. Thêu nổi trên <strong>áo bảo hộ/nón bảo hộ</strong> cực kỳ sắc nét và ra "chất" dân kỹ thuật.</p>
+            </div>
+        </div>
+
+        <!-- Section 7: Mẫu Ý Tưởng Logo -->
+        <div id="logodrafts" class="section-container">
+            <h1 class="section-title">7. Mẫu Ý Tưởng Logo</h1>
+            
+            <div class="img-grid">
+                <div class="img-container slide-trigger" data-index="0">
+                    <img src="../Option Logo/Option Logo hoàn chỉnh/Option 3.png" alt="Option 3">
+                    <p>Option 3: Logo Hoa Sen Lục Giác Khối (Light)</p>
+                </div>
+                <div class="img-container slide-trigger" data-index="1">
+                    <img src="../Option Logo/Option Logo hoàn chỉnh/Option 3.1.png" alt="Option 3.1">
+                    <p>Option 3.1: Logo Hoa Sen Lục Giác Khối (Dark)</p>
+                </div>
+                <div class="img-container slide-trigger" data-index="2">
+                    <img src="../Option Logo/Option Logo hoàn chỉnh/Option 1 chup ngang.png" alt="Option 1">
+                    <p>Option 1: Logo Hoa Sen Thép Mềm Mại</p>
+                </div>
+                <div class="img-container slide-trigger" data-index="3">
+                    <img src="../Option Logo/Option Logo hoàn chỉnh/Option 2 hoan thien.png" alt="Option 2">
+                    <p>Option 2: Logo Hoa Sen Đa Tầng Hình Học</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Master Proposal -->
+        <div id="master" class="section-container">
+            <h1 class="section-title">8. Bản Đề Xuất Chiến Lược Marketing (Master Proposal)</h1>
+            <p>Bản phác thảo chiến lược tổng thể định vị lại thương hiệu Nhật Tiến Steel trên thị trường Hải Phòng.</p>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Bối Cảnh Thị Trường & Kẽ Hở Chiến Lược</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3 style="color: var(--primary-navy);">1. Bức tranh thị trường</h3>
+                    <p><strong>Thực trạng:</strong> Ngành thép xây dựng tại Hải Phòng đang được thống trị bởi các ông lớn như Hòa Phát (Thị phần số 1), VNSteel, Việt Đức.</p>
+                    <p><strong>Vấn đề:</strong> Giao tiếp ở góc độ quá vĩ mô (Tập đoàn đến Khách hàng). Đại lý phân phối tuyến dưới thường rời rạc, làm ăn manh mún, thiếu một tiếng nói bảo chứng tại địa phương.</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">2. Kẽ hở & Cơ hội cho Nhật Tiến</h3>
+                    <p><strong>Insight:</strong> Chủ nhà và Nhà thầu không chỉ mua thương hiệu (Hòa Phát, VAS), họ mua niềm tin từ Đại lý. Khách hàng sợ nhất nạn trộn thép thiếu ly (thép non) và giao hàng chậm tiến độ.</p>
+                    <p><strong>Cơ hội:</strong> Trống một vị trí <strong>"Chuyên gia thép địa phương"</strong>. Không cần nói chuyện công nghệ xa xôi, chỉ cần nói chuyện uy tín giao hàng, giấy tờ minh bạch.</p>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. Định Vị Thương Hiệu (Brand Positioning)</h2>
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                <div class="card" style="background-color: var(--primary-navy); color: white;">
+                    <h3 style="color: var(--accent-orange); font-size: 20px;">1. Tuyên Ngôn Định Vị (Core Message)</h3>
+                    <p class="highlight" style="font-size: 24px; margin: 15px 0; text-align: center; color: white;">"Nhật Tiến Steel - Thép chuẩn Quốc gia, Bảo chứng cho ngôi nhà của bạn."</p>
+                    <p style="text-align: center; font-size: 16px; color: #E0E0E0;"><strong>Lời hứa:</strong> Giao hàng nhanh như chớp - Nguồn gốc 100% minh bạch - Đồng hành cùng thầu thợ.</p>
+                </div>
+            </div>
+            
+            <div class="card-grid" style="margin-top: 20px;">
+                <div class="card">
+                    <h3 style="color: var(--primary-navy);">2. Nhận diện Visual Identity</h3>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Concept Logo:</strong> "Hoa Sen Thép". Sự kết hợp giữa sự vững chãi của móng và sự vươn lên của hoa sen.</li>
+                        <li><strong>Màu sắc:</strong> Xanh Navy (Sự tín nhiệm B2B) và Cam sáng (Nhiệt huyết, tốc độ, lửa lò nung).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--primary-navy);">3. Đứng trên vai người khổng lồ (VAS Advantage)</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Nhật Tiến là nhà phân phối cấp 1 của VAS Group.</li>
+                        <li>Thay vì tự chứng minh chất lượng, mượn năng lực của nhà máy VAS Hải Phòng (Nam Cầu Kiền) và các đại dự án của VAS để bảo chứng.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">III. Chiến Lược Nội Dung (Content Strategy)</h2>
+            <table>
+                <tr>
+                    <th width="33%">Pillar 1: Uy tín Bảo chứng</th>
+                    <th width="33%">Pillar 2: Tốc độ Logistic</th>
+                    <th width="33%">Pillar 3: Thấu hiểu Địa phương</th>
+                </tr>
+                <tr>
+                    <td><strong>Mục tiêu:</strong> Đập tan nỗi lo thép thiếu, thép non.<br><br><strong>Nội dung:</strong> Khoe giấy CO/CQ. Bài hướng dẫn "3 phút kiểm tra thép móng" nhận diện hàng thật giả.</td>
+                    <td><strong>Mục tiêu:</strong> Giải quyết nỗi lo thợ ngồi chờ vật tư.<br><br><strong>Nội dung:</strong> Video đội xe cẩu phủ sóng Hải Phòng. Cam kết "Sáng gọi - Trưa có mặt - Chiều đổ móng".</td>
+                    <td><strong>Mục tiêu:</strong> Khẳng định vị thế chuyên gia thực chiến.<br><br><strong>Nội dung:</strong> Review công trình biểu tượng Hải Phòng. Tôn vinh các đội thầu rường cột của Đất Cảng.</td>
+                </tr>
+            </table>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">IV. Kế Hoạch Thực Thi & Phân Bổ Ngân Sách</h2>
+            <div class="card-grid">
+                <div class="card" style="border-top: 3px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy);">1. Kênh Triển Khai</h3>
+                    <p><strong>Mạng Xã Hội:</strong></p>
+                    <ul style="padding-left: 20px; margin-bottom: 15px;">
+                        <li><strong>Fanpage:</strong> Chạy Ads nhắm mục tiêu Nam (35-55t), thích Xây dựng/BĐS tại HP.</li>
+                        <li><strong>Kênh TikTok:</strong> Tiếp cận các chủ nhà, các chủ thầu nhỏ, mục tiêu là phủ sóng, tăng khả năng viral.</li>
+                    </ul>
+                    <p><strong>Nền tảng Search & AI:</strong></p>
+                    <ul style="padding-left: 20px; margin-bottom: 15px;">
+                        <li><strong>Website (SEO & AIO):</strong> Tối ưu hóa tìm kiếm tự nhiên và tối ưu hóa đề xuất của AI để đón lỏng khách hàng B2B tra cứu giá thép.</li>
+                    </ul>
+                    <p><strong>Offline & Trade:</strong></p>
+                    <ul style="padding-left: 20px;">
+                        <li>Biển bạt điểm bán phủ sóng Xanh/Cam.</li>
+                        <li>Đồng phục nhận diện công nhân/tài xế.</li>
+                        <li>Sự kiện kết nối tri ân chủ thầu hàng quý.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy);">2. Ngân Sách & KPI</h3>
+                    <p><strong>KPI:</strong></p>
+                    <ul style="padding-left: 20px; margin-bottom: 15px;">
+                        <li><strong>B2B:</strong> Số lượng Lead nhà thầu, đại lý (Từ khóa TikTok/SĐT quan tâm, phủ sóng viral).</li>
+                        <li><strong>B2C:</strong> Số lượng Inbox/Hotline từ gia chủ chuẩn bị xây nhà tại HP.</li>
+                    </ul>
+                    <p><strong>Ước tính Phân bổ Ngân sách:</strong></p>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>Quảng cáo (Ads):</strong> 25% - 50%</li>
+                        <li><strong>SEO & AIO:</strong> 20% - 35%</li>
+                        <li><strong>Sản xuất Video:</strong> 13% - 20%</li>
+                        <li><strong>Quản trị Fanpage:</strong> 10% - 15%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Action Plan -->
+        <!-- Section 9: Action Plan -->
+        <div id="action" class="section-container">
+            <h1 class="section-title">9. Lộ Trình Thực Thi 3 Tháng</h1>
+            <p>Kế hoạch hành động chi tiết theo từng giai đoạn để chiếm lĩnh thị trường Digital tại Hải Phòng.</p>
+            
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Giai Đoạn 1: Setup Nền Móng & Bộ Công Cụ (Tháng 1)</h2>
+            <div class="card" style="border-left: 4px solid var(--primary-navy);">
+                <table style="margin-top: 0;">
+                    <tr><th width="30%">Đầu mục công việc</th><th>Chi tiết thực thi</th></tr>
+                    <tr>
+                        <td><strong>1. Hoàn thiện Bộ nhận diện</strong></td>
+                        <td>
+                            - Chốt duyệt: Phương án Logo "Hoa Sen Thép".<br>
+                            - Brand Guideline: Lên quy chuẩn màu Xanh Navy/Cam, Font chữ cơ bản.<br>
+                            - Ấn phẩm Offline: Thiết kế áo phản quang công nhân, nón bảo hộ, decal dán hông xe cẩu.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Xây dựng Kênh Digital</strong></td>
+                        <td>
+                            - Fanpage: Cập nhật Tuyên ngôn, lên bài viết nền tảng giới thiệu VAS, chứng nhận CO/CQ.<br>
+                            - Website (AIO): Tối ưu hóa tìm kiếm tự nhiên và tối ưu hóa đề xuất của AI để đón lỏng khách hàng B2B tra cứu giá thép.<br>
+                            - Kênh TikTok: Xây dựng nội dung tiếp cận các chủ nhà, chủ thầu nhỏ để phủ sóng, tăng khả năng viral.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Sản xuất Nội dung Đinh</strong></td>
+                        <td>
+                            - Kịch bản Video: 5 kịch bản đánh thẳng vào nỗi đau chủ nhà (VD: "3 phút kiểm tra thép móng").<br>
+                            - Quay dựng: 1 buổi quay tại bãi tập kết và 1 buổi tại công trình thực tế.
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. Giai Đoạn 2: Bùng Nổ Nhận Diện & Quét Lead (Tháng 2)</h2>
+            <div class="card" style="border-left: 4px solid var(--accent-orange);">
+                <table style="margin-top: 0;">
+                    <tr><th width="30%">Đầu mục công việc</th><th>Chi tiết thực thi</th></tr>
+                    <tr>
+                        <td><strong>1. Triển khai Quảng cáo (Ads)</strong></td>
+                        <td>
+                            - Facebook Lead Ads: Chiến dịch "Nhận tư vấn dự toán". Target Nam 35-55t sắp xây nhà HP.<br>
+                            - TikTok Ads: Đẩy mạnh quảng cáo tiếp cận các chủ nhà, chủ thầu nhỏ, mục tiêu phủ sóng, tăng khả năng viral.<br>
+                            - Google Search Ads: Chạy mồi các từ khóa có ý định mua cao (Buyer Intent).
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Phát sóng Video Ngắn</strong></td>
+                        <td>
+                            - Phân phối: Đăng tải đều đặn chuỗi 5 Video đã quay lên TikTok/Reels.<br>
+                            - Chạy Ads tương tác: Đẩy views tạo hiệu ứng chuyên gia lan truyền tại địa phương.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Trade Marketing</strong></td>
+                        <td>
+                            - Thi công biển bạt: Treo biển hộp đèn/bạt Hiflex cho 10-15 đại lý ruột cấp dưới để phủ sóng.
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">III. Giai Đoạn 3: Tối Ưu Hóa & Khai Thác Phễu (Tháng 3)</h2>
+            <div class="card" style="border-left: 4px solid #28a745;">
+                <table style="margin-top: 0;">
+                    <tr><th width="30%">Đầu mục công việc</th><th>Chi tiết thực thi</th></tr>
+                    <tr>
+                        <td><strong>1. Phối hợp Sale & Marketing</strong></td>
+                        <td>
+                            - Đánh giá chất lượng Lead: Lọc data, thu hẹp target nếu cần thiết dựa trên tỷ lệ chốt.<br>
+                            - Chăm sóc qua TikTok & Social: Đội Sale dùng thông điệp giá cập nhật hàng ngày (Daily Price) kèm hình ảnh xe cẩu tấp nập để tạo hiệu ứng FOMO.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Nội dung Thực tế (Testimonial)</strong></td>
+                        <td>
+                            - Quay Video Review: Phỏng vấn chủ nhà/chủ thầu về "Tốc độ giao hàng" và "Minh bạch" tại công trình.<br>
+                            - Cập nhật Website: Đẩy hình ảnh công trình tiêu biểu lên web để tăng trust cho SEO.
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 10: Team -->
+        <div id="team" class="section-container">
+            <h1 class="section-title">10. Dự Kiến Nhân Sự Triển Khai</h1>
+            <p>Đội ngũ chuyên gia thực chiến từ Đất Cảng Agency cam kết đồng hành cùng Nhật Tiến Steel trong suốt 3 tháng chiến dịch.</p>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Sơ Đồ Tổ Chức Nhân Sự (Team Structure)</h2>
+            <div class="card" style="text-align: center; background-color: #f8f9fa; padding: 20px 0;">
+                <div class="tree">
+                    <ul>
+                        <li>
+                            <a href="javascript:void(0);">Project Manager <span>(01 nhân sự)</span></a>
+                            <ul>
+                                <li><a href="javascript:void(0);" class="node-content">Content Video <span>(01 nhân sự)</span></a></li>
+                                <li><a href="javascript:void(0);" class="node-content">Content Social/SEO <span>(01 nhân sự)</span></a></li>
+                                <li><a href="javascript:void(0);" class="node-media">Cameraman <span>(01 nhân sự)</span></a></li>
+                                <li><a href="javascript:void(0);" class="node-media">Video Editor <span>(01 nhân sự)</span></a></li>
+                                <li><a href="javascript:void(0);" class="node-media">Graphic Designer <span>(01 nhân sự)</span></a></li>
+                                <li><a href="javascript:void(0);" class="orange">Performance Ads <span>(01 nhân sự)</span></a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. Chi Tiết Nhiệm Vụ Từng Chuyên Viên</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="card" style="border-top: 3px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy); margin-bottom: 5px;">1. Project Manager (Quản lý dự án)</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 10px;"><em>Số lượng: 01 nhân sự</em></p>
+                    <ul style="padding-left: 20px;">
+                        <li>Chịu trách nhiệm tổng thể về tiến độ và chất lượng dự án.</li>
+                        <li>Đầu mối liên hệ trực tiếp, báo cáo hiệu quả định kỳ cho Nhật Tiến.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy); margin-bottom: 5px;">2. Content Team (Đội Sáng tạo Nội dung)</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 10px;"><em>Số lượng: 02 nhân sự</em></p>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>01 Content Video:</strong> Lên kịch bản chi tiết cho chuỗi Video TikTok/Reels thực tế.</li>
+                        <li><strong>01 Content Social/SEO:</strong> Viết bài chăm sóc Fanpage và tối ưu bài viết chuẩn SEO Website.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--accent-orange);">
+                    <h3 style="color: var(--primary-navy); margin-bottom: 5px;">3. Media Production Team (Đội Quay dựng & Thiết kế)</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 10px;"><em>Số lượng: 03 nhân sự</em></p>
+                    <ul style="padding-left: 20px;">
+                        <li><strong>01 Cameraman:</strong> Khảo sát và quay phim thực tế tại kho bãi, công trình.</li>
+                        <li><strong>01 Video Editor:</strong> Cắt ghép, hậu kỳ, tạo hiệu ứng giật gân cho chuỗi Video.</li>
+                        <li><strong>01 Designer:</strong> Thiết kế ấn phẩm tĩnh, Thumbnail Video, hệ thống Biển bạt điểm bán offline.</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top: 3px solid var(--primary-navy);">
+                    <h3 style="color: var(--primary-navy); margin-bottom: 5px;">4. Performance Ads Specialist</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 10px;"><em>Số lượng: 01 nhân sự</em></p>
+                    <ul style="padding-left: 20px;">
+                        <li>Lên chiến dịch, tối ưu hóa ngân sách quảng cáo trên FB/TikTok.</li>
+                        <li>Đo lường chi phí trên mỗi Lead (CPL) và điều chỉnh target tệp khách thầu/thợ mỗi tuần.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px; font-weight: bold; color: var(--accent-orange); font-size: 18px;">Tổng lực lượng: 07 nhân sự chuyên trách hỗ trợ xuyên suốt dự án.</p>
+        </div>
+
+        <!-- Section 11: Budget -->
+        <div id="budget" class="section-container">
+            <h1 class="section-title">11. Ngân Sách Dự Kiến</h1>
+            <p>Bảng dự toán chi phí đầu tư cho chiến dịch Marketing "Local King" trong 1 Quý (3 tháng).</p>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 30px;">I. Chi Phí Setup Khởi Tạo (Chỉ thu 1 lần duy nhất)</h2>
+            <div class="card" style="border-top: 4px solid #28a745;">
+                <table style="margin-top: 0;">
+                    <tr>
+                        <th width="35%">Hạng mục công việc</th>
+                        <th width="30%">Chi phí dự kiến (VNĐ)</th>
+                        <th>Ghi chú trọng tâm</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Thiết kế Logo, cẩm nang thương hiệu và bộ nhận diện</strong></td>
+                        <td><strong style="color: #28a745; font-size: 16px;">29.999.000</strong></td>
+                        <td>Chi phí khởi tạo 1 lần. Bao gồm quy chuẩn Logo và các ấn phẩm nhận diện.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">II. Bảng Tổng Hợp Chi Phí Cố Định Theo Tháng (Fixed Cost)</h2>
+            <div class="card" style="border-top: 4px solid var(--primary-navy);">
+                <table style="margin-top: 0;">
+                    <tr>
+                        <th width="35%">Hạng mục công việc</th>
+                        <th width="30%">Chi phí dự kiến (VNĐ)</th>
+                        <th>Ghi chú trọng tâm</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Quản trị Fanpage</strong></td>
+                        <td>9.500.000</td>
+                        <td>Phủ nội dung nền tảng, duy trì sự uy tín chuyên nghiệp.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quản trị kênh TikTok</strong></td>
+                        <td>2.500.000</td>
+                        <td>Tối ưu thuật toán, đăng tải và phân phối video ngắn.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SEO Website & Tối ưu hóa đề xuất của AI</strong></td>
+                        <td>20.500.000</td>
+                        <td>Xây dựng nền móng tìm kiếm tự nhiên bền vững cho tệp B2B.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sản xuất Video Content</strong></td>
+                        <td>12.500.000</td>
+                        <td>Quay dựng, Edit video chuẩn chuyên gia thực chiến.</td>
+                    </tr>
+                    <tr style="background-color: #f8f9fa;">
+                        <td><strong style="color: var(--accent-orange); font-size: 18px;">Tổng chi phí cố định:</strong></td>
+                        <td><strong style="color: var(--accent-orange); font-size: 18px;">45.000.000 VNĐ</strong></td>
+                        <td>(Duy trì hàng tháng)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2 style="color: var(--secondary-navy); border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 40px;">III. Chi Phí Biến Đổi (Variable Cost - Tùy chọn chạy Ads)</h2>
+            <div class="card" style="border-top: 4px solid var(--accent-orange);">
+                <p style="font-size: 16px; margin-bottom: 15px;">Ngân sách chạy Quảng cáo Đa kênh (Facebook Lead Ads, TikTok Ads) nạp trực tiếp vào nền tảng.</p>
+                <ul style="padding-left: 20px; font-size: 16px; line-height: 1.8;">
+                    <li><strong>Mức Duy trì (Cơ bản):</strong> ~ 15.000.000 VNĐ / tháng.</li>
+                    <li><strong>Mức Bùng nổ (Phủ sóng toàn mạnh):</strong> ~ 50.000.000 VNĐ / tháng.</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-top: 30px; background-color: var(--secondary-navy); color: white; border-left: 6px solid var(--accent-orange);">
+                <h3 style="color: var(--accent-orange); margin-top: 0; font-size: 22px;">Tổng Mức Đầu Tư Tài Chính (Quý Đầu Tiên)</h3>
+                <p style="font-size: 15px; margin-bottom: 15px; color: #ccc;"><em>(Bao gồm: Phí Setup 1 lần + Cố định hàng quý + Ngân sách Ads chạy 1 tháng đầu)</em></p>
+                <ul style="padding-left: 20px; font-size: 17px; line-height: 1.8; margin-bottom: 0;">
+                    <li><strong>Phương án An Toàn (Ngân sách Ads Tối thiểu):</strong> 29.999.000 + 45.000.000 + 15.000.000 = <strong>89.999.000 VNĐ</strong></li>
+                    <li><strong>Phương án Bùng Nổ (Ngân sách Ads Tối đa):</strong> 29.999.000 + 45.000.000 + 50.000.000 = <strong>124.999.000 VNĐ</strong></li>
+                </ul>
+            </div>
+            <p style="text-align: center; font-style: italic; color: #777; margin-top: 15px;">* Chi phí trên tập trung 100% cho Online Marketing để thu Lead. Các chi phí phát sinh khác như chi phí Trade Marketing (biển bạt offline), chi phí thuê VJ, diễn viên, chi phí di chuyển, ăn ở, công tác liên tỉnh của ekip... không bao gồm trong dự toán này.</p>
+        </div>
+
+        <!-- Section 12: Reference -->
+        <div id="reference" class="section-container">
+            <h1 class="section-title">12. Tài Liệu Tham Khảo</h1>
+            <p>Báo cáo thị trường thép Việt Nam - Quý I năm 2025.</p>
+            <div style="width: 100%; height: 80vh; margin-top: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid #ddd;">
+                <embed src="BaoCao_Quy1_2025.pdf" type="application/pdf" width="100%" height="100%" />
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lightbox Element -->
+    <div class="lightbox-overlay" id="lightbox">
+        <div class="lightbox-close" id="lb-close">&times;</div>
+        <div class="lightbox-nav lightbox-prev" id="lb-prev">&#10094;</div>
+        <img class="lightbox-img" id="lb-img" src="" alt="Slide Image">
+        <div class="lightbox-nav lightbox-next" id="lb-next">&#10095;</div>
+        <div class="lightbox-caption" id="lb-caption"></div>
+    </div>
+
+    <!-- Lightbox JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab Navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section-container');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+
+                    sections.forEach(sec => {
+                        sec.classList.remove('active');
+                    });
+
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Lightbox functionality
+            const slideTriggers = document.querySelectorAll('.slide-trigger');
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lb-img');
+            const lbCaption = document.getElementById('lb-caption');
+            const btnClose = document.getElementById('lb-close');
+            const btnPrev = document.getElementById('lb-prev');
+            const btnNext = document.getElementById('lb-next');
+            
+            let currentIndex = 0;
+            const slidesData = [
+                { src: '../Option Logo/Option Logo hoàn chỉnh/Option 3.png', caption: 'Option 3: Logo Hoa Sen Lục Giác Khối (Light)' },
+                { src: '../Option Logo/Option Logo hoàn chỉnh/Option 3.1.png', caption: 'Option 3.1: Logo Hoa Sen Lục Giác Khối (Dark)' },
+                { src: '../Option Logo/Option Logo hoàn chỉnh/Option 1 chup ngang.png', caption: 'Option 1: Logo Hoa Sen Thép Mềm Mại' },
+                { src: '../Option Logo/Option Logo hoàn chỉnh/Option 2 hoan thien.png', caption: 'Option 2: Logo Hoa Sen Đa Tầng Hình Học' }
+            ];
+
+            function openLightbox(index) {
+                currentIndex = parseInt(index);
+                updateLightbox();
+                lightbox.classList.add('active');
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+            }
+
+            function updateLightbox() {
+                if (currentIndex < 0) currentIndex = slidesData.length - 1;
+                if (currentIndex >= slidesData.length) currentIndex = 0;
+                lbImg.src = slidesData[currentIndex].src;
+                lbCaption.textContent = slidesData[currentIndex].caption;
+            }
+
+            slideTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function() {
+                    openLightbox(this.getAttribute('data-index'));
+                });
+            });
+
+            btnClose.addEventListener('click', closeLightbox);
+            
+            btnPrev.addEventListener('click', function(e) {
+                e.stopPropagation();
+                currentIndex--;
+                updateLightbox();
+            });
+            
+            btnNext.addEventListener('click', function(e) {
+                e.stopPropagation();
+                currentIndex++;
+                updateLightbox();
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') { currentIndex--; updateLightbox(); }
+                if (e.key === 'ArrowRight') { currentIndex++; updateLightbox(); }
+            });
+            
+            // Click outside to close
+            lightbox.addEventListener('click', function(e) {
+                if(e.target === lightbox || e.target.classList.contains('lightbox-img') === false && !e.target.classList.contains('lightbox-nav')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

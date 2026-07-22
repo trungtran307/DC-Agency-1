@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Tester Pro</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg-dark); color: var(--text-main); display: flex; justify-content: center; min-height: 100vh; padding: 2rem; }
+        .container { max-width: 900px; width: 100%; background: var(--bg-card); padding: 2.5rem; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        h1 { text-align: center; margin-bottom: 0.5rem; font-size: 2.5rem; background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; color: transparent; }
+        p.subtitle { text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; }
+        
+        .input-group { margin-bottom: 2rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #cbd5e1; }
+        input[type="text"] { width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 1rem; transition: all 0.3s; }
+        input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); }
+        .hint { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+        .device-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .device-card { background: #0f172a; border: 1px solid #334155; padding: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
+        .device-card:hover { border-color: #64748b; }
+        .device-card.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.1); }
+        .device-card input { cursor: pointer; width: 18px; height: 18px; }
+
+        .toggle-container { display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #334155; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .btn { width: 100%; padding: 1rem; border: none; border-radius: 8px; background: var(--accent); color: white; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+        .btn:hover { background: var(--accent-hover); }
+        .btn:disabled { background: #475569; cursor: not-allowed; }
+
+        .loader { display: none; text-align: center; margin-top: 1.5rem; }
+        .spinner { border: 4px solid rgba(255,255,255,0.1); border-left-color: var(--accent); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 10px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .result { display: none; margin-top: 1.5rem; text-align: center; background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 8px; border: 1px solid #059669; }
+        .result a { color: #10b981; font-weight: bold; text-decoration: none; font-size: 1.2rem; }
+        .result a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Responsive Tester</h1>
+    <p class="subtitle">Kiểm tra hiển thị Website trên đa thiết bị & đa trình duyệt</p>
+
+    <div class="input-group">
+        <label>Đường dẫn trang web (URL hoặc File máy tính):</label>
+        <input type="text" id="urlInput" placeholder="VD: https://datcanggroup.vn hoặc C:\Websites\index.html">
+        <p class="hint">Nếu là file trong máy, hãy copy đường dẫn thư mục tuyệt đối.</p>
+    </div>
+
+    <label>Chọn Thiết bị để Test:</label>
+    <div class="device-grid" id="deviceGrid">
+        <label class="device-card active"><input type="checkbox" value="Mobile_iPhone_14" checked> iPhone 14 (Safari)</label>
+        <label class="device-card active"><input type="checkbox" value="Mobile_Pixel_7" checked> Pixel 7 (Chrome)</label>
+        <label class="device-card active"><input type="checkbox" value="Mobile_Galaxy_S22" checked> Galaxy S22 (Chrome)</label>
+        <label class="device-card active"><input type="checkbox" value="Tablet_iPad_Pro_11" checked> iPad Pro 11 (Safari)</label>
+        <label class="device-card active"><input type="checkbox" value="Tablet_Galaxy_Tab_S4" checked> Galaxy Tab S4</label>
+        <label class="device-card active"><input type="checkbox" value="Tablet_iPad_Mini" checked> iPad Mini</label>
+        <label class="device-card active"><input type="checkbox" value="Desktop_1366x768_Edge" checked> Laptop 1366 (Edge)</label>
+        <label class="device-card active"><input type="checkbox" value="Desktop_1920x1080_Chrome" checked> Desktop 1080p (Chrome)</label>
+        <label class="device-card active"><input type="checkbox" value="Desktop_2560x1440_Safari" checked> Desktop 2K (Safari)</label>
+    </div>
+
+    <div class="toggle-container">
+        <label class="switch">
+            <input type="checkbox" id="headlessToggle" checked>
+            <span class="slider"></span>
+        </label>
+        <span>Chạy ngầm (Headless Mode - Siêu Nhanh)</span>
+    </div>
+
+    <div class="action-buttons" style="display: flex; gap: 10px;">
+        <button class="btn" id="runBtn" onclick="startTest()">🚀 BẮT ĐẦU KIỂM TRA</button>
+        <button class="btn btn-cancel" id="cancelBtn" onclick="cancelTest()" style="display: none; background: #eab308; flex: 0.5;">🛑 HỦY</button>
+        <button class="btn btn-shutdown" onclick="shutdownServer()" style="background: #ef4444; flex: 0.5;">🔌 TẮT TOOL</button>
+    </div>
+
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Hệ thống đang chạy trình duyệt mô phỏng... Vui lòng đợi trong giây lát.</p>
+    </div>
+
+    <div class="result" id="resultBox">
+        <p>🎉 Đã kiểm tra xong!</p>
+        <a href="/api/report" target="_blank" class="btn" style="display: inline-block; margin-top: 15px; background: #10b981; text-decoration: none;">👉 XEM BÁO CÁO NGAY</a>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.device-card input').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            if(this.checked) this.parentElement.classList.add('active');
+            else this.parentElement.classList.remove('active');
+        });
+    });
+
+    async function cancelTest() {
+        try {
+            await fetch('/api/cancel', { method: 'POST' });
+        } catch(e) {}
+    }
+
+    async function shutdownServer() {
+        if(confirm('Bạn có chắc chắn muốn thoát hoàn toàn Tool này? Bạn sẽ cần mở PowerShell chạy lại node server.js để dùng tiếp.')) {
+            try {
+                await fetch('/api/shutdown', { method: 'POST' });
+                document.body.innerHTML = '<h2 style="text-align: center; margin-top: 20vh;">🔌 Tool đã tắt. Bạn có thể đóng tab này lại.</h2>';
+            } catch(e) {}
+        }
+    }
+
+    async function startTest() {
+        const url = document.getElementById('urlInput').value.trim();
+        if(!url) return alert('Vui lòng nhập đường dẫn trang web!');
+
+        const checkboxes = document.querySelectorAll('.device-card input:checked');
+        const devices = Array.from(checkboxes).map(cb => cb.value);
+        if(devices.length === 0) return alert('Vui lòng chọn ít nhất 1 thiết bị!');
+
+        const isHeadless = document.getElementById('headlessToggle').checked;
+
+        // UI updates
+        document.getElementById('runBtn').style.display = 'none';
+        document.getElementById('cancelBtn').style.display = 'block';
+        document.getElementById('loader').style.display = 'block';
+        document.getElementById('resultBox').style.display = 'none';
+
+        try {
+            const res = await fetch('/api/run', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ targetUrl: url, devices, isHeadless })
+            });
+            const data = await res.json();
+            
+            if(data.success) {
+                document.getElementById('resultBox').style.display = 'block';
+                // Đợi 1 giây để node generate_report.js chạy xong (exec) rồi mở
+                setTimeout(() => {
+                    window.open('/api/report', '_blank');
+                }, 1500);
+            } else {
+                alert('Có lỗi xảy ra: ' + data.error);
+            }
+        } catch(e) {
+            alert('Lỗi kết nối tới Server hoặc tiến trình đã bị ngắt.');
+        } finally {
+            document.getElementById('runBtn').style.display = 'block';
+            document.getElementById('cancelBtn').style.display = 'none';
+            document.getElementById('loader').style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>

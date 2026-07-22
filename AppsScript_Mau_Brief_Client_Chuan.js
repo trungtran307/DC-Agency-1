@@ -62,9 +62,18 @@ var rawBriefMarkdown = `
 ### 4. Bối cảnh Thị trường & Đối thủ Cạnh tranh (Competitors & Market Context)
 *Đối thủ lớn nhất đang lấy đi khách hàng của bạn là ai?*
 * **Top 3 đối thủ cạnh tranh trực tiếp:**
-  - 1. *[Đối thủ 1]* - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
-  - 2. *[Đối thủ 2]* - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
-  - 3. *[Đối thủ 3]* - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+  - 1. **[Đối thủ 1]:**
+    - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+    - Website: [Link Web]
+    - Fanpage: [Link Fanpage]
+  - 2. **[Đối thủ 2]:**
+    - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+    - Website: [Link Web]
+    - Fanpage: [Link Fanpage]
+  - 3. **[Đối thủ 3]:**
+    - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+    - Website: [Link Web]
+    - Fanpage: [Link Fanpage]
 * **Sự khác biệt lớn nhất doanh nghiệp muốn định vị trước đối thủ:** [Ví dụ: Hoàng Dũng tập trung vào thi công chuyên nghiệp tâm huyết, dịch vụ bảo hành 5 sao nhanh chóng]
 
 ### 5. Ngân sách & Ràng buộc Chiến dịch (Budget & Constraints)
@@ -228,6 +237,10 @@ function createClientBriefSheet() {
       cellKey.setWrap(false); // Ép hiển thị trên một dòng duy nhất
       
       // Định dạng Cột Phản hồi (Cột C): Văn bản dài, tự xuống dòng tự động
+      var valStr = cellValue.getValue();
+      if (typeof valStr === 'string' && /(Website|Web|Fanpage|Link):\s*https?:\/\//i.test(valStr)) {
+        cellValue.setRichTextValue(createRichTextWithLinks(valStr));
+      }
       cellValue.setFontColor("#0f172a");
       cellValue.setWrap(true); // Xuống dòng tự động
       cellValue.setHorizontalAlignment("left");
@@ -337,7 +350,8 @@ function parseBriefMarkdown(mdText) {
           if (nextLine.startsWith("- ") || nextLine.startsWith("* ")) {
             if (!nextLine.startsWith("- [ ]") && !nextLine.startsWith("- [x]") && !nextLine.startsWith("- [X]")) {
               // Nếu dòng tiếp theo chứa dấu hai chấm, coi là một cặp key-value riêng, dừng gộp
-              if (nextLine.indexOf(":") !== -1) {
+              // Ngoại trừ các bullet point chứa link Website/Fanpage
+              if (nextLine.indexOf(":") !== -1 && !/^[*\-]\s*(Website|Web|Fanpage|Link):/i.test(nextLine.trim())) {
                 break;
               }
               var pointText = nextLine.replace(/^[\*\-\s]+/, "").trim();
@@ -375,4 +389,36 @@ function parseBriefMarkdown(mdText) {
     }
   }
   return { brandName: brandName, items: items };
+}
+
+/**
+ * Hàm hỗ trợ tự động chuyển đổi các URL thô thành RichText chứa Hyperlink click được.
+ * Áp dụng cho các chuỗi có định dạng: "Website: https://..." hoặc "Fanpage: https://..."
+ */
+function createRichTextWithLinks(text) {
+  var regex = /(Website|Web|Fanpage|Link):\s*(https?:\/\/[^\s\)]+)/gi;
+  var match;
+  var newText = "";
+  var lastIndex = 0;
+  var linkData = [];
+  
+  while ((match = regex.exec(text)) !== null) {
+    var before = text.substring(lastIndex, match.index);
+    newText += before;
+    var startLinkIdx = newText.length;
+    var label = match[1];
+    var url = match[2];
+    newText += label;
+    var endLinkIdx = newText.length;
+    
+    linkData.push({start: startLinkIdx, end: endLinkIdx, url: url});
+    lastIndex = regex.lastIndex;
+  }
+  newText += text.substring(lastIndex);
+  
+  var rtv = SpreadsheetApp.newRichTextValue().setText(newText);
+  for (var i = 0; i < linkData.length; i++) {
+    rtv.setLinkUrl(linkData[i].start, linkData[i].end, linkData[i].url);
+  }
+  return rtv.build();
 }

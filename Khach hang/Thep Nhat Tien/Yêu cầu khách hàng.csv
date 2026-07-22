@@ -1,0 +1,47 @@
+BRIEF,,,,,,,,,,,
+Project,,,,,,,,,,,
+Account,,,,,,,,,,,
+STT,ĐỀ MỤC THÔNG TIN CẦN LÀM RÕ,NỘI DUNG ĐƯỢC CUNG CẤP TỪ DOANH NGHIỆP CÓ NHU CẦU TRIỂN KHAI CHIẾN DỊCH TRUYỀN THÔNG,,,,,,,,,
+A,THÔNG TIN LIÊN HỆ,,,,,,,,,,
+A01,Doanh Nghiệp:,TRUE,Nhật Tiến Steel ,,,,,,,,
+A02,Website:,TRUE,https://thepnhattien.vn/,,,,,,,,
+A03,Landing Page:,FALSE,,,,,,,,,
+A04,Người liên hệ:,TRUE,Mr Trọng ,,,,,,,,
+A05,Phone:,TRUE,0828655598,,,,,,,,
+A06,Email:,FALSE,,,,,,,,,
+B,MỤC TIÊU MARKETING ,,,,,,,,,,
+B01,Ngày dự kiến bắt đầu triển khai,FALSE,Sau 01 tuần,FALSE,Sau 02 tuần,FALSE,Sau 03 tuần,FALSE,Sau 01 tháng,TRUE,Tháng 6
+B02,Mục tiêu Marketing trong chiến dịch này là:,TRUE,Thương Hiệu,FALSE,Visitor,TRUE,Lead,FALSE,Order,FALSE,Conversion Rate ( Sale)
+B03,Ngân sách dự kiến:,FALSE,< 2.000$,FALSE,2.000$ - 5.000$,FALSE,>5.000$,FALSE,>10.000$,TRUE,Chưa xác định 
+B04,Thời gian triển khai dự kiến:,FALSE,01 Tháng,FALSE,03 Tháng,FALSE,06 Tháng,FALSE,12 tháng,TRUE,Dự kiến làm lâu dài 
+B05,Tình trạng hoạt động Marketing hiện tại;,FALSE,Đang chạy,FALSE,Đã tắt,TRUE,Chưa chạy,FALSE,Duy trì,FALSE,
+B06,Mô hình kì vọng hợp tác với Agency:,FALSE,Fix cost,FALSE,Phí quản lý,FALSE,Fix CPA,FALSE,Affiliate,FALSE,
+B07,Kênh Marketing đã và đang triển khai là gì:,FALSE,Đa kênh,FALSE,PR,FALSE,Google,TRUE,Facebook,FALSE,Nhiều hơn thế.
+B08,Lịch sữ triển khải trước đó nếu có:,,,,,,,,,,
+B09,KPIs dự kiến: ,,,,,,,,,,
+B10,Định nghĩa mục tiêu kì vọng khác:,"Thêm khách hàng mới (người dân),mở rộng thương hiệu, khách hàng biết tới VAS là thép, và sử dụng VAS làm VLXD",,,,,,,,,
+C,VỀ SẢN PHẨM DỊCH VỤ,,,,,,,,,,
+C01,Giá trị sản phẩm / DV trung bình,FALSE,<100$,FALSE,100$-500$,FALSE,500$ - 1000$,FALSE,1000$ - 5000$,FALSE,> 5000$
+C02,Giá trị lý tính của sản phẩm/ dịch vụ:,,,,,,,,,,
+C03,Giả trị cảm tính của sản phẩm/ dịch vụ:,,,,,,,,,,
+C04,Đặc điểm khác biệt nếu có:,,,,,,,,,,
+C05,Lợi thế cạnh tranh của sản phẩm/dịch vụ là gì?,"Chất lượng, có chứng chỉ xanh, sản xuất tại VN, có nhà máy ở HP, đã đc nhà nc tin dùng trong các dự án về cầu Hoàng Văn Thụ, Trung tâm Hành Chính, Cầu Nguyễn Trãi, và các khu công nghiệp ",,,,,,,,,
+D,CHÂN DUNG KHÁCH HÀNG MỤC TIÊU,,,,,,,,,,
+D01,Mô tả ngắn ngọn về khách hàng tiềm năng của bạn:,"Khách hàng làm các dự án nhà nc như xây cầu đường, chung cư, nhà ở xã hội, người dân xây nhà ở , các nhà phân phối cấp 2 và cấp 3 ",,,,,,,,,
+D02,"Nhập sở thích, thói quen của khách hàng mục tiêu:",,,,,,,,,,
+D03,Nhập đặc điểm nhận dạng khác nếu có:,,,,,,,,,,
+D04,Chọn độ tuổi khách hàng mục tiêu:,FALSE,18+,FALSE,18-24,FALSE,25-34,FALSE,35+,TRUE,không giới hạn 
+D05,Chọn giới tính khách hàng mục tiêu,TRUE,Nam,TRUE,Nữ,FALSE,Khác:,,,,
+D06,Chọn vị trí địa lý kỳ vọng triển khai marketing:,FALSE,Mass,FALSE,Big City,FALSE,HN,FALSE,HCM,TRUE,"Hải Phòng, Quảng Ninh, Thái Bình, Hải Dương "
+E,ĐỐI THỦ CẠNH TRANH,,,,,,,,,,
+E01,Đối thủ trực tiếp nếu có,"Việt Ức, Việt Nhật, Việt Ý, Hòa Phát, ... (note ghi chú)",,,,,,,,,
+E02,Đối thủ gián tiếp nếu có,,,,,,,,,,
+E03,Khác,,,,,,,,,,
+F,THÔNG TIN KHÁC,,,,,,,,,,
+F01,Yêu cầu ưu tiên triển khai kênh truyền thông nếu có.,FALSE,Đa Kênh,FALSE,PR Booking,FALSE,Google,TRUE,Facebook,FALSE,
+F02,Đang dùng hệ thống đo lường gì?,FALSE,Google Anlytics,FALSE,Appslyer,FALSE,Adjust,FALSE,Chưa có,FALSE,
+F03,Bạn có lưu ý gì khác cho chúng tôi hay không?,,,,,,,,,,
+,,,,,,,,,,,
+"* NOTE : 
+- Công Ty Nhật Tiến là nhà phân phối cấp 1 bán các VLXD như Việt Ức, VIệt Ý, Việt Nhật, VAS, .... Hiện tại Nhật Tiến muốn người dân biết tới VAS là thép đạt chuẩn VN, mong muốn người dân sử dụng thép VAS để xây nhà. Đẩy mạnh sản phẩm thép VAS 
+- Khách có gửi HSNL, Catalog và tài liệu liên quan về công ty ",,,,,,,,,,,

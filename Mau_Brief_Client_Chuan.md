@@ -45,9 +45,18 @@
 ### 4. Bối cảnh Thị trường & Đối thủ Cạnh tranh (Competitors & Market Context)
 *Đối thủ lớn nhất đang lấy đi khách hàng của bạn là ai?*
 * **Top 3 đối thủ cạnh tranh trực tiếp:**
-  1. *[Đối thủ 1]* - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
-  2. *[Đối thủ 2]* - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
-  3. *[Đối thủ 3]* - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+  - 1. **[Đối thủ 1]:**
+    - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+    - Website: [Link Web]
+    - Fanpage: [Link Fanpage]
+  - 2. **[Đối thủ 2]:**
+    - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+    - Website: [Link Web]
+    - Fanpage: [Link Fanpage]
+  - 3. **[Đối thủ 3]:**
+    - Điểm mạnh: [Ghi điểm mạnh] / Điểm yếu: [Ghi điểm yếu]
+    - Website: [Link Web]
+    - Fanpage: [Link Fanpage]
 * **Sự khác biệt lớn nhất doanh nghiệp muốn định vị trước đối thủ:** [Ví dụ: Hoàng Dũng tập trung vào thi công chuyên nghiệp tận tâm, dịch vụ bảo hành 5 sao nhanh chóng]
 
 ### 5. Ngân sách & Ràng buộc Chiến dịch (Budget & Constraints)

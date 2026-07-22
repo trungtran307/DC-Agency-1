@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franchise Readiness Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.9);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #6366f1;
+            --primary-hover: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+        }
+
+        .brand i {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2.5rem;
+            width: calc(100% - 280px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg-card);
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .progress-bar-bg {
+            width: 150px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #a8b1ff);
+            width: 0%;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Cards Layout */
+        .section-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Specific icon colors */
+        .icon-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .icon-purple { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+        .icon-green { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .icon-yellow { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        .icon-pink { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            background: transparent;
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: white;
+            font-size: 12px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .checkbox-wrapper label {
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked + label {
+            color: var(--success);
+        }
+
+        /* Overview Dashboard Grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-chart-line"></i>
+            FranchiseHub
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-target="overview">
+                <i class="fa-solid fa-house"></i> Tổng quan
+            </li>
+            <li class="nav-item" data-target="ops">
+                <i class="fa-solid fa-gears"></i> Hệ thống vận hành
+            </li>
+            <li class="nav-item" data-target="legal">
+                <i class="fa-solid fa-scale-balanced"></i> Hồ sơ pháp lý
+            </li>
+            <li class="nav-item" data-target="finance">
+                <i class="fa-solid fa-wallet"></i> Tài chính & Chi phí
+            </li>
+            <li class="nav-item" data-target="supply">
+                <i class="fa-solid fa-truck-fast"></i> Chuỗi cung ứng
+            </li>
+            <li class="nav-item" data-target="marketing">
+                <i class="fa-solid fa-bullhorn"></i> Marketing & Hỗ trợ
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <div>
+                <h1 id="page-title">Tổng quan hệ thống</h1>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Quản lý và theo dõi tiến độ xây dựng mô hình nhượng quyền</p>
+            </div>
+            <div class="progress-container">
+                <span style="font-size: 0.9rem; font-weight: 600;">Tiến độ hoàn thành:</span>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="overall-progress" style="width: 0%"></div>
+                </div>
+                <span id="progress-text" style="font-size: 0.9rem; font-weight: 700; color: var(--primary);">0%</span>
+            </div>
+        </div>
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" class="section-content active">
+            <div class="overview-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total">14</div>
+                    <div class="stat-label">Tổng hạng mục</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--success);" id="stat-completed">0</div>
+                    <div class="stat-label">Đã hoàn thành</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--warning);" id="stat-pending">14</div>
+                    <div class="stat-label">Đang chờ xử lý</div>
+                </div>
+            </div>
+            <div class="grid">
+                <!-- Vận hành preview -->
+                <div class="card" onclick="document.querySelector('.nav-item[data-target=\'ops\']').click()" style="cursor: pointer;">
+                    <div class="card-icon icon-blue"><i class="fa-solid fa-gears"></i></div>
+                    <h3>1. Hệ thống vận hành</h3>
+                    <p>SOP, quản lý nhân sự, và phần mềm POS.</p>
+                    <div style="display: flex; gap: 5px; margin-top: 1rem;">
+                        <span class="badge" style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">3 Hạng mục</span>
+                    </div>
+                </div>
+                <!-- Pháp lý preview -->
+                <div class="card" onclick="document.querySelector('.nav-item[data-target=\'legal\']').click()" style="cursor: pointer;">
+                    <div class="card-icon icon-purple"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>2. Hồ sơ pháp lý</h3>
+                    <p>Đăng ký nhãn hiệu, hợp đồng, công bố thông tin.</p>
+                    <div style="display: flex; gap: 5px; margin-top: 1rem;">
+                        <span class="badge" style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">3 Hạng mục</span>
+                    </div>
+                </div>
+                <!-- Tài chính preview -->
+                <div class="card" onclick="document.querySelector('.nav-item[data-target=\'finance\']').click()" style="cursor: pointer;">
+                    <div class="card-icon icon-green"><i class="fa-solid fa-wallet"></i></div>
+                    <h3>3. Tài chính & Chi phí</h3>
+                    <p>Dự toán đầu tư, báo cáo mẫu, chính sách phí.</p>
+                    <div style="display: flex; gap: 5px; margin-top: 1rem;">
+                        <span class="badge" style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">3 Hạng mục</span>
+                    </div>
+                </div>
+                <!-- Cung ứng preview -->
+                <div class="card" onclick="document.querySelector('.nav-item[data-target=\'supply\']').click()" style="cursor: pointer;">
+                    <div class="card-icon icon-yellow"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3>4. Chuỗi cung ứng & Thiết kế</h3>
+                    <p>Tiêu chuẩn không gian và nhà cung cấp.</p>
+                    <div style="display: flex; gap: 5px; margin-top: 1rem;">
+                        <span class="badge" style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">2 Hạng mục</span>
+                    </div>
+                </div>
+                <!-- Marketing preview -->
+                <div class="card" onclick="document.querySelector('.nav-item[data-target=\'marketing\']').click()" style="cursor: pointer;">
+                    <div class="card-icon icon-pink"><i class="fa-solid fa-bullhorn"></i></div>
+                    <h3>5. Marketing & Hỗ trợ</h3>
+                    <p>Brand Guidelines, kế hoạch và đào tạo.</p>
+                    <div style="display: flex; gap: 5px; margin-top: 1rem;">
+                        <span class="badge" style="background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">3 Hạng mục</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OPERATIONS SECTION -->
+        <section id="ops" class="section-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon icon-blue"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Cẩm nang vận hành (SOP)</h3>
+                    <p>Tài liệu hướng dẫn chi tiết từng bước mọi hoạt động của quán/cửa hàng, từ khâu mở cửa, phục vụ, pha chế/chế biến, đến đóng cửa và vệ sinh.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-1" class="task-checkbox">
+                        <label for="task-1">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+                    <h3>Quy trình quản lý nhân sự</h3>
+                    <p>Mô tả công việc, tiêu chuẩn tuyển dụng, tài liệu đào tạo (training) cho từng vị trí và quy định chấm công/lương thưởng.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-2" class="task-checkbox">
+                        <label for="task-2">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-blue"><i class="fa-solid fa-desktop"></i></div>
+                    <h3>Hệ thống quản lý</h3>
+                    <p>Đề xuất hoặc cung cấp sẵn phần mềm quản lý bán hàng (POS), quản lý kho và báo cáo từ xa.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-3" class="task-checkbox">
+                        <label for="task-3">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEGAL SECTION -->
+        <section id="legal" class="section-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon icon-purple"><i class="fa-solid fa-copyright"></i></div>
+                    <h3>Đăng ký nhãn hiệu</h3>
+                    <p>Thương hiệu của bạn phải được bảo hộ độc quyền bởi Cục Sở hữu Trí tuệ.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-4" class="task-checkbox">
+                        <label for="task-4">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-purple"><i class="fa-solid fa-file-contract"></i></div>
+                    <h3>Hợp đồng nhượng quyền</h3>
+                    <p>Văn bản pháp lý ràng buộc quyền và nghĩa vụ hai bên, phí nhượng quyền, phí royalty, và các điều khoản phạt.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-5" class="task-checkbox">
+                        <label for="task-5">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-purple"><i class="fa-solid fa-circle-info"></i></div>
+                    <h3>Bản công bố thông tin</h3>
+                    <p>Cung cấp cho đối tác bức tranh tổng quan về hệ thống, lịch sử hoạt động và các yêu cầu bắt buộc.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-6" class="task-checkbox">
+                        <label for="task-6">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINANCE SECTION -->
+        <section id="finance" class="section-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon icon-green"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                    <h3>Bảng dự toán đầu tư</h3>
+                    <p>Liệt kê chi tiết chi phí mặt bằng, thiết kế, máy móc, nguyên vật liệu ban đầu và vốn dự phòng cho đối tác.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-7" class="task-checkbox">
+                        <label for="task-7">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-green"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3>Báo cáo tài chính mẫu</h3>
+                    <p>Thể hiện rõ biên độ lợi nhuận, chi phí vận hành (nhân sự, mặt bằng, điện nước) và thời gian hoàn vốn dự kiến.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-8" class="task-checkbox">
+                        <label for="task-8">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-green"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3>Chính sách phí</h3>
+                    <p>Quy định rõ phí nhượng quyền ban đầu (Franchise Fee), phí quản lý/doanh thu hàng tháng (Royalty Fee), và quỹ marketing.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-9" class="task-checkbox">
+                        <label for="task-9">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUPPLY CHAIN SECTION -->
+        <section id="supply" class="section-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon icon-yellow"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>Tiêu chuẩn thiết kế & thi công</h3>
+                    <p>Bản vẽ kỹ thuật, màu sắc, nội thất, bảng hiệu để đảm bảo tính đồng bộ nhận diện thương hiệu.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-10" class="task-checkbox">
+                        <label for="task-10">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-yellow"><i class="fa-solid fa-boxes-packing"></i></div>
+                    <h3>Chuỗi cung ứng</h3>
+                    <p>Danh sách nhà cung cấp nguyên vật liệu/vật phẩm độc quyền, chính sách đặt hàng và vận chuyển để đảm bảo chất lượng.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-11" class="task-checkbox">
+                        <label for="task-11">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKETING SECTION -->
+        <section id="marketing" class="section-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon icon-pink"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Bộ nhận diện thương hiệu</h3>
+                    <p>Brand Guidelines bao gồm: Logo, font chữ, hình ảnh, thông điệp truyền thông chuẩn hóa.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-12" class="task-checkbox">
+                        <label for="task-12">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-pink"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3>Kế hoạch Marketing</h3>
+                    <p>Chiến lược thu hút khách hàng khi khai trương và các chương trình khuyến mãi định kỳ.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-13" class="task-checkbox">
+                        <label for="task-13">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-pink"><i class="fa-solid fa-person-chalkboard"></i></div>
+                    <h3>Chương trình đào tạo</h3>
+                    <p>Quy trình đào tạo trực tiếp cho chủ nhượng quyền và nhân viên trước khi khai trương.</p>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="task-14" class="task-checkbox">
+                        <label for="task-14">Đánh dấu hoàn thành</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Navigation Logic
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section-content');
+        const pageTitle = document.getElementById('page-title');
+
+        const sectionTitles = {
+            'overview': 'Tổng quan hệ thống',
+            'ops': '1. Hệ thống vận hành & SOP',
+            'legal': '2. Hồ sơ pháp lý',
+            'finance': '3. Mô hình tài chính & chi phí',
+            'supply': '4. Chuỗi cung ứng & Thiết kế',
+            'marketing': '5. Chiến lược Marketing & Hỗ trợ'
+        };
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Update active nav
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+
+                // Update content
+                const targetId = item.getAttribute('data-target');
+                sections.forEach(sec => {
+                    sec.classList.remove('active');
+                    if (sec.id === targetId) {
+                        sec.classList.add('active');
+                    }
+                });
+
+                // Update title
+                pageTitle.textContent = sectionTitles[targetId];
+            });
+        });
+
+        // Progress Tracking Logic
+        const checkboxes = document.querySelectorAll('.task-checkbox');
+        const progressBar = document.getElementById('overall-progress');
+        const progressText = document.getElementById('progress-text');
+        
+        const statCompleted = document.getElementById('stat-completed');
+        const statPending = document.getElementById('stat-pending');
+        const totalTasks = checkboxes.length;
+
+        function updateProgress() {
+            const completedTasks = document.querySelectorAll('.task-checkbox:checked').length;
+            const percentage = Math.round((completedTasks / totalTasks) * 100);
+            
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = percentage + '%';
+            
+            statCompleted.textContent = completedTasks;
+            statPending.textContent = totalTasks - completedTasks;
+            
+            // Save state to local storage
+            const state = {};
+            checkboxes.forEach((cb, index) => {
+                state['task-' + index] = cb.checked;
+            });
+            localStorage.setItem('franchiseProgress', JSON.stringify(state));
+        }
+
+        // Load saved state
+        const savedState = JSON.parse(localStorage.getItem('franchiseProgress') || '{}');
+        checkboxes.forEach((cb, index) => {
+            if (savedState['task-' + index]) {
+                cb.checked = true;
+            }
+            cb.addEventListener('change', updateProgress);
+        });
+
+        // Initial progress calculation
+        updateProgress();
+    </script>
+</body>
+</html>

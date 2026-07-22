@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal: Chiến Lược Thương Hiệu Nhựa Trần Tường</title>
+    <!-- Đã xoá Google Fonts (Inter, Outfit) để sử dụng Times New Roman mặc định -->
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent-1: #0ea5e9;
+            --accent-2: #2563eb;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(14, 165, 233, 0.15);
+            --glass-blur: blur(16px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Background Image from Generate_Image */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.95)),
+                url('images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .nav-logo {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--accent-1);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 50px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #0284c7, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-meta {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: var(--glass-blur);
+            padding: 30px 40px;
+            border-radius: 20px;
+            display: inline-block;
+            text-align: left;
+            margin-top: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            max-width: 700px;
+        }
+
+        .hero-meta p {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+        
+        .hero-meta strong {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        /* Section Global */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            border-radius: 2px;
+        }
+
+        .split-layout {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        .split-img {
+            flex: 1;
+            position: sticky;
+            top: 100px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+        .split-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .split-img:hover img {
+            transform: scale(1.05);
+        }
+        .split-content {
+            flex: 1;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--accent-1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card-summary {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        /* Details / Summary */
+        details {
+            background: rgba(0,0,0,0.02);
+            border-radius: 12px;
+            padding: 10px 15px;
+            margin-top: 15px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--accent-2);
+            outline: none;
+            user-select: none;
+            display: flex;
+            align-items: center;
+        }
+        summary::after {
+            content: '+';
+            margin-left: auto;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        .details-content {
+            margin-top: 15px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 15px;
+        }
+        .details-content ul {
+            padding-left: 20px;
+        }
+        .details-content ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Problem Box */
+        .core-problem {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(254, 226, 226, 0.5) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.05);
+        }
+        .core-problem h3 { color: #dc2626; margin-bottom: 15px; }
+
+        /* Timeline/Phases */
+        .phase {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 40px;
+        }
+        .phase-number {
+            position: absolute;
+            left: 0; top: 0;
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 1.3rem;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+        }
+        .phase-content {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px; padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .phase-content h4 { margin-bottom: 10px; font-size: 1.3rem; }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 40px 20px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: var(--text-muted); font-style: italic;
+        }
+
+        @media (max-width: 900px) {
+            .split-layout { flex-direction: column; }
+            .split-img { position: relative; top: 0; margin-bottom: 30px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">Tổng Kho Nhựa ZCA Branding</div>
+                <div class="nav-links">
+                    <a href="#swot">Phân Tích SWOT</a>
+                    <a href="#competitors">Đối Thủ</a>
+                    <a href="#solutions">Giải Pháp</a>
+                    <a href="#pricing">Bảng Giá</a>
+                </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <h1>Chiến Lược Thương Hiệu<br>Nhựa Trần Tường</h1>
+            <div class="hero-meta">
+                <p><strong>Khách hàng:</strong> Anh Long - Nhựa Trần Tường ZCA (Thái Nguyên)</p>
+                <p><strong>Kênh hiện tại:</strong></p>
+                <ul style="margin-bottom: 15px; padding-left: 20px; color: var(--accent-2);">
+                    <li><a href="https://www.facebook.com/trannhuathainguyen/?locale=vi_VN" target="_blank" style="color:var(--accent-2);">Tổng Kho Nhựa ZCA - Thái Nguyên</a></li>
+                    <li><a href="https://www.facebook.com/tuongnhuahaiphong" target="_blank" style="color:var(--accent-2);">Nhựa Trần Tường - Đại Từ</a></li>
+                    <li><a href="https://www.tiktok.com/@d.nha.nano" target="_blank" style="color:var(--accent-2);">TikTok @d.nha.nano</a></li>
+                </ul>
+                <p><strong>Vấn đề:</strong> Khách sụt giảm 50-60% sau 2 ngày chạy Ads.</p>
+                <p><strong>Tư vấn bởi:</strong> Đất Cảng Agency</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SWOT & Competitors -->
+    <section id="swot" class="section">
+        <div class="container">
+            <h2 class="section-title">1. Phân Tích Hiện Trạng & Cạnh Tranh</h2>
+            
+            <div class="split-layout">
+                <div class="split-img">
+                    <!-- Minh hoạ SWOT -->
+                    <img src="images/swot.jpg" alt="Business Strategy Illustration">
+                </div>
+                
+                <div class="split-content">
+                    <!-- Strengths -->
+                    <div class="card">
+                        <div class="card-icon">🚀</div>
+                        <h3>Điểm mạnh (Strengths)</h3>
+                        <p class="card-summary">Quy mô lớn với 4 kho hàng và tệp khách theo dõi tốt, sản phẩm xu hướng.</p>
+                        <details>
+                            <summary>Xem Chi Tiết</summary>
+                            <div class="details-content">
+                                <ul>
+                                    <li><strong>Quy mô cực lớn:</strong> Sở hữu 4 kho hàng tại Phú Thọ & Thái Nguyên (đã có <a href="https://maps.app.goo.gl/LKBf4Zv69zdcaNpn7" target="_blank" style="color:var(--accent-1);">Google Maps</a>), cung ứng vật tư sỉ/lẻ mạnh mẽ, không bao giờ đứt hàng.</li>
+                                    <li><strong>Tệp người theo dõi tốt:</strong> 4.2K Followers (Kho ZCA) và 2.6K Followers (Đại Từ), rất quý để làm tệp Lookalike.</li>
+                                    <li><strong>Thông điệp rõ ràng:</strong> Slogan "10 NĂM TRONG NGÀNH", công khai giá ("từ 70k/m2"), tạo độ trust địa phương.</li>
+                                    <li><strong>Sản phẩm xu hướng:</strong> Nhựa nano thay thế thạch cao chống ẩm mốc cực tốt.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Weaknesses -->
+                    <div class="card">
+                        <div class="card-icon">⚠️</div>
+                        <h3>Điểm yếu (Weaknesses)</h3>
+                        <p class="card-summary">Google Maps báo đóng cửa, lệ thuộc Ads và thiếu nội dung Storytelling.</p>
+                        <details>
+                            <summary>Xem Chi Tiết</summary>
+                            <div class="details-content">
+                                <ul>
+                                    <li><strong><a href="https://maps.app.goo.gl/LKBf4Zv69zdcaNpn7" target="_blank" style="color: red;">Maps bị báo Đóng Cửa Vĩnh Viễn</a>:</strong> Khách hàng tìm kiếm địa điểm trên Google Maps sẽ thấy thông báo đóng cửa, gây mất uy tín và thất thoát lượng lớn khách tự nhiên.</li>
+                                    <li><strong>Thiếu Storytelling & Thẩm mỹ:</strong> Fanpage chủ yếu đăng kho bãi, xe cộ, thiếu vắng hình ảnh không gian sống cao cấp truyền cảm hứng.</li>
+                                    <li><strong>Lệ thuộc Ads:</strong> Dừng Ads là tương tác giảm 60%. Fanpage không có "đề kháng tự nhiên".</li>
+                                    <li><strong>Thiếu phễu Retargeting:</strong> Mới chỉ chạy Ads phủ rộng để chốt nóng, chưa có luồng chăm sóc khách hàng cũ hoặc khách đã tương tác nhưng chưa mua.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Opportunities -->
+                    <div class="card">
+                        <div class="card-icon">💡</div>
+                        <h3>Cơ hội (Opportunities)</h3>
+                        <p class="card-summary">Thị trường cải tạo nhà rất lớn, đặc biệt khi dùng Video ngắn (TikTok/Reels) thi công Before/After.</p>
+                        <details>
+                            <summary>Xem Chi Tiết</summary>
+                            <div class="details-content">
+                                <ul>
+                                    <li>Nhu cầu chống nồm ẩm cao tại Thái Nguyên.</li>
+                                    <li>Sức mạnh viral của Video dạng "Biến hình" nhà cũ thành mới.</li>
+                                    <li>Chưa ai làm thương hiệu cá nhân bài bản trong ngành nội thất nhựa ngách này.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Competitors -->
+                    <div class="card" id="competitors">
+                        <div class="card-icon">⚔️</div>
+                        <h3>Đối Thủ Cạnh Tranh</h3>
+                        <p class="card-summary">Đối mặt với các "Ông lớn" tổng kho và đội thợ phá giá truyền thống.</p>
+                        <details>
+                            <summary>Xem Chi Tiết</summary>
+                            <div class="details-content">
+                                <ul>
+                                    <li><strong>Tổng kho Haroma (<a href="https://tamopnhua.vn/" target="_blank">Web</a>):</strong> Đa kênh mạnh, chuyên nghiệp nhưng thiếu tính Local.</li>
+                                    <li><strong>Nội thất Việt Ánh (<a href="https://noithatvietanh.com.vn/" target="_blank">Web</a>):</strong> Cung ứng mạnh, độ phủ nhận diện thương hiệu cá nhân ở Thái Nguyên chưa cao.</li>
+                                    <li><strong>Đối thủ gián tiếp:</strong> Đội thợ lẻ, thạch cao, sơn cạnh tranh giá cực gắt.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Marketing Solutions -->
+    <section id="solutions" class="section">
+        <div class="container">
+            <h2 class="section-title">2. Giải Pháp Truyền Thông & Xây Kênh</h2>
+            
+            <div class="core-problem">
+                <h3>Vấn Đề Cốt Lõi (Ad Fatigue)</h3>
+                <p>Tụt khách sau 2 ngày là do "Vắt kiệt nội dung Ads". Khách nội thất cần 1-3 tháng cân nhắc. Nếu chỉ hớt váng, sẽ mãi phải đốt tiền Ads.</p>
+            </div>
+
+            <div class="split-layout">
+                <div class="split-content">
+                    <div class="phase">
+                        <div class="phase-number">1</div>
+                        <div class="phase-content">
+                            <h4>Tái cấu trúc Content (70/30)</h4>
+                            <p class="card-summary">Tập trung vào Evergreen Content (sống lâu) và Video Before/After thay vì chỉ chốt đơn.</p>
+                            <details>
+                                <summary>Xem Chi Tiết</summary>
+                                <div class="details-content">
+                                    <p>Tăng 70% nội dung trao giá trị: "So sánh nhựa nano và thạch cao", "Chi phí cải tạo 20m2". Giảm bán hàng xuống 30%. Tập trung Series "Giải Cứu Nhà Ẩm Mốc" dạng Reels/TikTok để đạt độ viral tự nhiên.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="phase">
+                        <div class="phase-number">2</div>
+                        <div class="phase-content">
+                            <h4>Quảng Cáo Phễu & Local SEO Map</h4>
+                            <p class="card-summary">Phủ sóng Local SEO Map 4 kho hàng và chạy Ads Phễu Retargeting.</p>
+                            <details>
+                                <summary>Xem Chi Tiết</summary>
+                                <div class="details-content">
+                                    <p><strong>Local SEO:</strong> Tối ưu 4 địa điểm lên Google Maps. Khách tìm "nhựa ốp tường Phú Thọ/Thái Nguyên" sẽ ra kho của anh Long ở top 1, kéo khách đến tận kho mà không tốn tiền Ads.</p>
+                                    <p><strong>Quảng cáo vị trí:</strong> Chạy Ads bán kính quanh 4 kho hàng với thông điệp "Kho ngay gần nhà".</p>
+                                    <p><strong>Phễu Retargeting:</strong> Chạy View Video mồi, sau đó chạy Tin nhắn NHẮM LẠI những ai đã xem trên 50% Video để chốt sale.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="phase">
+                        <div class="phase-number">3</div>
+                        <div class="phase-content">
+                            <h4>Xây Kênh TikTok Chuyên Nghiệp</h4>
+                            <p class="card-summary">Triển khai gói dịch vụ Quản trị Kênh & Sản xuất Video Short trọn gói từ Đất Cảng Agency.</p>
+                            <details>
+                                <summary>Xem Chi Tiết</summary>
+                                <div class="details-content">
+                                    <p>Đội ngũ Media chuyên nghiệp sẽ lo từ A-Z: Lên kịch bản Before/After, quay dựng tại công trình thực tế ở Thái Nguyên, hậu kỳ bắt trend. Giúp duy trì lượng video đều đặn, chất lượng cao mà không cần anh Long tự loay hoay sản xuất.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="phase">
+                        <div class="phase-number">4</div>
+                        <div class="phase-content">
+                            <h4>Personal Branding (Anh Long)</h4>
+                            <p class="card-summary">Đưa anh Long lên sóng làm "Chuyên gia không gian sống" địa phương.</p>
+                            <details>
+                                <summary>Xem Chi Tiết</summary>
+                                <div class="details-content">
+                                    <p>Khách hàng tỉnh chuộng "Người thật việc thật". Uy tín cá nhân của ông chủ đi khảo sát, bắt bệnh tường nồm ẩm sẽ chốt Sale tốt gấp nhiều lần Fanpage vô hồn.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-img">
+                    <!-- Minh hoạ Marketing Funnel -->
+                    <img src="images/funnel.jpg" alt="Digital Marketing Funnel Illustration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2 class="section-title">3. Bảng Giá Đầu Tư Dự Kiến</h2>
+            
+            <h4 style="font-size: 1.2rem; font-weight: 700; color: var(--accent-1); margin-top: 2rem; margin-bottom: 1rem; border-left: 4px solid var(--primary-1); padding-left: 0.5rem;">3.1. Hạng mục 1: Gói Sản xuất Nội dung Hàng tháng</h4>
+            <p style="font-size: 0.95rem; color: #475569; margin-bottom: 1rem;">Tập trung vào việc duy trì tần suất xuất hiện và xây dựng cộng đồng người theo dõi trên các nền tảng mạng xã hội.</p>
+            <div style="overflow-x:auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                    <thead style="background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: white;">
+                        <tr>
+                            <th style="padding: 1rem; text-align: left;">Hạng mục dịch vụ Đất Cảng Agency</th>
+                            <th style="padding: 1rem; text-align: center;">Số lượng</th>
+                            <th style="padding: 1rem; text-align: right;">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Quản trị kênh TikTok</strong><br><small style="color: #64748b;">Lên kịch bản, đăng bài, định hướng kênh, hashtag chuẩn SEO</small></td>
+                            <td style="padding: 1rem; text-align: center;">30 Ngày</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">3.499.000 đ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Quản trị Fanpage Facebook</strong><br><small style="color: #64748b;">Quản trị và phân phối 30 video/bài đăng lên nền tảng Facebook (Gói 2 - Nâng cao)</small></td>
+                            <td style="padding: 1rem; text-align: center;">30 Ngày</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">9.499.000 đ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Sản xuất Video Short (Gói 2)</strong><br><small style="color: #64748b;">Quay dựng trực tiếp công trình, hậu kỳ capcut bắt trend Before/After</small></td>
+                            <td style="padding: 1rem; text-align: center;">30 Video</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">20.099.000 đ</td>
+                        </tr>
+                        <tr style="background: rgba(59, 130, 246, 0.1);">
+                            <td colspan="2" style="padding: 1rem; text-align: right; font-weight: bold; color: var(--accent-1);">TỔNG HẠNG MỤC 1:</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: bold; color: var(--accent-1); font-size: 1.2rem;">33.097.000 đ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="font-size: 1.2rem; font-weight: 700; color: var(--accent-1); margin-top: 2rem; margin-bottom: 1rem; border-left: 4px solid var(--primary-1); padding-left: 0.5rem;">3.2. Hạng mục 2: Gói Thương hiệu Đầu tư 1 Lần</h4>
+            <p style="font-size: 0.95rem; color: #475569; margin-bottom: 1rem;">Các hạng mục nền tảng, thiết lập tài sản số vững chắc cho doanh nghiệp.</p>
+            <div style="overflow-x:auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                    <thead style="background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: white;">
+                        <tr>
+                            <th style="padding: 1rem; text-align: left;">Hạng mục dịch vụ Đất Cảng Agency</th>
+                            <th style="padding: 1rem; text-align: center;">Số lượng</th>
+                            <th style="padding: 1rem; text-align: right;">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Khởi tạo & Đồng bộ Google Maps</strong><br><small style="color: #64748b;">Khởi tạo, xác minh, ghim vị trí kho chính, đồng bộ đa nền tảng (2.499k/điểm)</small></td>
+                            <td style="padding: 1rem; text-align: center;">1 Điểm</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">2.499.000 đ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Thiết kế Website (Gói cơ bản)</strong><br><small style="color: #64748b;">Thiết kế Landing page/Website giới thiệu doanh nghiệp cơ bản, chuẩn SEO</small></td>
+                            <td style="padding: 1rem; text-align: center;">1 Gói</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">15.999.000 đ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Từ khóa tối ưu AI cơ bản</strong><br><small style="color: #64748b;">Ứng dụng AI phân tích và tối ưu bộ từ khóa tìm kiếm, tăng thứ hạng tự nhiên</small></td>
+                            <td style="padding: 1rem; text-align: center;">1 Gói</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">10.000.000 đ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Chụp ảnh TMĐT (Gói cơ bản)</strong><br><small style="color: #64748b;">Kỹ thuật chụp nền trắng, tách nền chuẩn xác, hiển thị chi tiết vật liệu và tem mác (Tối ưu cho Website)</small></td>
+                            <td style="padding: 1rem; text-align: center;">50 ảnh</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">3.199.000 đ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Thiết kế Logo & Nhận diện thương hiệu (Nâng cao)</strong><br><small style="color: #64748b;">Thiết kế Logo (5 options), quy chuẩn đồ họa, hệ thống nhận diện văn phòng</small></td>
+                            <td style="padding: 1rem; text-align: center;">1 Gói</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">8.499.000 đ</td>
+                        </tr>
+                        <tr style="background: rgba(59, 130, 246, 0.1);">
+                            <td colspan="2" style="padding: 1rem; text-align: right; font-weight: bold; color: var(--accent-1);">TỔNG HẠNG MỤC 2:</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: bold; color: var(--accent-1); font-size: 1.2rem;">40.196.000 đ</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 1rem;"><em>*Bảng giá ưu tiên giải quyết ngay điểm yếu tử huyệt (Google Maps bị đóng) và thiết lập mũi nhọn Marketing mới (TikTok Video Short) để không còn bị phụ thuộc vào Ads chốt đơn ngắn hạn.</em></p>
+                
+                <!-- Bảng báo giá Quảng Cáo tách riêng -->
+                <h4 style="font-size: 1.2rem; font-weight: 700; color: var(--accent-1); margin-top: 2rem; margin-bottom: 1rem; border-left: 4px solid var(--primary-1); padding-left: 0.5rem;">3.3. Ngân sách Quảng cáo (Advertising)</h4>
+                <p style="font-size: 0.95rem; color: #475569; margin-bottom: 1rem;">Phần chi phí chạy quảng cáo được tách riêng, bao gồm ngân sách chi tiêu trực tiếp cho nền tảng và phí dịch vụ quản lý của Đất Cảng Agency (10% trên tổng ngân sách).</p>
+                
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+                            <th style="padding: 1rem; text-align: left; font-weight: 600; color: #334155;">Hạng mục</th>
+                            <th style="padding: 1rem; text-align: center; font-weight: 600; color: #334155;">Số lượng</th>
+                            <th style="padding: 1rem; text-align: right; font-weight: 600; color: #334155;">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Ngân sách Quảng cáo (Đề xuất)</strong><br><small style="color: #64748b;">Ngân sách nạp trực tiếp cho nền tảng (thu hút tương tác, xây kênh thương hiệu).</small></td>
+                            <td style="padding: 1rem; text-align: center;">30 Ngày</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">20.000.000 đ</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 1rem;"><strong>Phí quản lý Quảng cáo (10%)</strong><br><small style="color: #64748b;">Setup, A/B Testing, tối ưu hóa chiến dịch hàng ngày, báo cáo hiệu suất định kỳ.</small></td>
+                            <td style="padding: 1rem; text-align: center;">1 Gói</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: 600;">2.000.000 đ</td>
+                        </tr>
+                        <tr style="background: rgba(16, 185, 129, 0.1);">
+                            <td colspan="2" style="padding: 1rem; text-align: right; font-weight: bold; color: #059669;">TỔNG NGÂN SÁCH QUẢNG CÁO:</td>
+                            <td style="padding: 1rem; text-align: right; font-weight: bold; color: #059669; font-size: 1.2rem;">22.000.000 đ</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin-top: 2rem; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); padding: 1.5rem; border-radius: 12px; color: white; text-align: center; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.5rem;">TỔNG CỘNG ĐẦU TƯ GIAI ĐOẠN 1</h3>
+                    <div style="font-size: 2.5rem; font-weight: 900; letter-spacing: -1px;">95.293.000 đ</div>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #64748b;"><em>* Bảng giá ưu tiên giải quyết ngay điểm yếu tử huyệt (Google Maps bị đóng) và thiết lập mũi nhọn Marketing mới (TikTok Video Short) để tránh phụ thuộc Ads ngắn hạn.</em></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026. Giải pháp được biên soạn bởi Đất Cảng Agency.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

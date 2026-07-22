@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Xuất & Báo Giá Marketing - Giai Điệu Biển</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <!-- Thanh Menu Trên Cùng (Navbar) -->
+    <nav class="navbar glass-panel">
+        <div class="nav-brand">Giai Điệu Biển Proposal</div>
+        <ul class="nav-links">
+            <li><a href="#section-info">Thông tin chung</a></li>
+            <li><a href="#section-swot">Thực trạng (SWOT)</a></li>
+            <li><a href="#section-strategy">5 Trụ cột chiến lược</a></li>
+            <li><a href="#section-creative">Yêu cầu sáng tạo</a></li>
+            <li><a href="#section-pricing">Báo giá dịch vụ</a></li>
+        </ul>
+        <button class="btn-primary nav-btn" onclick="scrollToContent('section-pricing')">Xem Báo Giá</button>
+    </nav>
+
+    <header class="hero" style="background-image: url('assets/hero.jpg');">
+        <div class="hero-content glass-panel">
+            <h1 class="fade-in-up">ĐỀ XUẤT CHIẾN LƯỢC MARKETING</h1>
+            <h2 class="fade-in-up delay-1">NHÀ HÀNG GIAI ĐIỆU BIỂN</h2>
+            <p class="subtitle fade-in-up delay-2">Đất Cảng Agency - Thực chiến tạo Lead, thúc doanh số</p>
+            <button class="btn-primary fade-in-up delay-3" onclick="scrollToContent('main-content')">Khám Phá Ngay</button>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+        <!-- Section I: Thông tin chung -->
+        <section id="section-info" class="card slide-in">
+            <div class="card-header">
+                <i class="fa-solid fa-circle-info"></i>
+                <h2>I. THÔNG TIN CHUNG THƯƠNG HIỆU</h2>
+            </div>
+            <div class="card-summary flex-summary">
+                <img src="assets/s1.jpg" alt="Nhà Hàng Giai Điệu Biển" class="summary-img">
+                <div class="summary-text">
+                    <p><strong>Khách hàng:</strong> Anh Nguyễn Nam - Chủ nhà hàng Giai Điệu Biển Cát Bà (View pháo hoa).</p>
+                    <button class="btn-outline toggle-btn" onclick="toggleDetails('details-1')">Chi Tiết <i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div id="details-1" class="card-details">
+                <div class="markdown-content">
+                    <ul>
+                        <li><strong>Tên doanh nghiệp/Thương hiệu:</strong> Nhà Hàng Hải Sản Giai Điệu Biển (Melody of the Sea)</li>
+                        <li><strong>Sản phẩm/Ngành hàng kinh doanh:</strong> Dịch vụ F&B (Nhà hàng Hải sản, Phục vụ khách du lịch, Tổ chức sự kiện sinh nhật).</li>
+                        <li><strong>Vị trí:</strong> Cát Bà (Tọa độ: 20.7223136, 107.0461228)</li>
+                        <li><strong>Website/Fanpage hiện tại:</strong>
+                            <ul>
+                                <li><a href="https://www.tiktok.com/@nhahanggiaidieubien" target="_blank">TikTok: @nhahanggiaidieubien</a></li>
+                                <li><a href="https://www.facebook.com/profile.php?id=61586472345614" target="_blank">Facebook: Giai Điệu Biển Cát Bà</a></li>
+                            </ul>
+                        </li>
+                        <li><strong>Thông tin người đại diện làm việc:</strong>
+                            <ul>
+                                <li><em>Họ và tên:</em> Anh Nguyễn Nam</li>
+                                <li><em>Chức vụ:</em> Chủ Nhà Hàng</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section II: Đánh giá thực trạng -->
+        <section id="section-swot" class="card slide-in">
+            <div class="card-header">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h2>II. ĐÁNH GIÁ THỰC TRẠNG (SWOT)</h2>
+            </div>
+            <div class="card-summary flex-summary">
+                <img src="assets/seafood.jpg" alt="Hải sản Giai Điệu Biển" class="summary-img">
+                <div class="summary-text">
+                    <p>Sở hữu <strong>View pháo hoa triệu đô độc nhất</strong> tại Cát Bà nhưng kênh truyền thông (TikTok, SEO) chưa đủ mạnh để tiếp cận tệp khách hàng tiềm năng.</p>
+                    <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;"><i class="fa-solid fa-chart-simple"></i> * Cát Bà đón khoảng 3 triệu lượt khách du lịch mỗi năm (Nguồn: Sở Du lịch Hải Phòng).</p>
+                    <button class="btn-outline toggle-btn" onclick="toggleDetails('details-2')">Chi Tiết <i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div id="details-2" class="card-details">
+                <div class="markdown-content">
+                    <h3>1. Điểm mạnh (Strengths)</h3>
+                    <ul>
+                        <li><strong>Vị trí đắc địa (USP lõi):</strong> Sở hữu "View pháo hoa triệu đô độc nhất toàn cảnh tại Cát Bà". Đây là điểm nhấn check-in cực kỳ thu hút giới trẻ và khách du lịch.</li>
+                        <li><strong>Sản phẩm mồi tốt:</strong> Có sẵn các "Combo hải sản" và "Voucher tổ chức sinh nhật" giúp kích thích nhu cầu theo nhóm và gia đình.</li>
+                        <li><strong>Truyền thông bảo chứng:</strong> Được VTV ghi nhận là một trong những nhà hàng nổi bật mùa hè 2026 tại Cát Bà. (Điểm tựa niềm tin lớn).</li>
+                        <li><strong>Tư duy tiếp cận:</strong> Đã có ý thức xây dựng kênh TikTok và sử dụng video ngắn quay cảnh trực quan "bão ngoài trời - ấm áp bên trong".</li>
+                    </ul>
+
+                    <h3>2. Điểm yếu (Weaknesses)</h3>
+                    <ul>
+                        <li><strong>Kênh mạng xã hội chưa đủ sức bật:</strong> Lượng theo dõi trên TikTok còn rất hạn chế (khoảng 65 follower), nội dung video chưa được tối ưu để tạo độ Viral lớn dù sở hữu view đẹp.</li>
+                        <li><strong>Mức độ hiện diện trên Search (SEO) thấp:</strong> Khách hàng tìm kiếm "Nhà hàng hải sản Cát Bà" đa phần trả về kết quả của các đối thủ lớn (Hải Yến, Marigold). Khả năng khách hàng tự tìm thấy Giai Điệu Biển trên Google/Facebook Search là rất thấp.</li>
+                        <li><strong>Tính thời vụ:</strong> Điểm mạnh "View pháo hoa" chỉ thực sự bùng nổ vào các dịp lễ hoặc sự kiện bắn pháo hoa. Thiếu các thông điệp truyền thông mạnh mẽ cho những ngày thường.</li>
+                        <li><em>Lưu ý dữ liệu:</em> Cát Bà đón khoảng 3 triệu lượt khách du lịch mỗi năm (Nguồn: Sở Du lịch Hải Phòng). Đây là tệp khách hàng tiềm năng khổng lồ nếu tiếp cận đúng cách.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section III: 5 Trụ cột chiến lược -->
+        <section id="section-strategy" class="card slide-in">
+            <div class="card-header">
+                <i class="fa-solid fa-bullseye"></i>
+                <h2>III. 5 TRỤ CỘT CHIẾN LƯỢC</h2>
+            </div>
+            <div class="card-summary flex-summary">
+                <img src="assets/s3.jpg" alt="Chiến lược và đối tượng" class="summary-img">
+                <div class="summary-text">
+                    <p>Chiến lược tập trung vào tái định vị nội dung, tối ưu Local SEO, phủ sóng mạng lưới hội nhóm và quảng cáo tạo phễu đặt bàn nhằm kéo <strong>Lead trực tiếp</strong>.</p>
+                    <button class="btn-outline toggle-btn" onclick="toggleDetails('details-3')">Chi Tiết <i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div id="details-3" class="card-details">
+                <div class="markdown-content">
+                    <h3>1. Mục tiêu Chiến dịch (Business & Campaign Objectives)</h3>
+                    <ul>
+                        <li><strong>Tạo Lead/Inbox trực tiếp:</strong> Tăng lượng khách đặt bàn trước (booking) qua Fanpage/Hotline trước khi khách đến Cát Bà.</li>
+                        <li><strong>Brand Awareness:</strong> Tối ưu hóa kênh TikTok và Facebook để định vị Giai Điệu Biển là "Nhà hàng có view check-in đẹp nhất Cát Bà".</li>
+                        <li><strong>Phát triển kênh:</strong> Kéo lượng follower TikTok lên mức 5k - 10k bằng các video ngắn viral, thu hút tệp khách du lịch trẻ.</li>
+                    </ul>
+
+                    <h3>2. Lợi thế Bán hàng Độc nhất (USP) tập trung khai thác</h3>
+                    <ul>
+                        <li><strong>View:</strong> Nhà hàng View pháo hoa & chill nhất Cát Bà.</li>
+                        <li><strong>Tin cậy:</strong> Nhà hàng hải sản được VTV đưa tin giới thiệu mùa hè 2026.</li>
+                        <li><strong>Trải nghiệm:</strong> Dịch vụ tổ chức sinh nhật/tiệc nhóm trọn gói với nhiều ưu đãi.</li>
+                    </ul>
+
+                    <h3>3. Chân dung Khách hàng Mục tiêu (Target Audience)</h3>
+                    <ul>
+                        <li><strong>Nhóm đối tượng chính (B2C):</strong> Khách du lịch (đặc biệt từ Hà Nội, Hải Phòng, Quảng Ninh và các tỉnh miền Bắc).</li>
+                        <li><strong>Đặc điểm:</strong> Nam/Nữ từ 22 - 45 tuổi. Có sở thích đi du lịch tự túc, đi theo gia đình hoặc nhóm bạn, thích chụp ảnh check-in (sống ảo).</li>
+                        <li><strong>Nỗi đau (Pain points):</strong> Sợ bị "chặt chém" giá hải sản ở khu du lịch, sợ nhà hàng đông đúc ồn ào không có không gian riêng, không biết chỗ nào ăn ngon mà cảnh đẹp.</li>
+                    </ul>
+                    
+                    <div style="background: rgba(255,255,255,0.6); padding: 12px; border-radius: 8px; border-left: 4px solid var(--primary-color); margin: 15px 0;">
+                        <p style="font-size: 0.95rem; margin: 0;"><i class="fa-solid fa-database"></i> <strong>Dữ liệu Insights:</strong> Khoảng 70% khách du lịch nội địa ưu tiên chọn nhà hàng hải sản có không gian "sống ảo" đẹp và bảng giá niêm yết rõ ràng (Nguồn: Báo cáo xu hướng du lịch Việt Nam 2025).</p>
+                    </div>
+
+                    <h3>4. Giải pháp Marketing Cụ thể từ Đất Cảng Agency (Actionable Solutions)</h3>
+                    <ul>
+                        <li><strong>Giải pháp 1: Tái định vị Nội dung Đa Kênh (Content Repositioning)</strong>
+                            <ul>
+                                <li>Đóng gói toàn bộ hình ảnh VTV đưa tin thành bộ nhận diện "Trust Mark" dán lên mọi ấn phẩm, banner fanpage và ghim trên đầu kênh TikTok.</li>
+                                <li>Xây dựng chuỗi video TikTok theo format: Review trải nghiệm (POV), Khám phá món ăn, Hướng dẫn đi Cát Bà 2 ngày 1 đêm (Lồng ghép nhà hàng).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Giải pháp 2: Chiếm lĩnh Mạng lưới Hội Nhóm (Seeding & PR)</strong>
+                            <ul>
+                                <li>Đất Cảng Agency sẽ triển khai chiến dịch Seeding dày đặc trên các group du lịch lớn (Review Cát Bà, Check-in Hải Phòng) dưới góc độ "Khách du lịch trải nghiệm view pháo hoa triệu đô" để kích thích sự tò mò.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Giải pháp 3: Tối ưu Tìm kiếm (Local SEO & Google Maps)</strong>
+                            <ul>
+                                <li>Tối ưu hóa lại Google Maps, thêm đầy đủ menu, hình ảnh chất lượng cao.</li>
+                                <li>Sử dụng chiến lược SEO từ khóa ngách: <em>"Nhà hàng view đẹp Cát Bà"</em>, <em>"Ăn hải sản Cát Bà giá rẻ"</em>.</li>
+                                <li><em style="font-size:0.9rem; color: #555;"><i class="fa-brands fa-google"></i> (Lượng tìm kiếm "Nhà hàng Cát Bà": 50,000+ lượt/tháng - Nguồn: Google Keyword Planner)</em></li>
+                            </ul>
+                        </li>
+                        <li><strong>Giải pháp 4: Chạy Ads tạo Phễu Đặt Bàn (Performance Marketing)</strong>
+                            <ul>
+                                <li>Chạy quảng cáo Facebook Ads tập trung vào các gói Combo Hải Sản & Gói Tổ chức sinh nhật nhắm mục tiêu đến tệp khách du lịch chuẩn bị đi Cát Bà.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section IV: Yêu cầu sáng tạo -->
+        <section id="section-creative" class="card slide-in">
+            <div class="card-header">
+                <i class="fa-solid fa-palette"></i>
+                <h2>IV. YÊU CẦU SÁNG TẠO & PHONG CÁCH</h2>
+            </div>
+            <div class="card-summary flex-summary">
+                <img src="assets/s4.jpg" alt="Sáng tạo và phong cách" class="summary-img">
+                <div class="summary-text">
+                    <p>Phong cách <strong>Chân thực, Đời thường</strong>, nhấn mạnh yếu tố <strong>"Chill"</strong> và sự hiếu khách của người dân miền biển.</p>
+                    <button class="btn-outline toggle-btn" onclick="toggleDetails('details-4')">Chi Tiết <i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div id="details-4" class="card-details">
+                <div class="markdown-content">
+                    <ul>
+                        <li><strong>Phong cách truyền thông:</strong> Chân thực, Đời thường nhưng vẫn đảm bảo sự Sang trọng của view ngắm biển. Nhấn mạnh yếu tố "Chill".</li>
+                        <li><strong>Tone of Voice:</strong> Thân thiện, chào mời nhiệt tình, mang đậm chất mến khách của người làm dịch vụ du lịch.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section V: Báo Giá Dịch Vụ -->
+        <section id="section-pricing" class="card slide-in">
+            <div class="card-header">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <h2>V. BẢNG BÁO GIÁ CHIẾN LƯỢC MARKETING (PHASE 1)</h2>
+            </div>
+            <div class="card-summary flex-summary">
+                <img src="assets/s5.jpg" alt="Báo giá chiến lược" class="summary-img">
+                <div class="summary-text">
+                    <p>Bảng dự toán chi phí triển khai theo tháng. Tập trung phân bổ vào <strong>Video</strong> và <strong>Seeding Group</strong> để tạo hiệu ứng nhanh chóng, kết hợp ngân sách Ads linh hoạt.</p>
+                    <button class="btn-outline toggle-btn" onclick="toggleDetails('details-5')">Chi Tiết Báo Giá <i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+            </div>
+            <div id="details-5" class="card-details">
+                <div class="markdown-content">
+                    <h3>1. Bảng Dự Toán Chi Phí Dịch Vụ (Agency Fee)</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; background: rgba(255,255,255,0.7); border-radius: 8px;">
+                            <thead>
+                                <tr style="background: var(--primary-color); color: white;">
+                                    <th style="padding: 10px; border: 1px solid #ddd;">STT</th>
+                                    <th style="padding: 10px; border: 1px solid #ddd;">Hạng mục (Sản phẩm/Dịch vụ)</th>
+                                    <th style="padding: 10px; border: 1px solid #ddd;">Số lượng</th>
+                                    <th style="padding: 10px; border: 1px solid #ddd;">Đơn giá (VNĐ)</th>
+                                    <th style="padding: 10px; border: 1px solid #ddd;">Thành tiền (VNĐ)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="background: rgba(0, 119, 182, 0.1); font-weight: bold;">
+                                    <td colspan="5" style="padding: 10px; border: 1px solid #ddd;">I. Tái định vị Nội dung Đa Kênh</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd;">Quản trị kênh Tiktok<br><small><i>(Chưa bao gồm chi phí sản xuất nội dung)</i></small></td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1 tháng</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">3.499.000</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">3.499.000</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">2</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd;">Quản trị Fanpage (Gói Cơ Bản)</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1 tháng</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">6.499.000</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">6.499.000</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">3</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd;">Sản xuất Video Short (Gói 1)</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">15 Video</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">12.499.000</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">12.499.000</td>
+                                </tr>
+                                <tr style="background: rgba(0, 119, 182, 0.1); font-weight: bold;">
+                                    <td colspan="5" style="padding: 10px; border: 1px solid #ddd;">II. Chiếm lĩnh Hội Nhóm & SEO</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">4</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd;">Seeding Group Du lịch Cát Bà</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1 gói</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">3.000.000</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">3.000.000</td>
+                                </tr>
+                                <tr style="background: rgba(0, 119, 182, 0.1); font-weight: bold;">
+                                    <td colspan="5" style="padding: 10px; border: 1px solid #ddd;">III. Performance Marketing (Chạy Ads)</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">5</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd;">Phí Quản lý Chạy Quảng Cáo</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">10% NS</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">1.500.000*</td>
+                                    <td style="padding: 10px; border: 1px solid #ddd; text-align: right;">1.500.000</td>
+                                </tr>
+                                <tr style="background: rgba(255, 183, 3, 0.3); font-weight: bold; font-size: 1.1rem;">
+                                    <td colspan="4" style="padding: 15px; border: 1px solid #ddd; text-align: right;">TỔNG CỘNG (Chưa VAT)</td>
+                                    <td style="padding: 15px; border: 1px solid #ddd; text-align: right; color: #d00000;">26.997.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>2. Ngân Sách Quảng Cáo Dự Kiến (Media Spend)</h3>
+                    <div style="background: rgba(255,255,255,0.6); padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent-color); margin: 15px 0;">
+                        <p style="font-size: 1.05rem; margin-bottom: 10px;"><strong>Ngân sách chạy Ads dự kiến:</strong> <span style="color: #d00000; font-weight: bold;">10.000.000 VNĐ - 15.000.000 VNĐ / tháng</span></p>
+                        <p style="margin-bottom: 5px;"><strong>Chiến lược phân bổ:</strong></p>
+                        <ul style="margin-bottom: 0;">
+                            <li>70% ngân sách: Đẩy mạnh post bán "Combo Hải Sản" và "Tiệc Sinh Nhật" thu Lead trực tiếp.</li>
+                            <li>30% ngân sách: Quảng bá Video định vị không gian "Nhà hàng view pháo hoa triệu đô" tăng Brand Awareness.</li>
+                        </ul>
+                    </div>
+
+                    <h3>3. Thuyết minh Báo giá</h3>
+                    <ul>
+                        <li>Ngân sách được phân bổ trọng tâm vào <strong>Nội dung Video</strong> và <strong>Phủ sóng Group</strong> vì đây là 2 kênh tác động mạnh nhất đến quyết định chọn quán ăn của giới trẻ khi đi du lịch Cát Bà.</li>
+                        <li>Mức giá <strong>Quản trị kênh TikTok (3.499.000 VNĐ)</strong> là gói vận hành tiêu chuẩn, bóc tách rõ ràng với chi phí sản xuất để tối ưu hiệu quả quay dựng chuyên nghiệp tại Cát Bà.</li>
+                        <li>Khoản ngân sách Ads dự kiến là linh hoạt. Nếu hệ thống ghi nhận tỷ lệ chốt bàn tốt, khách hàng có thể scale (tăng) ngân sách vào các dịp lễ/cuối tuần.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer glass-panel slide-in">
+            <p><strong>XÁC NHẬN CỦA ĐẠI DIỆN CLIENT</strong></p>
+            <p><em>Ngày duyệt: ____ / ____ / 2026</em></p>
+            <button class="btn-primary" onclick="alert('Cảm ơn bạn đã xem Proposal!')">Phê Duyệt Đề Xuất</button>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Chiến Lược: Nội Thất Happy Home | Đất Cảng Agency</title>
+    <style>
+        :root {
+            --primary: #c0392b; /* Đỏ cam gạch */
+            --primary-dark: #922b21;
+            --secondary: #d35400; 
+            --dark: #2c3e50; /* Xám đen công nghiệp */
+            --light: #fdfbf7; /* Off-white, vân gỗ mộc */
+            --white: #ffffff;
+            --text-main: #333333;
+            --text-muted: #7f8c8d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Tái sử dụng chung */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-left: 30px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.95)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-agency {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: block;
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+            margin-top: 10px;
+        }
+
+        .hero p.slogan {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .hero p.account {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #ecf0f1;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Section 1: Insight */
+        .insight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .insight-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .insight-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .insight-card h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .insight-card h3 span {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-left: 15px;
+        }
+
+        .pain-desire {
+            margin-top: 20px;
+        }
+        
+        .pain-desire h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .pain-desire .desire-title {
+            color: #27ae60;
+            margin-top: 20px;
+        }
+
+        .pain-desire ul {
+            list-style-type: none;
+        }
+
+        .pain-desire ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+
+        .pain-desire ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Section 2: Competitors */
+        .competitor-bg {
+            background-color: #ecf0f1;
+        }
+
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .comp-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comp-header {
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        .comp-header.xhome { background-color: #34495e; }
+        .comp-header.rio { background-color: #2980b9; }
+        .comp-header.myduyen { background-color: #7f8c8d; }
+
+        .comp-body {
+            padding: 25px;
+        }
+
+        .comp-body h5 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .comp-body p {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .happy-home-advantage {
+            margin-top: 50px;
+            background: var(--dark);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .happy-home-advantage h3 {
+            color: var(--secondary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Section 3: Positioning */
+        .positioning-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pos-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .pos-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .pos-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .pos-card h4 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .big-guarantee {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #fadbd8;
+            border-left: 8px solid #c0392b;
+            border-radius: 5px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #c0392b;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        /* Section 4: Action Plan */
+        .action-bg {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .action-bg .section-title {
+            color: var(--white);
+        }
+
+        .action-bg .section-title::after {
+            background-color: var(--secondary);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: rgba(255,255,255,0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .time-box {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .time-box.left { left: 0; }
+        .time-box.right { left: 50%; }
+
+        .time-box::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: var(--secondary);
+            border: 4px solid var(--dark);
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .time-box.right::after {
+            left: -10px;
+        }
+
+        .time-content {
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .time-content:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.02);
+        }
+
+        .time-content h3 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .time-content ul {
+            list-style-type: none;
+            margin-bottom: 15px;
+        }
+
+        .time-content ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .time-content ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        /* Section 5: Pricing (New Grid Layout) */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #eaeaea;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+        }
+
+        .popular-badge {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-header {
+            padding: 30px 20px;
+            text-align: center;
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .pricing-card.popular .pricing-header {
+            background-color: var(--dark); /* Giữ tone trầm cho sang */
+        }
+
+        .pricing-header h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #ecf0f1;
+        }
+
+        .pricing-header .price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .pricing-header .price span {
+            font-size: 1rem;
+            font-weight: normal;
+            opacity: 0.7;
+        }
+
+        .pricing-body {
+            padding: 30px;
+        }
+
+        .pricing-body ul {
+            list-style: none;
+        }
+
+        .pricing-body ul li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            color: var(--text-main);
+            font-size: 1.05rem;
+        }
+
+        .pricing-body ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .pricing-footer-fees {
+            background: #ecf0f1;
+            padding: 30px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .fee-box {
+            background: var(--white);
+            padding: 20px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .fee-box h4 {
+            color: var(--dark);
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .fee-box p {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .fee-box span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .insight-grid, .comp-grid, .positioning-grid, .pricing-grid, .pricing-footer-fees {
+                grid-template-columns: 1fr;
+            }
+            .timeline::after { left: 31px; }
+            .time-box {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .time-box.left, .time-box.right { left: 0; }
+            .time-box.left::after, .time-box.right::after { left: 21px; }
+            .hero h1 { font-size: 2rem; }
+            .hero h1 span { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">HAPPY <span>HOME</span></a>
+            <div class="nav-links">
+                <a href="#insight">Insight</a>
+                <a href="#competitor">Thị Trường</a>
+                <a href="#positioning">Định Vị</a>
+                <a href="#action">Lộ Trình</a>
+                <a href="#pricing">Báo Giá</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content reveal active">
+            <div class="hero-agency">ĐẤT CẢNG AGENCY</div>
+            <h1>ĐỀ XUẤT CHIẾN LƯỢC MARKETING<br><span>XƯỞNG NỘI THẤT HAPPY HOME</span></h1>
+            <p class="slogan">"May đo đa chất liệu - Giá tận gốc. Không cõng phí mặt bằng showroom ngàn tỷ."</p>
+            <p class="account">Account: Duy Linh</p>
+        </div>
+    </section>
+
+    <!-- Section 1: Insight -->
+    <section id="insight">
+        <div class="container">
+            <h2 class="section-title reveal">Giải Mã Insight Khách Hàng</h2>
+            
+            <div class="insight-grid">
+                <!-- Tệp B2C -->
+                <div class="insight-card reveal">
+                    <h3>Tệp B2C <span>Chủ nhà, Vợ chồng trẻ</span></h3>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">Đang trong giai đoạn hoàn thiện nhà mặt đất hoặc nhận bàn giao chung cư.</p>
+                    
+                    <div class="pain-desire">
+                        <h4>Nỗi đau (Pain Points)</h4>
+                        <ul>
+                            <li><strong>Sợ bị "lùa gà":</strong> Chênh giá qua các showroom trung gian.</li>
+                            <li><strong>Sợ trộn vật liệu:</strong> "Treo đầu dê bán thịt chó", dùng vật liệu rẻ tiền.</li>
+                            <li><strong>Ám ảnh 3D:</strong> Bản vẽ lung linh nhưng thi công lởm khởm, ọp ẹp.</li>
+                        </ul>
+                        
+                        <h4 class="desire-title">Kỳ vọng (Desires)</h4>
+                        <ul>
+                            <li>Tìm được <strong>Xưởng gốc</strong> để giảm 20-30% chi phí.</li>
+                            <li>Mắt thấy tai nghe: Muốn tận mắt xem xưởng cắt ván.</li>
+                            <li>Linh hoạt chất liệu (Bếp trên dùng MDF, bếp dưới Picomat) để tối ưu tiền.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tệp B2B -->
+                <div class="insight-card reveal">
+                    <h3>Tệp B2B <span>Chủ thầu, Thợ thuyền</span></h3>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">Đi nhận công trình lẻ rồi mang về xưởng đặt gia công CNC, dán cạnh.</p>
+                    
+                    <div class="pain-desire">
+                        <h4>Nỗi đau (Pain Points)</h4>
+                        <ul>
+                            <li><strong>Xưởng trả hàng chậm:</strong> Hứa lèo làm chủ thầu bị phạt tiến độ.</li>
+                            <li><strong>Máy móc lởm:</strong> Mẻ cạnh ván, hở keo dán khiến đi lắp đặt cực kỳ vất vả và mất uy tín.</li>
+                            <li><strong>Giá gia công cao:</strong> Bóp nghẹt biên độ lợi nhuận của thầu.</li>
+                        </ul>
+                        
+                        <h4 class="desire-title">Kỳ vọng (Desires)</h4>
+                        <ul>
+                            <li>Xưởng có <strong>máy móc đầy đủ, sản phẩm đầu ra chất lượng</strong>.</li>
+                            <li>Đúng hẹn 100%, có KCS kiểm tra hàng trước khi xuất xưởng.</li>
+                            <li>Báo giá gia công rõ ràng, minh bạch cho anh em thợ.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Competitors -->
+    <section id="competitor" class="competitor-bg">
+        <div class="container">
+            <h2 class="section-title reveal">Bản Đồ Cạnh Tranh Hải Phòng</h2>
+            
+            <div class="comp-grid">
+                <!-- XHOME -->
+                <div class="comp-card reveal">
+                    <div class="comp-header xhome">XHOME Hải Phòng</div>
+                    <div class="comp-body">
+                        <h5>Định Vị: Ông Lớn Cao Cấp</h5>
+                        <p>Sở hữu showroom hoành tráng tại Tòa nhà Bạch Đằng, nhận diện thương hiệu tuyệt đối.</p>
+                        <h5>Điểm Yếu Chí Mạng</h5>
+                        <p style="color: var(--primary); font-weight: bold;">Chi phí cực kỳ đắt đỏ do khách hàng phải gánh chi phí mặt bằng và vận hành bộ máy lớn. Rất kén khách lẻ.</p>
+                    </div>
+                </div>
+
+                <!-- RIO Design -->
+                <div class="comp-card reveal">
+                    <div class="comp-header rio">RIO Design</div>
+                    <div class="comp-body">
+                        <h5>Định Vị: Sang trọng, Nhà Giàu</h5>
+                        <p>Trụ sở Vinhomes Imperia, hình ảnh truyền thông cực kỳ bóng bẩy và chuyên nghiệp.</p>
+                        <h5>Điểm Yếu Chí Mạng</h5>
+                        <p style="color: var(--primary); font-weight: bold;">Mức giá ở ngưỡng cao. Phù hợp làm tổng thầu trọn gói hơn là bán lẻ linh hoạt cho khách hàng phổ thông.</p>
+                    </div>
+                </div>
+
+                <!-- Mỹ Duyên -->
+                <div class="comp-card reveal">
+                    <div class="comp-header myduyen">Nội Thất Mỹ Duyên</div>
+                    <div class="comp-body">
+                        <h5>Định Vị: Cửa hàng truyền thống</h5>
+                        <p>Bán đồ có sẵn (giường, tủ) tại Kiến An, giá bình dân, mua bán nhanh gọn.</p>
+                        <h5>Điểm Yếu Chí Mạng</h5>
+                        <p style="color: var(--primary); font-weight: bold;">Truyền thông yếu kém, hình ảnh nghiệp dư. Khó tạo Trust với khách trẻ thích gu thẩm mỹ, may đo cá nhân hóa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="happy-home-advantage reveal">
+                <h3>VŨ KHÍ CỦA HAPPY HOME</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Đứng ngoài cuộc đua "Bóng bẩy ảo" của showroom trung tâm. <br>
+                    Tập trung vào <strong>"Giá trị cốt lõi"</strong>: Máy móc đầy đủ, Đa dạng chất liệu, và Giá Gốc Tận Xưởng.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Positioning -->
+    <section id="positioning">
+        <div class="container">
+            <h2 class="section-title reveal">Định Vị Chiến Lược</h2>
+            
+            <div class="positioning-grid">
+                <div class="pos-card reveal">
+                    <div class="pos-icon">🏭</div>
+                    <h4>Không Cõng Phí Showroom</h4>
+                    <p>Khách hàng trả 100% tiền cho chất lượng nội thất thực tế, không phải trả tiền thuê mặt bằng ngàn tỷ như các ông lớn.</p>
+                </div>
+                
+                <div class="pos-card reveal">
+                    <div class="pos-icon">🎯</div>
+                    <h4>May Đo Linh Hoạt Chất Liệu</h4>
+                    <p>Đập tan rào cản tài chính. Cung cấp giải pháp tùy biến từ vật liệu bình dân (MDF) đến cao cấp (Picomat, Acrylic).</p>
+                </div>
+                
+                <div class="pos-card reveal">
+                    <div class="pos-icon">🎬</div>
+                    <h4>Thực Chứng Bằng Mồ Hôi</h4>
+                    <p>Truyền thông 100% bằng hình ảnh thực tế xưởng (máy CNC, quá trình dán cạnh, thợ lắp ráp) để tạo Trust đỉnh cao.</p>
+                </div>
+            </div>
+
+            <div class="big-guarantee reveal">
+                "SAI 1 TẤM GỖ, XƯỞNG KHÔNG LẤY TIỀN"
+                <p style="font-size: 1.1rem; color: #7f8c8d; font-weight: normal; margin-top: 10px;">Cam kết thép sẽ là kim chỉ nam trong mọi ấn phẩm truyền thông để đập tan nỗi sợ của Chủ nhà.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Action Plan -->
+    <section id="action" class="action-bg">
+        <div class="container">
+            <h2 class="section-title reveal">Lộ Trình Triển Khai</h2>
+            
+            <div class="timeline">
+                <div class="time-box left reveal">
+                    <div class="time-content">
+                        <h3>1. Khởi Tạo Nhận Diện</h3>
+                        <ul>
+                            <li>Thiết kế Logo chuẩn ngành nghề (3 options).</li>
+                            <li>Tối ưu Fanpage: Cập nhật Cover, Avatar, Info.</li>
+                            <li>Thiết kế Namecard cho Anh Phong đi gặp khách.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="time-box right reveal">
+                    <div class="time-content">
+                        <h3>2. Vũ Khí Media Thực Chiến</h3>
+                        <ul>
+                            <li>Đội ngũ Media xuống tận xưởng quay Video Short.</li>
+                            <li>Zoom cận cảnh máy dán cạnh (hút thợ B2B).</li>
+                            <li>Quay thợ mộc đo đạc, review phân biệt chất liệu gỗ.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="time-box left reveal">
+                    <div class="time-content">
+                        <h3>3. Quản Trị Fanpage Đa Luồng</h3>
+                        <ul>
+                            <li>Lên 15 bài/tháng chuẩn SEO.</li>
+                            <li>Tuyến B2C: Báo giá may đo theo ngân sách phòng ngủ, phòng khách.</li>
+                            <li>Tuyến B2B: Báo giá công khai dịch vụ gia công CNC.</li>
+                            <li>Tuyến Trust: Nhật ký thi công, bóc phốt mánh khóe làm gỗ.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="time-box right reveal">
+                    <div class="time-content">
+                        <h3>4. Quản Lý Quảng Cáo (Đẩy Số)</h3>
+                        <ul>
+                            <li>Sử dụng Video thực chiến chạy Ads bám đuổi.</li>
+                            <li>Nhắm mục tiêu: Tệp 25+ tại Hải Phòng, hành vi tìm hiểu mua nhà, thiết kế nội thất.</li>
+                            <li>A/B Testing liên tục kịch bản để tối ưu giá Inbox (Lead).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Pricing -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title reveal">Dự Toán Ngân Sách</h2>
+            <p style="text-align:center; color:var(--text-muted); margin-bottom:40px; font-size:1.1rem;" class="reveal">Khách hàng chọn 1 trong 2 Gói duy trì Media + Fanpage dưới đây.</p>
+            
+            <div class="pricing-grid reveal">
+                <!-- Gói Cơ Bản -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Gói Cơ Bản</h3>
+                        <div class="price">11.498.000đ<span> / tháng</span></div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul>
+                            <li><strong>5 Video Short</strong> tự quay/render tại xưởng mỗi tháng.</li>
+                            <li><strong>15 Bài viết Fanpage</strong> đa dạng các tuyến nội dung (B2C, B2B, Trust).</li>
+                            <li>Quản lý Kênh Fanpage chuyên nghiệp.</li>
+                            <li>Trả lời và tư vấn khách hàng cơ bản.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Gói Tiêu Chuẩn -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Khuyên Dùng (Hiệu quả cao)</div>
+                    <div class="pricing-header">
+                        <h3>Gói Tiêu Chuẩn</h3>
+                        <div class="price">18.998.000đ<span> / tháng</span></div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul>
+                            <li><strong>15 Video Short</strong> tự quay/render tại xưởng mỗi tháng.</li>
+                            <li><strong>15 Bài viết Fanpage</strong> đa dạng các tuyến nội dung.</li>
+                            <li>Quản lý Kênh Fanpage chuyên nghiệp.</li>
+                            <li>Tần suất Video lên liên tục, dễ dàng A/B Testing chốt Lead rẻ hơn.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Các khoản phí khác -->
+            <div class="pricing-footer-fees reveal">
+                <div class="fee-box">
+                    <h4>Phí Khởi Tạo Thương Hiệu</h4>
+                    <p>3.499.000đ</p>
+                    <span>Thu 1 lần duy nhất (Thiết kế Logo, Avatar, Namecard).</span>
+                </div>
+                <div class="fee-box">
+                    <h4>Ngân Sách Chạy Ads</h4>
+                    <p>~10.000.000đ/tháng</p>
+                    <span>Xưởng nạp thẳng vào Facebook. <br><strong style="color: var(--primary); font-size: 0.95rem;">Chia làm 4 chiến dịch nhỏ (Mỗi chiến dịch 2.500.000đ).</strong></span>
+                </div>
+                <div class="fee-box">
+                    <h4>Phí Dịch vụ Tối ưu Ads</h4>
+                    <p>10%</p>
+                    <span>Tính trên ngân sách chi tiêu Ads thực tế. Tối ưu kỹ thuật ra Lead rẻ.</span>
+                </div>
+            </div>
+            
+            <p style="text-align: center; color: var(--text-muted); font-style: italic; margin-top: 30px;" class="reveal">
+                *Minh bạch 100%: Khách hàng được cấp quyền View tài khoản Ads, nắm rõ từng đồng chi phí.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>Xưởng Nội thất Happy Home x Đất Cảng Agency</strong></p>
+            <p>© 2026 Đất Cảng Agency - Giải pháp Marketing Thực Chiến.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for Reveal Animations
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        reveals.forEach(reveal => {
+            revealOnScroll.observe(reveal);
+        });
+    </script>
+</body>
+</html>

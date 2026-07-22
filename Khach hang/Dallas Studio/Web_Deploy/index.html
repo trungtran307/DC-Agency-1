@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dallas Studio - Chiến Lược Marketing & Định Vị Thương Hiệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --bg-cream: #fffaee;
+      --bg-card: #f9f9f9;
+      --primary-chocolate: #5a4647;
+      --primary-chocolate-light: #806e6e;
+      --accent-cream: #fffaee;
+      --text-main: #333333;
+      --text-muted: #6b7280;
+      --accent-gold: #c2a792;
+      --border-color: rgba(90, 70, 71, 0.15);
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4, .brand-font { font-family: 'Outfit', sans-serif; }
+
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      z-index: 1000;
+      padding: 1rem 0;
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1300px; margin: 0 auto; padding: 0 2rem;
+    }
+    .nav-brand { font-family: 'Outfit'; font-weight: 800; font-size: 1.5rem; color: var(--primary-chocolate); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 0.95rem; transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary-chocolate); }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 10rem 0 6rem;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-light) 100%);
+      text-align: center;
+    }
+    .hero h1 { font-size: 3.5rem; color: var(--primary-chocolate); line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
+    .hero .badge {
+      display: inline-block; background: var(--primary-chocolate); color: #fff; padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 1px;
+    }
+
+    /* SECTION STYLING */
+    section { padding: 6rem 0; border-bottom: 1px solid var(--border-color); }
+    .section-title { font-size: 2.2rem; color: var(--primary-chocolate); margin-bottom: 1rem; text-align: center; }
+    .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 4rem; font-size: 1.1rem; }
+
+    /* GRIDS & CARDS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      transition: var(--transition);
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(90, 70, 71, 0.08); border-color: var(--accent-gold); background: #fff;}
+    .card h3 { color: var(--primary-chocolate); margin-bottom: 1rem; font-size: 1.3rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card p { margin-bottom: 1rem; color: var(--text-muted); }
+    .card ul { list-style: none; margin-top: 1rem; }
+    .card ul li { position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: var(--text-main); }
+    .card ul li::before { content: '•'; color: var(--accent-gold); position: absolute; left: 0; font-size: 1.2rem; line-height: 1; }
+
+    /* IMAGES */
+    .image-wrapper {
+      border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .image-wrapper img { width: 100%; height: auto; display: block; object-fit: cover; transition: transform 0.7s ease;}
+    .image-wrapper:hover img { transform: scale(1.03); }
+
+    /* TABLES */
+    .table-wrapper { overflow-x: auto; background: #fff; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.05);}
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 1.5rem; border-bottom: 1px solid var(--border-color); }
+    th { background: var(--primary-chocolate); color: #fff; font-family: 'Outfit'; text-transform: uppercase; font-size: 0.95rem; }
+    tr:hover td { background: var(--bg-cream); }
+    .td-highlight { background: rgba(194, 167, 146, 0.15) !important; color: var(--primary-chocolate); font-weight: 700; border-left: 1px solid var(--accent-gold); border-right: 1px solid var(--accent-gold); }
+
+    /* EMPATHY MAP */
+    .empathy-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem;}
+    .empathy-box { background: var(--bg-cream); border: 1px dashed var(--accent-gold); padding: 1.5rem; border-radius: 12px; text-align: center; }
+    .empathy-box h4 { color: var(--primary-chocolate); margin-bottom: 0.5rem; font-size: 1rem;}
+    .empathy-box p { font-style: italic; color: var(--text-muted); font-size: 0.95rem; }
+
+    /* BUDGET */
+    .budget-total { text-align: right; font-size: 1.8rem; color: var(--primary-chocolate); font-weight: 800; margin-top: 2rem; }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .grid-2 { grid-template-columns: 1fr; gap: 3rem;}
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .empathy-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.5rem; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .empathy-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#top"><img class="nav-brand" src="./logo.jpg" alt="Dallas Logo" style="height: 45px; border-radius: 4px; display: block;"></a>
+      <div class="nav-links">
+        <a href="#tongquan">Tổng Quan</a>
+        <a href="#doithu">Đối Thủ</a>
+        <a href="#thuonghieu">Thương Hiệu</a>
+        <a href="#dexuat">Đề Xuất</a>
+        <a href="#lotrinh">Lộ Trình</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container reveal">
+      <div class="badge">ĐẤT CẢNG AGENCY</div>
+      <h1>Hồ Sơ Trình Bày<br>Chiến Lược Marketing DALLAS STUDIO</h1>
+    </div>
+  </section>
+
+  <!-- Section 1: Tổng quan & Insight -->
+  <section id="tongquan">
+    <div class="container reveal">
+      <h2 class="section-title">Tổng Quan & Thấu Hiểu Insight</h2>
+      <p class="section-subtitle">Phân tích thực trạng và đào sâu nỗi đau thầm kín của khách hàng B2C</p>
+      
+      <div class="grid-2">
+        <div>
+          <h3 style="color:var(--primary-chocolate); font-size:1.8rem; margin-bottom:1.5rem;">Bối cảnh</h3>
+          <p><strong>Mục tiêu cốt lõi:</strong> Thu thập Lead (Tin nhắn hỏi giá) và Xây dựng độ phủ thương hiệu (Top-of-mind tại toàn thành phố Hải Phòng).</p>
+          <p><strong>Lợi thế (USPs):</strong> Có phim trường riêng tại Quán Toan; Váy độc bản chuẩn form; Bảng giá minh bạch 100%.</p>
+          
+          <h3 style="color:var(--primary-chocolate); font-size:1.5rem; margin-top:2rem; margin-bottom:1rem;">Nỗi Đau & Kỳ Vọng (Golden Insights)</h3>
+          <ul style="list-style:none;">
+            <li style="margin-bottom:0.8rem;">❌ <strong>Sợ tạo dáng đơ cứng:</strong> Cặp đôi ám ảnh những bộ ảnh cưới "công nghiệp", photoshop mất tự nhiên.</li>
+            <li style="margin-bottom:0.8rem;">❌ <strong>Sợ chi phí ẩn:</strong> E ngại khi báo giá một đằng, thu thêm phụ phí (makeup, đi lại) một nẻo.</li>
+            <li>💖 <strong>Kỳ vọng:</strong> Muốn ảnh cưới là "nhật ký tình yêu độc bản". Cô dâu muốn lộng lẫy nhưng phải thoải mái, không chen chúc phim trường công cộng.</li>
+          </ul>
+        </div>
+        <div class="image-wrapper">
+          <img src="./anh-1.jpg" alt="Ảnh minh họa lãng mạn, tự nhiên">
+        </div>
+      </div>
+
+      <div class="empathy-grid reveal">
+        <div class="empathy-box"><h4>THINK & FEEL (Nghĩ & Cảm)</h4><p>"Mình muốn album tự nhiên, không gượng gạo. Váy cưới có che được bắp tay to không?"</p></div>
+        <div class="empathy-box"><h4>SEE (Nhìn thấy)</h4><p>"Các studio khác ảnh giống hệt nhau, dâu rể tạo dáng cứng nhắc y đúc."</p></div>
+        <div class="empathy-box"><h4>HEAR (Nghe thấy)</h4><p>"Bạn bè than chụp ở phim trường đông đúc rất mệt, phát sinh thêm nhiều tiền lắm."</p></div>
+        <div class="empathy-box"><h4>SAY & DO (Nói & Làm)</h4><p>"Lướt TikTok xem hậu trường chân thực, hỏi đi hỏi lại về chi phí trọn gói trước khi chốt."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Đối thủ -->
+  <section id="doithu" style="background-color: var(--bg-card);">
+    <div class="container reveal">
+      <h2 class="section-title">Ma Trận Đối Thủ Cạnh Tranh</h2>
+      
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Calila Wedding</th>
+              <th>Layla Bridal Studio</th>
+              <th>Hoang Hollywood</th>
+              <th class="td-highlight">DALLAS STUDIO (Định vị)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phong cách ảnh</td>
+              <td>Chạy xu hướng đại trà</td>
+              <td>Đa dạng Âu, Hàn</td>
+              <td>Nghệ thuật Hàn Quốc</td>
+              <td class="td-highlight">Lãng mạn, tự nhiên, chân thực, cá nhân hóa.</td>
+            </tr>
+            <tr>
+              <td>Chất lượng váy</td>
+              <td>Váy nhập khẩu SL lớn</td>
+              <td>Đầu tư váy thiết kế</td>
+              <td>Đang đẩy váy thiết kế</td>
+              <td class="td-highlight">Váy thiết kế độc bản, chuẩn form tôn dáng.</td>
+            </tr>
+            <tr>
+              <td>Phim trường</td>
+              <td>Chung 1 tòa nhà</td>
+              <td>Ngay trong showroom</td>
+              <td>Ngay trong showroom</td>
+              <td class="td-highlight">Phim trường độc lập riêng tư tại Quán Toan.</td>
+            </tr>
+            <tr>
+              <td>Giá & Dịch vụ</td>
+              <td>Cao (TB 7tr) + Phát sinh</td>
+              <td>Chi phí cao</td>
+              <td>(Chưa rõ)</td>
+              <td class="td-highlight">Chỉ từ 10tr, không chi phí ẩn.</td>
+            </tr>
+            <tr>
+              <td>Truyền Thông</td>
+              <td>Mạnh FB, TikTok</td>
+              <td>Đầu tư Ads cực mạnh</td>
+              <td>Mạnh FB Ads</td>
+              <td class="td-highlight">Đẩy mạnh video chân thực, FB Ads thu Lead.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-title reveal" style="margin-top: 4rem; font-size: 1.8rem;">Phân Tích SWOT</h3>
+      <div class="grid-2 reveal" style="margin-top: 1rem; gap: 2rem;">
+        <div class="card" style="border-top: 4px solid #10b981;">
+          <h3 style="color:#10b981;">S - Điểm Mạnh (Strengths)</h3>
+          <p>Váy thiết kế cao cấp, có phim trường tiện lợi, phong cách tự nhiên, báo giá minh bạch.</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #ef4444;">
+          <h3 style="color:#ef4444;">W - Điểm Yếu (Weaknesses)</h3>
+          <p>Kênh TikTok hiện tại thiên về Showcase (trưng bày), thiếu tính viral, không có CTA kêu gọi rõ ràng nên dễ bị Flop và khó ra Lead.</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #3b82f6;">
+          <h3 style="color:#3b82f6;">O - Cơ Hội (Opportunities)</h3>
+          <p>Khách 18-34 tuổi rất sợ "chi phí mập mờ" và mệt mỏi với ảnh công nghiệp. Đây là mỏ vàng để Dallas khai thác thông điệp Truyền thông Sự thật.</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #f59e0b;">
+          <h3 style="color:#f59e0b;">T - Thách Thức (Threats)</h3>
+          <p>Calila, Layla bơm ngân sách khổng lồ chạy Ads bám đuổi. Dallas cần thông điệp ngách đủ sắc bén để thắng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Thương hiệu -->
+  <section id="thuonghieu">
+    <div class="container reveal">
+      <h2 class="section-title">Tính Cách Thương Hiệu (Brand Personality)</h2>
+      <p class="section-subtitle">Định hình hình mẫu và thông điệp truyền thông cốt lõi</p>
+      
+      <div class="grid-2">
+        <div class="image-wrapper">
+          <img src="./anh-2.jpg" alt="Ảnh minh họa váy thiết kế cao cấp">
+        </div>
+        <div>
+          <h3 style="font-size: 2rem; color: var(--primary-chocolate); margin-bottom: 0.5rem;">"The Empathetic Romantic Stylist"</h3>
+          <p style="font-size: 1.2rem; color: var(--accent-gold); margin-bottom: 2rem; font-weight:600;">Người bạn thấu cảm - Người kể chuyện tình - Chuyên gia phong cách</p>
+          
+          <div class="card" style="margin-bottom: 1.5rem; background: var(--bg-cream); border:none;">
+            <p style="font-size: 1.1rem; font-weight: bold; color:var(--primary-chocolate); margin-bottom: 0.5rem;">Thông điệp truyền thông (Key Message):</p>
+            <p style="font-style: italic; font-size: 1.2rem; color: #333;">"Váy Độc Bản - Cảm Xúc Chân Thực - Không Chi Phí Ẩn"</p>
+          </div>
+
+          <p><strong>Nhận diện thị giác:</strong> Xuyên suốt với Tone Nâu ấm <span style="display:inline-block; width:16px; height:16px; background-color:#5a4647; border-radius:4px; margin:0 5px; vertical-align:middle;"></span> (#5a4647) sang trọng và Kem nhạt <span style="display:inline-block; width:16px; height:16px; background-color:#fffaee; border:1px solid #ccc; border-radius:4px; margin:0 5px; vertical-align:middle;"></span> (#fffaee) tinh khôi.</p>
+          <p style="margin-top: 1rem;"><strong>Giọng điệu (Tone of Voice):</strong> Lãng mạn, nhẹ nhàng nhưng chân thực. Viết như đang tâm sự trực diện. KHÔNG giật tít vô hồn ("Rẻ nhất", "Sốc"). KHÔNG đao to búa lớn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Đề xuất -->
+  <section id="dexuat" style="background-color: var(--bg-card);">
+    <div class="container reveal">
+      <h2 class="section-title">Giải Pháp Marketing 3 Mũi Nhọn</h2>
+      <p class="section-subtitle">Công thức thực chiến từ Đất Cảng Agency để giải quyết nút thắt cho Dallas Studio</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>📱 Quản trị Fanpage Nâng Cao</h3>
+          <p><strong>Mục tiêu:</strong> Tạo "vỏ bọc" Trust chuẩn nhận diện để hứng Traffic.</p>
+          <ul>
+            <li><strong>Đồng hành (40%):</strong> Giải tỏa nỗi sợ đơ, sợ chi phí.</li>
+            <li><strong>Bản tình ca (30%):</strong> Ảnh Storytelling, không khí phim trường.</li>
+            <li><strong>Đo ni tôn vóc (30%):</strong> Tư vấn váy che khuyết điểm, chuyên gia makeup.</li>
+          </ul>
+        </div>
+        
+        <div class="card" style="border-top: 4px solid var(--accent-gold);">
+          <h3>🎬 Sản Xuất Video Short</h3>
+          <p><strong>Mục tiêu:</strong> Tăng độ phủ sóng, dễ dàng tiếp cận và kêu gọi khách hàng hành động.</p>
+          <ul>
+            <li>Quay cận cảnh hậu trường makeup và chụp tự nhiên.</li>
+            <li>Cảm xúc "First Look" chân thực của chú rể.</li>
+            <li>Pacing dựng nhịp nhanh, Hook 3s đầu giật gân, chèn CTA gọi hành động rõ ràng.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🎯 Quản lý Facebook Ads</h3>
+          <p><strong>Mục tiêu:</strong> Tạo phễu thu Lead (Inbox hỏi giá) rẻ nhất.</p>
+          <ul>
+            <li><strong>Targeting:</strong> Nam & Nữ (18-34) toàn HP & Quảng Ninh.</li>
+            <li><strong>Phễu:</strong> Dùng Video khoe váy (Tệp lạnh) -> Bám đuổi bằng bài cam kết KHÔNG phí ẩn (Tệp ấm).</li>
+            <li>A/B Testing liên tục để triệt tiêu bài đắt, giữ bài Inbox rẻ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="image-wrapper reveal" style="margin-top: 3rem; max-height: 400px;">
+        <img src="./anh-3.jpg" alt="Ảnh minh họa Hậu trường quay dựng" style="object-position: center 30%;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Lộ trình -->
+  <section id="lotrinh">
+    <div class="container reveal">
+      <h2 class="section-title">Lộ Trình Triển Khai & Ngân Sách</h2>
+      <p class="section-subtitle">Kế hoạch hành động chi tiết và rõ ràng về tài chính</p>
+      
+      <!-- Phần 1: Lộ trình -->
+      <h3 style="color:var(--primary-chocolate); margin-bottom: 2rem; font-size:1.8rem; text-align:center;">Lộ Trình Triển Khai Thực Tế</h3>
+      <div class="grid-2" style="margin-bottom: 4rem;">
+        <div class="card">
+          <h4 style="color:var(--primary-chocolate); margin-bottom: 0.5rem;">Giai đoạn 1 (Tuần 1-2): Setup & Khởi động</h4>
+          <p style="font-size: 0.95rem;">Chuẩn hóa giao diện Fanpage. Chốt Kịch bản & Tổ chức ekip Đất Cảng xuống quay Batching tại Phim trường Quán Toan.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--primary-chocolate); margin-bottom: 0.5rem;">Giai đoạn 2 (Tuần 3-4): Test Ads</h4>
+          <p style="font-size: 0.95rem;">Lên Camp chạy Test FB Ads ngân sách nhỏ dò tìm đối tượng và mẫu Content sinh ra Lead với chi phí rẻ nhất.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--primary-chocolate); margin-bottom: 0.5rem;">Giai đoạn 3 (Tháng 2-3): Bùng nổ</h4>
+          <p style="font-size: 0.95rem;">Vít mạnh ngân sách Ads vào các bài win. Phủ sóng Video Short 1 clip/ngày để chiếm Top-of-mind Hải Phòng.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--primary-chocolate); margin-bottom: 0.5rem;">Giai đoạn 4 (Tháng 4-6): Scale up</h4>
+          <p style="font-size: 0.95rem;">Đo lường tỷ lệ chốt Sale. Đánh mạnh vào tệp mang lại ROI cao nhất.</p>
+        </div>
+      </div>
+
+      <!-- Phần 2: Ngân sách -->
+      <h3 style="color:var(--primary-chocolate); margin-bottom: 2rem; font-size:1.8rem; text-align:center;" class="reveal">Bảng Dự Trù Ngân Sách Đầu Tư</h3>
+      <div class="table-wrapper reveal" style="max-width: 900px; margin: 0 auto;">
+        <table>
+          <tr style="background:var(--primary-chocolate); color:#fff; font-weight:bold;">
+            <td style="padding: 1rem;">Hạng Mục Dịch Vụ</td>
+            <td style="padding: 1rem; text-align:right;">Phí (VNĐ/Tháng)</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem;">Quản trị Fanpage (Nâng cao)</td>
+            <td style="padding: 1rem; text-align:right; font-weight:600;">9.499.000 đ</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem;">Sản xuất Video Short (Cơ bản)</td>
+            <td style="padding: 1rem; text-align:right; font-weight:600;">12.499.000 đ</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem;">Quản lý Quảng Cáo FB Ads</td>
+            <td style="padding: 1rem; text-align:right; font-weight:600;">10% Ngân sách Ads</td>
+          </tr>
+          <tr style="background:var(--bg-cream);">
+            <td style="padding: 1rem; color:var(--text-muted);">Ngân sách Ads Khuyến nghị</td>
+            <td style="padding: 1rem; text-align:right; font-weight:600; color:var(--primary-chocolate);">10.000.000 đ</td>
+          </tr>
+        </table>
+        <div class="budget-total" style="text-align: right; padding-right: 1rem;">Tổng phí Agency: ~ 21.998.000 đ/tháng</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align: center; padding: 3rem 0; background: var(--primary-chocolate); color: #fff;">
+    <p style="font-size: 0.9rem; opacity: 0.8;">© 2026 Đất Cảng Agency</p>
+  </footer>
+
+  <script>
+    // Scroll animation Reveal
+    function reveal() {
+      var reveals = document.querySelectorAll(".reveal");
+      for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+    window.addEventListener("scroll", reveal);
+    reveal(); // Trigger on load
+  </script>
+</body>
+</html>

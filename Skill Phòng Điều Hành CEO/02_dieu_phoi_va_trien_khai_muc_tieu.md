@@ -28,7 +28,14 @@ CEO điều hành dự án bằng việc triệu gọi linh hoạt các kỹ nă
    - [Sales-01: Tiếp cận & Thu thập lead](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/01_tim_kiem_tiep_can_thu_thap_lead.md)
    - [Sales-02: Thiết lập chatbot & Phễu tự động](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Sales/02_setup_chatbot_va_pheu_ban_hang_tu_dong.md)
 
-5. **Ban Điều Hành CEO (CEO):**
+5. **Phòng Marketing (Marketing):**
+   - [Marketing-01: Phân tích & Lập chiến lược Marketing tổng thể](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Marketing/Skill%2001_PhanTich_LapChienLuoc_Marketing.md)
+   - [Marketing-02: Thiết kế Phễu chuyển đổi & Customer Journey](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Marketing/Skill%2002_ThietKe_PheuchuyenDoi_CustomerJourney.md)
+   - [Marketing-03: Quản trị Performance & Tối ưu KPI](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Marketing/Skill%2003_QuanTriPerformance_ToiUuKPI.md)
+   - [Marketing-04: Nghiên cứu thị trường & Phân tích đối thủ](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Marketing/Skill%2004_NghienCuuThiTruong_PhanTichDoiThu.md)
+   - [Marketing-05: Quản trị dự án & Báo cáo tự động](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20Marketing/Skill%2005_QuanTriDuAn_BaoCaoTuDong.md)
+
+6. **Ban Điều Hành CEO (CEO):**
    - [CEO-01: Thiết lập quy trình & Tạo skill mới](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/01_thiet_lap_quy_trinh_va_tao_skill.md)
    - [CEO-02: Điều phối & Triển khai mục tiêu](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/02_dieu_phoi_va_trien_khai_muc_tieu.md)
    - [CEO-03: Làm rõ & Khai thác thông tin tác vụ](file:///g:/Antigravity/Agent%206.0%20By%20Duy%20Linh/Skill%20Ph%C3%B2ng%20%C4%90i%E1%BB%81u%20H%C3%A0nh%20CEO/03_lam_ro_va_khai_thac_thong_tin_tac_vu.md)
@@ -76,8 +83,10 @@ Quy trình tối cao khi tiếp nhận một khách hàng mới ký hợp đồn
   - Gọi [PM-05] phân tích đối thủ cạnh tranh để tìm ra lỗ hổng thị trường làm điểm tấn công.
 - **Bước 2: Lập kế hoạch & Thiết lập phễu (Planning Phase)**
   - Gọi [PM-01] lập lộ trình triển khai chi tiết và phân chia các giai đoạn.
-  - Gọi [PM-02] thiết lập KPI và phân bổ ngân sách.
-  - Gọi [Sales-01] và [Sales-02] để xây dựng cấu trúc phễu bán hàng tự động đón lead.
+  - Gọi [Marketing-01] lập chiến lược Marketing tổng thể, Target CPA và phân bổ ngân sách.
+  - Gọi [Marketing-02] thiết kế bản đồ điểm chạm (Customer Journey) và phễu chuyển đổi.
+  - Gọi [PM-02] thiết lập KPI tổng thể dựa trên chiến lược của Marketing.
+  - Gọi [Sales-01] và [Sales-02] để xây dựng cấu trúc phễu bán hàng tự động đón lead theo kịch bản Marketing.
 - **Bước 3: Sản xuất Nội dung Sáng tạo (Production Phase)**
   - Gọi [Content-01] lập kế hoạch nội dung đa kênh dài hạn.
   - Gọi [Content-02] kết hợp với phong cách của một **Copywriter chỉ định** phù hợp định vị khách hàng (ví dụ: Huỳnh Vĩnh Sơn cho chiến dịch trẻ trung hóm hỉnh, Gary Halbert cho chiến dịch bán hàng trực tiếp bùng nổ) để viết bài.
@@ -94,9 +103,10 @@ Quy trình chạy hàng tháng/hàng tuần để giữ chân khách hàng và k
 
 ### Quy trình 3: Nghiệm thu & Báo cáo Số liệu Hiệu quả (Performance Reporting Workflow)
 Quy trình dùng để đánh giá và báo cáo hiệu quả chiến dịch hàng tuần/hàng tháng.
-- **Bước 1:** Gọi [PM-02] thu thập ngân sách đã chi tiêu và số lượng lead/inbox thực tế mang về.
-- **Bước 2:** Sử dụng [Dashboard-02] viết mã Apps Script đồng bộ nhanh số liệu này vào Google Sheets quản lý tài chính của dự án.
-- **Bước 3:** Gọi [Dashboard-01] tự động chuyển đổi số liệu này thành trang Web Dashboard tương tác hiển thị biểu đồ Chart.js trực quan gửi cho khách hàng.
+- **Bước 1:** Gọi [Marketing-05] để thu thập ngân sách đã chi tiêu và số lượng lead/inbox thực tế mang về (Hoặc từ [PM-02]).
+- **Bước 2:** Gọi [Marketing-03] phân tích bệnh lý của chiến dịch (Nút thắt cổ chai) và đưa ra hành động tối ưu A/B Testing.
+- **Bước 3:** Sử dụng [Dashboard-02] viết mã Apps Script đồng bộ nhanh số liệu này vào Google Sheets quản lý tài chính của dự án.
+- **Bước 4:** Gọi [Dashboard-01] tự động chuyển đổi số liệu này thành trang Web Dashboard tương tác hiển thị biểu đồ Chart.js trực quan gửi cho khách hàng.
 
 ---
 
@@ -107,13 +117,15 @@ Mỗi khi khởi chạy một chiến dịch theo quy trình trên, CEO phải t
 | :--- | :--- | :--- | :--- | :---: |
 | 1. Research | 1.1 Thu thập Brief | [PM-03] | Phòng Quản lý dự án | 🟢 Hoàn thành |
 | 1. Research | 1.2 Phân tích SWOT | [PM-04] | Phòng Quản lý dự án | 🟢 Hoàn thành |
-| 1. Research | 1.3 Phân tích đối thủ | [PM-05] | Phòng Quản lý dự án | 🟡 Đang làm |
+| 1. Research | 1.3 Phân tích đối thủ | [PM-05] / [Marketing-04] | PM / Marketing | 🟡 Đang làm |
 | 2. Planning | 2.1 Lập lộ trình | [PM-01] | Phòng Quản lý dự án | ⚪ Chờ duyệt |
-| 2. Planning | 2.2 KPI & Ngân sách | [PM-02] | Phòng Quản lý dự án | ⚪ Chờ duyệt |
+| 2. Planning | 2.2 Chiến lược & Budget | [Marketing-01] | Phòng Marketing | ⚪ Chờ duyệt |
+| 2. Planning | 2.3 Thiết kế Phễu/Journey | [Marketing-02] | Phòng Marketing | ⚪ Chờ duyệt |
+| 2. Planning | 2.4 Setup Phễu Sales | [Sales-02] | Phòng Sales | ⚪ Chờ duyệt |
 | 3. Creative | 3.1 Lập Content Plan | [Content-01] | Phòng Content | ⚪ Chờ duyệt |
 | 3. Creative | 3.2 Viết bài copywriting | [Content-02] + [Copywriter] | Phòng Content | ⚪ Chờ duyệt |
 | 3. Creative | 3.3 Viết kịch bản video trend | [Content-03] | Phòng Content | ⚪ Chờ duyệt |
-| 4. Data Sync| 4.1 Tạo Apps Script | [Dashboard-02] | Phòng Dashboard | ⚪ Chờ duyệt |
+| 4. Data Sync| 4.1 Tạo Apps Script KPI | [Marketing-05] / [Dashboard-02] | Marketing / Dashboard | ⚪ Chờ duyệt |
 | 4. Data Sync| 4.2 Thiết kế Web Báo cáo| [Dashboard-01] | Phòng Dashboard | ⚪ Chờ duyệt |
 
 *Lưu ý khi thiếu kỹ năng (Skill Gap Event):* Nếu phát hiện bất kỳ bước nào trong dự án chưa có kỹ năng tương ứng, CEO sẽ chèn thêm một bước tạm thời lên đầu giai đoạn đó trên Dashboard để theo dõi:

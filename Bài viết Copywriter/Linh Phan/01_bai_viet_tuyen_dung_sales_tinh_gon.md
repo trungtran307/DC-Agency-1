@@ -1,40 +1,9 @@
-# 📋 BÀI VIẾT TUYỂN DỤNG SALES (ACCOUNT EXECUTIVE) - PHONG CÁCH LINH PHAN
-*Trường phái: Đồng cảm & Chữa lành (Viết như trò chuyện)*
+**Đất Cảng Agency tìm Sales B2B chung tần số: Bán hàng tử tế, không chèo kéo vồ vập**
 
----
+Tụi mình đang tìm thêm một vài bạn Sales B2B thích bán hàng bằng cách lắng nghe, tư vấn và giải quyết nỗi đau cho khách. 
 
-### **[NỘI DUNG BÀI ĐĂNG FACEBOOK - BẢN TINH GỌN]**
+Dạo này ngồi cafe với mấy anh em làm Sales Marketing, ai cũng than thở là chốt khách khó quá, vì ngoài kia nhiều Agency hứa thật nhiều mà làm chẳng bao nhiêu, chủ doanh nghiệp giờ đa nghi cực kỳ.
 
-**Có bao giờ bạn cảm thấy mệt mỏi với áp lực doanh số vô cảm, nơi người ta chỉ nhìn bạn như một cỗ máy chốt đơn?**
+Nhưng ở Đất Cảng Agency lại mang một nhịp thở khác. Tụi mình cứ thong thả mà đi, mang sự chân thành và năng lực thực thi ra làm việc. Những đối tác đã làm việc cùng, giờ đều trở thành những người bạn thân thiết của team.
 
-Chào bạn, 
-
-Tụi mình là Đất Cảng Agency (Quán Nam, Lê Chân). Hôm nay, tụi mình viết những dòng này không phải như một thông báo tuyển dụng khô khan, mà để tìm một người bạn đồng hành thực sự ở vị trí **Sales / Account Executive**.
-
-Ở Đất Cảng, tụi mình tin rằng "Sales" là đi giúp đỡ bằng sự thấu cảm, chứ không phải đi "ép" khách mua hàng.
-
----
-
-### 🌿 **Bạn sẽ cùng tụi mình làm những gì?**
-*   Gặp gỡ, lắng nghe những khó khăn thực tế của các nhãn hàng tại Hải Phòng về marketing và vận hành sàn TMĐT.
-*   Ngồi lại cùng team Media, Content, Design nội bộ để vẽ nên giải pháp (Proposal) giúp ích tốt nhất cho họ.
-*   Chăm sóc khách hàng bằng sự tận tụy để họ luôn cảm nhận được sự ấm áp, tin cậy.
-
-### 💝 **Tụi mình tìm kiếm người bạn thế nào?**
-*   Biết lắng nghe chân thành, giao tiếp lưu loát, dễ mến (không nói ngọng/nói lắp).
-*   Chăm chỉ, năng động và bền bỉ. Am hiểu cơ bản về Marketing/Mạng xã hội.
-*   Ưu tiên các bạn đã có kinh nghiệm Sales B2B, truyền thông, bảo hiểm... (Nếu chưa có kinh nghiệm nhưng ham học hỏi, tụi mình sẵn sàng đào tạo).
-
-### 🌱 **Điểm tựa tụi mình chuẩn bị cho bạn:**
-*   **An tâm tài chính**: Lương cứng **8 - 12 triệu VNĐ** + Hoa hồng hấp dẫn. Thu nhập thực tế từ **10 - 20 triệu VNĐ** (không giới hạn).
-*   **Môi trường lành mạnh**: Văn phòng ngập tiếng cười, tôn trọng cá nhân, tuyệt đối không toxic.
-*   Được trực tiếp coaching về tư duy marketing và kỹ năng sales thực chiến.
-
----
-
-📥 **Gửi CV và trò chuyện cùng tụi mình nhé:**
-*   **Văn phòng**: Số 5/65 Quán Nam, Lê Chân, Hải Phòng.
-*   **Email**: [Điền email của bạn vào đây]
-*   **Hotline**: [Điền số điện thoại của bạn vào đây]
-
-Tụi mình ở đây, pha sẵn trà và chờ bạn ghé chơi! ☕✨
+Nếu bạn cũng đang tìm một nơi làm việc tử tế, một môi trường để bạn tự tin và tự hào khi mang giải pháp đi gặp khách hàng, thì nhắn cho Đất Cảng một tiếng nhé. Mình gặp nhau uống ly trà, nói chuyện công việc xem sao.

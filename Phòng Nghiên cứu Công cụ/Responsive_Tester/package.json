@@ -1,0 +1,17 @@
+{
+  "name": "responsive-tester",
+  "version": "1.0.0",
+  "description": "Cross-device and cross-browser testing tool for Dat Cang Agency",
+  "main": "test_runner.js",
+  "type": "module",
+  "scripts": {
+    "test": "node test_runner.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "playwright": "^1.44.0"
+  },
+  "author": "Antigravity",
+  "license": "ISC"
+}
